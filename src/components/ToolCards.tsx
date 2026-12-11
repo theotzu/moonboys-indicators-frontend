@@ -24,11 +24,12 @@ import Image from "next/image";
  * preview, same tag pills, same button at the bottom. Two groups that look
  * like two different websites would undo the point of putting them together.
  */
-export type ToolGroup = "trading" | "streamer";
+export type ToolGroup = "trading" | "streamer" | "windows";
 
 export const TOOL_GROUPS: Record<ToolGroup, { title: string; anchor: string; tagline: string }> = {
   trading: { title: "Trading tools", anchor: "trading-tools", tagline: "Trading tool" },
   streamer: { title: "Streamer widgets", anchor: "streamer-widgets", tagline: "Streamer widget" },
+  windows: { title: "Windows tools", anchor: "windows-tools", tagline: "Windows download" },
 };
 
 export const TOOLS: {
@@ -71,6 +72,20 @@ export const TOOLS: {
     tags: ["For Streamers", "OBS", "Free"],
     image: "/tools/stream-countdown.jpg",
     imageAlt: "Stream Countdown preview — a countdown clock over a full-screen background",
+  },
+  {
+    id: "folder-emoji-icon-pack",
+    group: "windows",
+    label: "Folder Emoji Icon Pack",
+    description:
+      "43 custom 3D emoji folder icons for Windows 10 and 11, with auto-apply and one-command undo scripts. Free download, no sign-up.",
+    href: "/icons",
+    cta: "Get the icon pack →",
+    author: "theotzu",
+    tags: ["Windows", "Free", ".ico"],
+    image: "/icons/preview.png",
+    imageAlt:
+      "Preview sheet showing all 43 folder icons, including videos, music, photos, documents, downloads, games, travel and files.",
   },
 ];
 
@@ -136,8 +151,9 @@ export function ToolCards({ group }: { group: ToolGroup }) {
             */}
             <a
               href={tool.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(tool.href.startsWith("http")
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
               className="mt-auto flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-sm font-semibold bg-blue-500/10 border border-blue-500/40 text-blue-300 hover:bg-blue-500/20 hover:text-blue-200 transition-colors"
             >
               {tool.cta}

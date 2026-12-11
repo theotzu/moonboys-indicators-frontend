@@ -4,21 +4,18 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [],
   },
-  // TEMPORARY — forward the whole site to the Moon Boys Linktree.
-  // permanent: false (307) on purpose: browsers do not hard-cache it, so this
-  // is reversible by deleting this redirects() block. Do NOT make it 308.
-  // Both entries are needed: "/:path*" is not relied on to match the bare root.
-  async redirects() {
+  // The Folder Emoji Icon Pack zip is a direct download. This header makes
+  // browsers save the file instead of trying to display it.
+  async headers() {
     return [
       {
-        source: "/",
-        destination: "https://linktr.ee/moonboyspodcast",
-        permanent: false,
-      },
-      {
-        source: "/:path*",
-        destination: "https://linktr.ee/moonboyspodcast",
-        permanent: false,
+        source: "/icons/folder-emoji-icon-pack.zip",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="folder-emoji-icon-pack.zip"',
+          },
+        ],
       },
     ];
   },

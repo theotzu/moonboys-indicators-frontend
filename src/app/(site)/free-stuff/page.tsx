@@ -18,7 +18,7 @@ import { ToolCards } from "@/components/ToolCards";
 export const metadata: Metadata = {
   title: "Free Stuff | Moon Boys Podcast",
   description:
-    "Free open-source TradingView indicators, trading tools and streaming widgets from the Moon Boys Podcast — trend regimes, mining cost floors, liquidation heatmaps, capital flow, a live spot and leverage position tracker, and a stream countdown overlay for OBS. No signup, no paywall.",
+    "Free open-source TradingView indicators, trading tools, streaming widgets, and a Windows folder icon pack from the Moon Boys Podcast — trend regimes, mining cost floors, liquidation heatmaps, capital flow, a live spot and leverage position tracker, a stream countdown overlay for OBS, and 43 emoji folder icons. No signup, no paywall.",
   alternates: { canonical: "/free-stuff" },
   openGraph: {
     title: "Free Stuff | Moon Boys Podcast",
@@ -71,6 +71,34 @@ export default function FreeStuffPage() {
         <div id="streamer-widgets" className="mt-16 scroll-mt-24">
           <h2 className="text-2xl font-bold mb-5">Streamer widgets</h2>
           <ToolCards group="streamer" />
+        </div>
+
+        <div id="windows-tools" className="mt-16 scroll-mt-24">
+          <h2 className="text-2xl font-bold mb-1">Windows tools</h2>
+          <p className="text-gray-500 text-xs mb-5">
+            Downloads for your own computer.
+          </p>
+          <ToolCards group="windows" />
+        </div>
+
+        <div id="coming-soon" className="mt-16 scroll-mt-24">
+          <h2 className="text-2xl font-bold mb-1">Coming soon</h2>
+          <p className="text-gray-500 text-xs mb-5">
+            In progress. Nothing to open yet.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <div className="w-full sm:w-[calc(50%-0.5rem)] rounded-xl border border-blue-500/25 bg-[#0f1729]/60 p-5 flex flex-col gap-3">
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-semibold text-white text-sm">ManyChat Integration</p>
+                <span className="px-1.5 py-0.5 text-xs rounded-full border whitespace-nowrap border-cyan-500/40 text-cyan-300 bg-cyan-500/10">
+                  Coming soon
+                </span>
+              </div>
+              <p className="text-gray-400 text-xs leading-relaxed">
+                A ManyChat connection for Moon Boys. Not available yet.
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="mt-16 text-center">
