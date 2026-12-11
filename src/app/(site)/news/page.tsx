@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NewsIssueView } from "@/components/NewsIssue";
 import { SiteFooter } from "@/components/SiteFooter";
-import { formatNewsDate, getNewsIssues } from "@/lib/news";
+import { getCurrentNews } from "@/lib/news";
 
 const description =
   "Daily crypto market roundups from Moon Boys, published weekdays at 9 AM CT.";
@@ -28,8 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default function NewsPage() {
-  const issues = getNewsIssues();
-  const [latest, ...older] = issues;
+  const latest = getCurrentNews();
 
   return (
     <>
@@ -64,37 +63,6 @@ export default function NewsPage() {
             </p>
           </div>
         )}
-
-        {older.length > 0 ? (
-          <section className="mt-12" aria-labelledby="previous-briefings">
-            <h2 id="previous-briefings" className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-gray-400">
-              Previous briefings
-            </h2>
-            <ul className="flex flex-col gap-3">
-              {older.map((issue) => (
-                <li key={issue.date}>
-                  <Link
-                    href={`/news/${issue.date}`}
-                    className="block rounded-xl border border-blue-500/20 bg-[#0f1729]/40 px-5 py-4 transition-colors hover:border-cyan-400/40 hover:bg-[#0f1729]"
-                  >
-                    <time
-                      dateTime={issue.date}
-                      className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-300/80"
-                    >
-                      {formatNewsDate(issue.date)}
-                    </time>
-                    <p className="mt-1 text-sm font-semibold text-white">{issue.title}</p>
-                    {issue.summary ? (
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-gray-400">
-                        {issue.summary}
-                      </p>
-                    ) : null}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
 
         <div className="mt-16 text-center">
           <Link href="/" className="text-sm text-gray-500 transition-colors hover:text-gray-300">

@@ -1,4 +1,4 @@
-import { getNewsIssues } from "@/lib/news";
+import { getCurrentNews, type NewsIssue } from "@/lib/news";
 
 export const dynamic = "force-static";
 
@@ -27,7 +27,7 @@ function publishedAt(date: string) {
   return new Date(`${date}T${utcHour}:00:00Z`).toUTCString();
 }
 
-function itemDescription(issue: ReturnType<typeof getNewsIssues>[number]) {
+function itemDescription(issue: NewsIssue) {
   const lines = [
     issue.summary,
     ...issue.items.map((item) => {
@@ -39,19 +39,16 @@ function itemDescription(issue: ReturnType<typeof getNewsIssues>[number]) {
 }
 
 export function GET() {
-  const issues = getNewsIssues();
-  const items = issues
-    .map((issue) => {
-      const link = `${SITE}/news/${issue.date}`;
-      return `    <item>
+  const issue = getCurrentNews();
+  const items = issue
+    ? `    <item>
       <title>${escapeXml(issue.title)}</title>
-      <link>${escapeXml(link)}</link>
-      <guid isPermaLink="true">${escapeXml(link)}</guid>
+      <link>${SITE}/news</link>
+      <guid isPermaLink="false">${escapeXml(`${SITE}/news/${issue.date}`)}</guid>
       <pubDate>${publishedAt(issue.date)}</pubDate>
       <description>${escapeXml(itemDescription(issue))}</description>
-    </item>`;
-    })
-    .join("\n");
+    </item>`
+    : "";
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
