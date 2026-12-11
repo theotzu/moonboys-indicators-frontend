@@ -3,9 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { INDICATORS } from "@/lib/indicators";
 import { TOOLS } from "@/components/ToolCards";
-
-const DESK_MODULES = ["Liquidity", "M2", "ETF flows", "Options", "Perps", "DeFi", "Sentiment"] as const;
-const PORTFOLIO_MODULES = ["Crypto", "Stocks", "On-chain", "USD", "CAD"] as const;
+import { ProductPreview, type ProductPreviewView } from "@/components/ProductPreview";
 
 type StoreProduct = {
   id: string;
@@ -13,7 +11,7 @@ type StoreProduct = {
   description: string;
   href: string;
   external: boolean;
-  preview: "desk" | "portfolio" | "image";
+  views?: readonly ProductPreviewView[];
   image?: string;
   imageAlt?: string;
 };
@@ -35,6 +33,42 @@ const positionDesk = tool("position-desk");
 const countdown = tool("stream-countdown");
 const iconPack = tool("folder-emoji-icon-pack");
 
+const DESK_VIEWS = [
+  {
+    id: "etf-flows",
+    label: "ETF flows",
+    src: "/previews/desk-etfs.webp",
+    alt: "Moon Boys Desk Spot ETF flows with six flow tiles and Bitcoin and Ether ETF bar charts",
+  },
+  {
+    id: "defi",
+    label: "DeFi & stables",
+    src: "/previews/desk-defi.webp",
+    alt: "Moon Boys Desk DeFi and stables with stablecoin supply, DeFi TVL, and DEX volume and fees",
+  },
+  {
+    id: "market",
+    label: "Market",
+    src: "/previews/desk-market.webp",
+    alt: "Moon Boys Desk market stats, the top 50 by market cap, and trending searches",
+  },
+] as const satisfies readonly ProductPreviewView[];
+
+const PORTFOLIO_VIEWS = [
+  {
+    id: "overview",
+    label: "Overview",
+    src: "/previews/portfolio-overview.webp",
+    alt: "Moon Boys Portfolio demo holdings with an allocation donut and a positions table",
+  },
+  {
+    id: "import-ai",
+    label: "Import with AI",
+    src: "/previews/portfolio-ai.webp",
+    alt: "Moon Boys Portfolio Import with AI dialog with example JSON and an AI prompt",
+  },
+] as const satisfies readonly ProductPreviewView[];
+
 const MARKET: StoreProduct[] = [
   {
     id: "desk",
@@ -42,7 +76,7 @@ const MARKET: StoreProduct[] = [
     description: "Live macro, ETF flows, options, perps, and sentiment.",
     href: "/desk",
     external: false,
-    preview: "desk",
+    views: DESK_VIEWS,
   },
   {
     id: "portfolio",
@@ -50,7 +84,7 @@ const MARKET: StoreProduct[] = [
     description: "Crypto, stocks, and on-chain holdings in USD or CAD.",
     href: "/portfolio",
     external: false,
-    preview: "portfolio",
+    views: PORTFOLIO_VIEWS,
   },
   {
     id: line.id,
@@ -58,7 +92,6 @@ const MARKET: StoreProduct[] = [
     description: "44, 125, and 200-day trend bands for any asset.",
     href: line.scriptUrl,
     external: true,
-    preview: "image",
     image: line.image,
     imageAlt: `${line.label} preview`,
   },
@@ -68,7 +101,6 @@ const MARKET: StoreProduct[] = [
     description: "Spot and leverage trades marked against live prices.",
     href: positionDesk.href,
     external: true,
-    preview: "image",
     image: positionDesk.image,
     imageAlt: positionDesk.imageAlt,
   },
@@ -81,7 +113,6 @@ const CREATOR: StoreProduct[] = [
     description: "A stream-starting-soon overlay for OBS.",
     href: countdown.href,
     external: true,
-    preview: "image",
     image: countdown.image,
     imageAlt: countdown.imageAlt,
   },
@@ -91,7 +122,6 @@ const CREATOR: StoreProduct[] = [
     description: "43 folder icons for Windows, with apply and undo.",
     href: iconPack.href,
     external: false,
-    preview: "image",
     image: iconPack.image,
     imageAlt: iconPack.imageAlt,
   },
@@ -122,86 +152,32 @@ function ProductLink({
   );
 }
 
-function DeskArt() {
+function CardCopy({ product }: { product: StoreProduct }) {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#070b16]" aria-hidden="true">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_18%_0%,rgba(34,211,238,0.18),transparent_52%),radial-gradient(ellipse_at_100%_100%,rgba(59,130,246,0.24),transparent_48%)]" />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(148,163,184,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.14) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-      <svg className="absolute inset-x-0 bottom-0 h-24 w-full" viewBox="0 0 400 140" preserveAspectRatio="none">
-        <path
-          d="M0 108 C 48 108, 62 46, 104 54 S 168 118, 214 78 S 286 22, 334 48 S 372 86, 400 40"
-          fill="none"
-          stroke="rgb(103 232 249 / 0.85)"
-          strokeWidth="2"
-        />
-        <path
-          d="M0 120 C 58 120, 78 78, 132 84 S 196 128, 248 96 S 320 58, 400 72"
-          fill="none"
-          stroke="rgb(96 165 250 / 0.7)"
-          strokeWidth="1.5"
-        />
-      </svg>
-      <div className="relative flex flex-wrap content-start gap-2 p-4">
-        {DESK_MODULES.map((name) => (
-          <span
-            key={name}
-            className="rounded-full border border-cyan-300/25 bg-[#0a0e1a]/75 px-2.5 py-1 text-[11px] font-medium tracking-wide text-cyan-100"
-          >
-            {name}
-          </span>
-        ))}
+    <div className="flex flex-1 flex-col gap-2 p-4">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="text-sm font-semibold leading-snug text-white">{product.title}</h3>
+        <span className="shrink-0 rounded-full border border-cyan-300/35 bg-cyan-400/10 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-cyan-200">
+          Free
+        </span>
       </div>
-    </div>
-  );
-}
-
-function PortfolioArt() {
-  return (
-    <div className="absolute inset-0 overflow-hidden bg-[#070b16]" aria-hidden="true">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_82%_0%,rgba(34,211,238,0.16),transparent_50%),radial-gradient(ellipse_at_0%_100%,rgba(59,130,246,0.22),transparent_46%)]" />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(148,163,184,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.14) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-      <div className="relative flex h-full flex-col justify-between gap-4 p-4">
-        <div className="flex flex-wrap content-start gap-2">
-          {PORTFOLIO_MODULES.map((name) => (
-            <span
-              key={name}
-              className="rounded-full border border-cyan-300/25 bg-[#0a0e1a]/75 px-2.5 py-1 text-[11px] font-medium tracking-wide text-cyan-100"
-            >
-              {name}
-            </span>
-          ))}
-        </div>
-        <div className="flex flex-col gap-2">
-          <div className="flex h-2 overflow-hidden rounded-full bg-white/5">
-            <span className="w-[46%] bg-cyan-300/80" />
-            <span className="w-[32%] bg-blue-400/80" />
-            <span className="w-[22%] bg-blue-200/50" />
-          </div>
-          <div className="flex justify-between text-[11px] font-medium tracking-wide text-gray-400">
-            <span>USD</span>
-            <span>CAD</span>
-          </div>
-        </div>
-      </div>
+      <p className="line-clamp-1 text-xs leading-relaxed text-gray-400">{product.description}</p>
     </div>
   );
 }
 
 function StoreCard({ product }: { product: StoreProduct }) {
+  if (product.views) {
+    return (
+      <article className="group/card flex flex-col overflow-hidden rounded-xl border border-blue-500/25 bg-[#0f1729]/70 shadow-[0_0_0_rgba(34,211,238,0)] transition-[background-color,border-color,box-shadow] duration-300 hover:border-cyan-300/60 hover:bg-[#0f1729] hover:shadow-[0_0_32px_rgba(34,211,238,0.16)]">
+        <ProductPreview href={product.href} title={product.title} views={product.views} />
+        <ProductLink href={product.href} external={product.external} className="flex flex-1 flex-col">
+          <CardCopy product={product} />
+        </ProductLink>
+      </article>
+    );
+  }
+
   return (
     <ProductLink
       href={product.href}
@@ -209,9 +185,7 @@ function StoreCard({ product }: { product: StoreProduct }) {
       className="group flex flex-col overflow-hidden rounded-xl border border-blue-500/25 bg-[#0f1729]/70 transition-colors hover:border-cyan-300/60 hover:bg-[#0f1729]"
     >
       <div className="relative aspect-video overflow-hidden border-b border-blue-500/15 bg-[#070b16]">
-        {product.preview === "desk" ? <DeskArt /> : null}
-        {product.preview === "portfolio" ? <PortfolioArt /> : null}
-        {product.preview === "image" && product.image ? (
+        {product.image ? (
           <Image
             src={product.image}
             alt={product.imageAlt ?? ""}
@@ -221,15 +195,7 @@ function StoreCard({ product }: { product: StoreProduct }) {
           />
         ) : null}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-sm font-semibold leading-snug text-white">{product.title}</h3>
-          <span className="shrink-0 rounded-full border border-cyan-300/35 bg-cyan-400/10 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-cyan-200">
-            Free
-          </span>
-        </div>
-        <p className="line-clamp-1 text-xs leading-relaxed text-gray-400">{product.description}</p>
-      </div>
+      <CardCopy product={product} />
     </ProductLink>
   );
 }
