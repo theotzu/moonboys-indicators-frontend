@@ -10,7 +10,6 @@ const NAV_LINKS = [
   // where Indicators is still the first thing in it.
   { label: "Free Stuff", href: "/free-stuff" },
   { label: "Hosts",      href: "/#hosts" },
-  { label: "NFT",        href: "/#nft" },
 ];
 
 export function Navbar() {

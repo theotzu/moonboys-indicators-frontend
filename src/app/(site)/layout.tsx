@@ -12,7 +12,7 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.moonboyspod.com"),
   title: "Moon Boys Podcast | Free Crypto Trading Indicators",
-  description: "Open-source TradingView indicators by the Moon Boys Podcast — trend regimes, mining cost floors, liquidation heatmaps, capital flow. Free for everyone.",
+  description: "Open-source TradingView indicators by the Moon Boys Podcast — trend regimes, plus free trading tools and streaming widgets. Free for everyone.",
   alternates: {
     canonical: "/",
   },

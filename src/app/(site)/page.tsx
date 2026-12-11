@@ -4,7 +4,6 @@ import Image from "next/image";
 import { INDICATORS } from "@/lib/indicators";
 import { TOOLS, TOOL_GROUPS } from "@/components/ToolCards";
 import { HostsSection, GuestsSection } from "@/components/CastSection";
-import { NFTSection } from "@/components/NFTSection";
 import { LatestEpisode } from "@/components/LatestEpisode";
 import { SOCIAL_LINKS } from "@/lib/socials";
 
@@ -88,7 +87,8 @@ export default function HomePage() {
           So every item gets its screenshot back, with its name, what kind of
           thing it is, and two lines of its description. The full description
           and the Add-to-chart / Open buttons still live on /free-stuff; each
-          card goes to its own group there. Six items make two rows of three.
+          card goes to its own group there. The grid is three across on large
+          screens.
         */}
         <div id="indicators" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 scroll-mt-24">
           {[
@@ -149,8 +149,6 @@ export default function HomePage() {
       <HostsSection />
 
       <GuestsSection />
-
-      <NFTSection />
 
       {/* Footer */}
       <footer className="border-t border-blue-500/20 px-6 py-10 mt-12">

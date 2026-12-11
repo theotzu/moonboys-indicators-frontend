@@ -14,7 +14,6 @@ export interface Person {
 export const HOSTS: Person[] = [
   { name: "Matt Smeed",     handle: "MattSmeed",    photo: "/cast/matt-smeed.jpg" },
   { name: "Coke",           handle: "withthecoke",  photo: "/cast/coke.jpg" },
-  { name: "Rom Reactor",    handle: "vickzinbk",    photo: "/cast/rom-reactor.jpg" },
   { name: "Theo Tzu",       handle: "theotzu_",     photo: "/cast/theo-tzu.jpg" },
   { name: "Imagine Aksel",  handle: "imagineaksel", photo: "/cast/imagine-aksel.jpg" },
   { name: "Bad Religion",   handle: "punktaveira",  photo: "/cast/bad-religion.png" },
