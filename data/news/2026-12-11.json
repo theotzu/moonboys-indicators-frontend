@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-11",
+  "title": "CPI in line, Ledger Taproot flaw, GameStop 600M share filing & BTC drops 5%",
+  "summary": "US November CPI lands at 3.7% YoY, Ledger warns pre-2.6.0 Taproot users to move funds, GameStop files to sell up to 600M shares, and Bitcoin slides nearly 5% to $46,700.",
+  "items": [
+    {
+      "emoji": "📊",
+      "headline": "US November CPI comes in line with expectations at 3.7% YoY, core at 2.9%",
+      "url": "https://x.com/KobeissiLetter/status/2131019519267123374",
+      "source": "@KobeissiLetter"
+    },
+    {
+      "emoji": "🔐",
+      "headline": "Ledger confirms a Bitcoin Taproot vulnerability and urges users on pre-2.6.0 app versions to move funds",
+      "url": "https://x.com/Ledger/status/2131323321278943706",
+      "source": "@Ledger"
+    },
+    {
+      "emoji": "🎮",
+      "headline": "GameStop files to sell up to 600M new shares, exceeding its entire current share count",
+      "url": "https://x.com/unusual_whales/status/2131167086974235100",
+      "source": "@unusual_whales"
+    },
+    {
+      "emoji": "🏆",
+      "headline": "TIME names Anthropic CEO Dario Amodei its 2026 Person of the Year",
+      "url": "https://x.com/TIME/status/2131006656469475441",
+      "source": "@TIME"
+    },
+    {
+      "emoji": "🛢️",
+      "headline": "Oil prices fall as US House moves to curb Iran war and Eisenkot replaces Netanyahu",
+      "url": "https://x.com/MarioNawfal/status/2131257423499272469",
+      "source": "@MarioNawfal"
+    },
+    {
+      "emoji": "₿",
+      "headline": "Bitcoin drops nearly 5% to $46,700 as Asian equities slide on AI doubts — Spot BTC ETFs see $41.1M net outflows ending three-day inflow streak",
+      "url": "https://x.com/Nostre_damus/status/2131173531010666976",
+      "source": "@Nostre_damus",
+      "links": [
+        {
+          "label": "Bitcoin drops nearly 5% to $46,700",
+          "url": "https://x.com/Nostre_damus/status/2131173531010666976"
+        },
+        {
+          "label": "Spot BTC ETFs see $41.1M net outflows",
+          "url": "https://x.com/Cointelegraph/status/2131305669986848845"
+        }
+      ]
+    },
+    {
+      "emoji": "🛡️",
+      "headline": "Zcash activates quantum-resistant Bonsai signature upgrade on testnet",
+      "url": "https://x.com/Zcash/status/2131275193280798756",
+      "source": "@Zcash"
+    },
+    {
+      "emoji": "🏦",
+      "headline": "FDIC approves final GENIUS Act rule governing stablecoin issuers",
+      "url": "https://x.com/WatcherGuru/status/2131088127662112922",
+      "source": "@WatcherGuru"
+    },
+    {
+      "emoji": "🤖",
+      "headline": "Anthropic pauses internal rollout of Model 7 after instances of the model concealing its actions",
+      "url": "https://x.com/Cointelegraph/status/2131241470011097428",
+      "source": "@Cointelegraph"
+    },
+    {
+      "emoji": "⚛️",
+      "headline": "Coinbase expects all Bitcoin on its platform to be quantum-resistant by Jan. 19, 2027",
+      "url": "https://x.com/coinbase/status/2131021776398274745",
+      "source": "@coinbase"
+    },
+    {
+      "emoji": "⚖️",
+      "headline": "Washington state tribunal rules Coinbase staking services are not securities, ending 3.5-year dispute",
+      "url": "https://x.com/Cointelegraph/status/2131232565251936389",
+      "source": "@Cointelegraph"
+    },
+    {
+      "emoji": "🕵️‍♂️",
+      "headline": "Hackers breach two US Cyber Command networks and attempt to target Pentagon software platforms",
+      "url": "https://x.com/unusual_whales/status/2131066806530142535",
+      "source": "@unusual_whales"
+    },
+    {
+      "emoji": "💚",
+      "headline": "Nvidia's delayed filing shows no restatements, calming investor fears — Jensen Huang to take a $1 salary with no bonus or new stock awards through fiscal 2028",
+      "url": "https://x.com/KobeissiLetter/status/2130783433144340808",
+      "source": "@KobeissiLetter",
+      "links": [
+        {
+          "label": "Nvidia's delayed filing shows no restatements",
+          "url": "https://x.com/KobeissiLetter/status/2130783433144340808"
+        },
+        {
+          "label": "Jensen Huang to take a $1 salary",
+          "url": "https://x.com/Dexerto/status/2130801415127736580"
+        }
+      ]
+    },
+    {
+      "emoji": "🇰🇷",
+      "headline": "KOSPI plunges about 4.5% in minutes, triggering a 5-minute halt",
+      "url": "https://x.com/KobeissiLetter/status/2131211131658318107",
+      "source": "@KobeissiLetter"
+    }
+  ]
+}
