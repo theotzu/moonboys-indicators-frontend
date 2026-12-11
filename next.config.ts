@@ -4,13 +4,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/tools",
+        destination: "/#tools",
+        permanent: true,
+      },
+      {
         source: "/free-stuff",
-        destination: "/tools",
+        destination: "/#tools",
         permanent: true,
       },
       {
         source: "/analytics",
-        destination: "/tools",
+        destination: "/#tools",
         permanent: true,
       },
       {

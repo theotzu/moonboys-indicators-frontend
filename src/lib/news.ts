@@ -16,6 +16,9 @@ export type NewsItem = {
   url?: string;
   source?: string;
   links?: NewsLink[];
+  avatar?: string;
+  authorHandle?: string;
+  image?: string;
 };
 
 export type NewsIssue = {
@@ -86,6 +89,9 @@ function parseIssue(data: unknown, file: string): NewsIssue {
       url: optionalUrl(item.url),
       source: optionalString(item.source),
       links: links.length > 0 ? links : undefined,
+      avatar: optionalUrl(item.avatar),
+      authorHandle: optionalString(item.authorHandle),
+      image: optionalUrl(item.image),
     });
   }
 

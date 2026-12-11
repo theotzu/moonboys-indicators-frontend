@@ -1,9 +1,29 @@
+import Link from "next/link";
 import { SOCIAL_LINKS } from "@/lib/socials";
+
+const FOOTER_LINKS = [
+  { label: "Desk", href: "/desk" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Icons", href: "/icons" },
+  { label: "News", href: "/#news" },
+];
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-blue-500/20 px-6 py-10 mt-12">
       <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
+        <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+          {FOOTER_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-gray-400 transition-colors hover:text-cyan-300"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
         <div className="flex flex-wrap justify-center gap-2">
           {SOCIAL_LINKS.map((s) => (
             <a
