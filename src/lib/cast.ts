@@ -48,4 +48,7 @@ export const GUESTS: Person[] = [
     episodeId: "WE_Shqt9M9k",
     episodeTitle: "Cash, Gold, Bitcoin or ETFs? Free Advice Guy Breaks It Down",
   },
+  // Guest, not a host. Listed with the archive chips only.
+  { name: "Rom Reactor", handle: "vickzinbk" },
+  { name: "urawizardjustin", handle: "urawizardjustin" },
 ];

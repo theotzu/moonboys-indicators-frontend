@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { IconPackActions } from "../share-link-button";
 
 const EMAIL_LINK =
@@ -10,7 +11,7 @@ export default function IconsPage() {
         Skip to content
       </a>
       <p className="home-link">
-        <a href="/">← Moon Boys</a>
+        <Link href="/">← Moon Boys</Link>
       </p>
 
       <main id="main">

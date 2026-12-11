@@ -16,7 +16,7 @@ import Image from "next/image";
  *
  * Theo, 2026-09-19: Position Desk joins as the first TRADING tool. It isn't a
  * streamer widget and it isn't a TradingView script, so each entry now names
- * its `group` and /free-stuff shows one heading per group. The button text and
+ * its `group` and /analytics shows one heading per group. The button text and
  * image alt were countdown-specific strings in the card; they are per-entry
  * fields now.
  *

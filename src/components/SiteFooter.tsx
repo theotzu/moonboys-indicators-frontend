@@ -1,0 +1,40 @@
+import { SOCIAL_LINKS } from "@/lib/socials";
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-blue-500/20 px-6 py-10 mt-12">
+      <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
+        <div className="flex flex-wrap justify-center gap-2">
+          {SOCIAL_LINKS.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              className="flex items-center justify-center w-10 h-10 rounded-full text-gray-400 hover:text-blue-300 hover:bg-blue-500/10 transition-colors text-base"
+            >
+              {s.svgPath ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <path d={s.svgPath} />
+                </svg>
+              ) : (
+                <i className={s.icon} aria-hidden="true"></i>
+              )}
+            </a>
+          ))}
+        </div>
+
+        <p className="text-gray-500 text-xs text-center">
+          © {new Date().getFullYear()} Moon Boys. Not financial advice.
+        </p>
+      </div>
+    </footer>
+  );
+}

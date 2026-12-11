@@ -1,3 +1,4 @@
+import { NotableGuestChips } from "@/components/CastSection";
 import { EpisodeThumbnail } from "@/components/EpisodeThumbnail";
 import { getLatestEpisodes, PODCAST_PLAYLIST_URL } from "@/lib/latestEpisode";
 
@@ -6,18 +7,18 @@ export async function LatestEpisodes() {
 
   return (
     <section
-      id="podcast"
-      className="px-6 py-16 max-w-6xl mx-auto w-full border-t border-blue-500/10"
+      id="episodes"
+      className="scroll-mt-24 px-6 py-16 max-w-6xl mx-auto w-full border-t border-blue-500/10"
     >
       <div className="text-center mb-8">
         <p className="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-2">
-          Moon Boys Podcast
+          Podcast archive
         </p>
         <h2 className="text-3xl md:text-4xl font-bold mb-3">
-          Latest <span className="text-cyan-300">Episodes</span>
+          Episodes
         </h2>
         <p className="text-gray-400 text-sm max-w-xl mx-auto">
-          Recent shows from the podcast.
+          The podcast archive. Recent episodes from the Moon Boys show, with room for future ones.
         </p>
       </div>
 
@@ -87,6 +88,8 @@ export async function LatestEpisodes() {
           </a>
         ))}
       </div>
+
+      <NotableGuestChips />
 
       <div className="mt-8 text-center">
         <a

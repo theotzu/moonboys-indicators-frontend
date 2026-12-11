@@ -3,7 +3,7 @@
  *
  * Lifted out of IndicatorChart when the home page stopped carrying the full
  * section (2026-09-05). Two places now need to know what the indicators ARE —
- * the cards on /free-stuff and the teaser on the home page — and a list that
+ * the cards on /analytics and the teaser on the home page — and a list that
  * lives inside one component cannot be read by the other without importing a
  * component to get at its constants.
  */
