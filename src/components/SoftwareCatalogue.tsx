@@ -87,15 +87,6 @@ const MARKET: StoreProduct[] = [
     views: PORTFOLIO_VIEWS,
   },
   {
-    id: line.id,
-    title: line.label,
-    description: "44, 125, and 200-day trend bands for any asset.",
-    href: line.scriptUrl,
-    external: true,
-    image: line.image,
-    imageAlt: `${line.label} preview`,
-  },
-  {
     id: positionDesk.id,
     title: positionDesk.label,
     description: "Spot and leverage trades marked against live prices.",
@@ -103,6 +94,18 @@ const MARKET: StoreProduct[] = [
     external: true,
     image: positionDesk.image,
     imageAlt: positionDesk.imageAlt,
+  },
+];
+
+const INDICATOR_LANE: StoreProduct[] = [
+  {
+    id: line.id,
+    title: line.label,
+    description: "44, 125, and 200-day trend bands for any asset.",
+    href: line.scriptUrl,
+    external: true,
+    image: line.image,
+    imageAlt: `${line.label} preview`,
   },
 ];
 
@@ -226,6 +229,7 @@ export function SoftwareCatalogue({ heading = "h2" }: { heading?: "h2" | "h3" })
   return (
     <div className="flex flex-col gap-10">
       <Lane title="Market & Trading" products={MARKET} heading={heading} />
+      <Lane title="Indicators" products={INDICATOR_LANE} heading={heading} />
       <Lane title="Creator & Desktop" products={CREATOR} heading={heading} />
     </div>
   );

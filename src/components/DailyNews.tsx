@@ -77,7 +77,7 @@ export function DailyNews() {
             ) : null}
 
             {latestIssue.items.length > 0 ? (
-              <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <ul className="mt-6 columns-1 gap-4 md:columns-2">
                 {latestIssue.items.map((item, index) => (
                   <NewsItemCard key={`${item.headline}-${index}`} item={item} titleAs="h4" />
                 ))}
