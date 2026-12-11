@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { Web3Providers } from "@/components/Web3Providers";
 import { Navbar } from "@/components/Navbar";
 
