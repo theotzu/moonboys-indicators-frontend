@@ -20,7 +20,7 @@ export default function IconsPage() {
             <h1 id="hero-title">
               Folder Emoji
               <br />
-              <span className="gold">Icon Pack</span>
+              <span className="accent">Icon Pack</span>
             </h1>
             <p className="subtitle">
               43 custom 3D emoji folder icons for Windows — free download
@@ -84,7 +84,7 @@ export default function IconsPage() {
         <section className="how" aria-labelledby="how-title">
           <p className="pill">How it works</p>
           <h2 id="how-title">
-            How to <span className="gold">use it</span>
+            How to <span className="accent">use it</span>
           </h2>
           <ol className="steps">
             <li className="step">
