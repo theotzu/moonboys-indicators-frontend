@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { Barlow_Condensed, Geist, Inter } from "next/font/google";
+import { Navbar } from "@/components/Navbar";
+import "../globals.css";
 import "./icons.css";
 
 const barlow = Barlow_Condensed({
@@ -14,6 +16,11 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+});
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
 });
 
 const title = "Folder Emoji Icon Pack: Free Download for Windows";
@@ -75,8 +82,13 @@ export default function IconsLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-CA" className={`${barlow.variable} ${inter.variable}`}>
-      <body>{children}</body>
+    <html lang="en-CA" className={`${barlow.variable} ${inter.variable} ${geistSans.variable}`}>
+      <body>
+        <div className="site-nav">
+          <Navbar />
+        </div>
+        {children}
+      </body>
     </html>
   );
 }

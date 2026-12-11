@@ -1,0 +1,47 @@
+You are helping me give my Windows folders custom emoji icons using the **Folder Emoji Icon Pack** I downloaded and extracted. Work carefully, ask before changing anything, and follow these rules exactly.
+
+**Safety rules**
+- Never touch these folders or anything inside them: `Windows`, `Program Files`, `Program Files (x86)`, `ProgramData`, `Users`, `AppData`, `$Recycle.Bin`, `System Volume Information`, `Recovery`, `PerfLogs`, `inetpub`.
+- Only change the folders I approve in the mapping table.
+- If a step fails with "access denied", skip that folder, carry on, and list it in your report. Don't try to get around it (no taking ownership, no changing permissions).
+- Don't delete anything except as described in the revert steps.
+
+**Steps**
+
+1. **Find the pack.** Ask me where I extracted the zip if you can't find it. It contains an `icons` folder with files like `videos.ico`, `music.ico` and `documents.ico`.
+
+2. **List folders.** Ask me which drives to do (for example C:, D:, F:). List only the top-level folders on each drive, skipping the protected folders above.
+
+3. **Propose a mapping.** Show me a table with three columns: folder, proposed icon, and why. Pick the closest icon by meaning; if nothing fits, write "leave as is". Mention any folder that already has a custom icon (a hidden `desktop.ini` file). Then **stop and wait for my OK**. Change the table if I ask.
+
+4. **Copy the icons to a stable place.**
+   - Normal drives: copy the whole `icons` folder's `.ico` files to `%USERPROFILE%\FolderIcons`.
+   - Removable drives (SD cards, USB sticks): copy them to `<drive>\.folder-icons` on that drive instead, and mark that folder hidden (`attrib +h`).
+
+5. **For each approved folder:**
+   1. If the folder has a `desktop.ini`, back it up to `desktop.ini.bak`. If `desktop.ini.bak` already exists, don't overwrite it. If the existing `desktop.ini` was written by this pack, don't back it up.
+   2. Write `desktop.ini` as **UTF-16 LE with BOM**, containing exactly:
+      ```
+      [.ShellClassInfo]
+      IconResource=<icon path>,0
+      ```
+      - Normal drives: `<icon path>` is the full path, e.g. `C:\Users\<me>\FolderIcons\videos.ico`.
+      - Removable drives: use a relative path, e.g. `..\.folder-icons\videos.ico`, so it still works if the drive letter changes.
+   3. Mark `desktop.ini` hidden + system: `attrib +h +s "<folder>\desktop.ini"`.
+   4. Make Explorer read it: `attrib +r "<folder>"`. On removable drives also run `attrib +s "<folder>"`.
+
+   PowerShell example for writing the file:
+   ```powershell
+   [IO.File]::WriteAllLines("$folder\desktop.ini", @('[.ShellClassInfo]', "IconResource=$icon,0", ''), [Text.Encoding]::Unicode)
+   ```
+
+6. **Refresh the icons:** run `ie4uinit.exe -show`. If some folders still show the old icon, tell me to press F5 or sign out and back in.
+
+7. **Report** which folders got which icon, which were skipped, and any access-denied folders.
+
+**How to revert**
+- If `<folder>\desktop.ini.bak` exists: delete the current `desktop.ini`, rename `desktop.ini.bak` back to `desktop.ini`, and mark it hidden + system.
+- Otherwise, if the folder's `desktop.ini` points to `FolderIcons` or `.folder-icons`: delete that `desktop.ini` and run `attrib -r "<folder>"` (and `attrib -s "<folder>"` on removable drives).
+- Then run `ie4uinit.exe -show`.
+- The icon folder (`%USERPROFILE%\FolderIcons` or `<drive>\.folder-icons`) can be deleted once no folder uses it.
+- The pack's `scripts\revert-icons.ps1` does this automatically: `.\revert-icons.ps1 -Drives C,D`.

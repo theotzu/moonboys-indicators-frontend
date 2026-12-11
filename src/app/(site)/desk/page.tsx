@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/desk" },
   openGraph: {
-    title: "Moon Boys Desk — Moon Boys Analytics",
+    title: "Moon Boys Desk — Moon Boys",
     description,
     url: "/desk",
   },
   twitter: {
-    title: "Moon Boys Desk — Moon Boys Analytics",
+    title: "Moon Boys Desk — Moon Boys",
     description,
   },
 };

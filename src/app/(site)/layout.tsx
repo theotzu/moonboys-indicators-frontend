@@ -10,28 +10,28 @@ const geistSans = Geist({
 });
 
 const description =
-  "Crypto market intelligence and trading software from Moon Boys. Live macro liquidity, spot ETF flows, and the desk, indicator, and tools we ship.";
+  "Free software for streamers, content creators, traders, and analysts.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.moonboyspod.com"),
   title: {
-    default: "Moon Boys Analytics | Crypto Market Intelligence",
-    template: "%s — Moon Boys Analytics",
+    default: "Moon Boys",
+    template: "%s — Moon Boys",
   },
   description,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Moon Boys Analytics | Crypto Market Intelligence",
+    title: "Moon Boys",
     description,
     type: "website",
     url: "https://www.moonboyspod.com",
-    siteName: "Moon Boys Analytics",
+    siteName: "Moon Boys",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moon Boys Analytics | Crypto Market Intelligence",
+    title: "Moon Boys",
     description,
     creator: "@moonboyspodcast",
   },

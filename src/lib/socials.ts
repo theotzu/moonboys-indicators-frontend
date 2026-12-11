@@ -27,7 +27,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { label: "Instagram",  href: "https://www.instagram.com/moonboyspodcast",     icon: "fab fa-instagram" },
   { label: "TikTok",     href: "https://www.tiktok.com/@moonboyspodcast",       icon: "fab fa-tiktok" },
   { label: "Telegram",   href: "https://t.me/moonboyspod",                      icon: "fab fa-telegram" },
-  { label: "Patreon",    href: "https://www.patreon.com/cw/moonboyspodcast",    icon: "fab fa-patreon" },
   { label: "Newsletter", href: "https://substack.com/@moonmag",                 icon: "fas fa-envelope" },
   { label: "Linktree",   href: "https://linktr.ee/moonboyspodcast",             icon: "fas fa-link" },
 ];

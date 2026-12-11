@@ -18,33 +18,26 @@ export default function HomePage() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
-            Crypto market intelligence
-          </p>
           <h1 className="text-5xl font-extrabold leading-none tracking-tight sm:text-6xl md:text-7xl">
-            Moon Boys{" "}
             <span className="bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">
-              Analytics
+              Moon Boys
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-300 md:text-xl">
-            Live macro and ETF tracking, market dashboards, and the trading software we ship.
-          </p>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-400">
-            Moon Boys is a pod — a zone on the internet. We ship software.
+            Free software for streamers, content creators, traders, and analysts.
           </p>
           <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
             <Link
               href="/desk"
               className="rounded-lg bg-blue-500 px-8 py-3 font-bold text-white transition-colors hover:bg-blue-400"
             >
-              Launch Moon Boys Desk
+              Open Desk
             </Link>
             <Link
-              href="/analytics"
+              href="/tools"
               className="rounded-lg border border-cyan-400/60 px-8 py-3 font-bold text-cyan-300 transition-colors hover:bg-cyan-500/10"
             >
-              Explore Analytics & Tools
+              Browse tools
             </Link>
           </div>
         </div>
@@ -54,20 +47,10 @@ export default function HomePage() {
         aria-labelledby="software-heading"
         className="mx-auto w-full max-w-6xl border-t border-blue-500/10 px-6 py-16"
       >
-        <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-cyan-300">
-              Live software
-            </p>
-            <h2 id="software-heading" className="text-3xl font-bold md:text-4xl">
-              Analytics & tools
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-gray-400 md:text-right">
-            Macro dashboards, the flagship indicator, and the utilities beside them.
-          </p>
-        </div>
-        <SoftwareCatalogue variant="home" />
+        <h2 id="software-heading" className="mb-8 text-3xl font-bold md:text-4xl">
+          Software
+        </h2>
+        <SoftwareCatalogue heading="h3" />
       </section>
 
       <LatestEpisodes />
