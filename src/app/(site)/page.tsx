@@ -5,8 +5,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SoftwareCatalogue } from "@/components/SoftwareCatalogue";
 
 const HERO_LINKS = [
-  { label: "Software", href: "#tools" },
   { label: "News", href: "#news" },
+  { label: "Software", href: "#tools" },
   { label: "Podcast", href: "#podcast" },
 ] as const;
 
@@ -46,10 +46,12 @@ export default function HomePage() {
         </div>
       </section>
 
+      <DailyNews />
+
       <section
         id="tools"
         aria-labelledby="software-heading"
-        className="mx-auto w-full max-w-6xl scroll-mt-[72px] border-t border-blue-500/10 px-6 py-16"
+        className="mx-auto w-full max-w-6xl scroll-mt-[72px] px-6 py-16"
       >
         <h2 id="software-heading" className="mb-8 text-3xl font-bold md:text-4xl">
           Software
@@ -57,7 +59,6 @@ export default function HomePage() {
         <SoftwareCatalogue heading="h3" />
       </section>
 
-      <DailyNews />
       <LatestEpisodes />
       <SiteFooter />
     </>
