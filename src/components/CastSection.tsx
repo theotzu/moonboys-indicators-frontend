@@ -44,24 +44,26 @@ function profileHref(p: Person) {
 function HostCard({ p }: { p: Person }) {
   const href = profileHref(p);
   const subtitle = subtitleFor(p);
-  const Wrap = href ? "a" : "div";
-  return (
-    <Wrap
-      {...(href
-        ? { href, target: "_blank" as const, rel: "noopener noreferrer" }
-        : {})}
-      className="group w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] flex flex-col items-center text-center gap-3 p-4 rounded-xl border border-blue-500/20 bg-[#0f1729]/60 hover:border-blue-400/50 hover:bg-blue-500/5 transition-colors"
-    >
+  const className =
+    "group flex h-full w-full flex-col items-center gap-3 rounded-xl border border-blue-500/20 bg-[#0f1729]/60 p-4 text-center transition-colors hover:border-cyan-400/50 hover:bg-[#0f1729] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300";
+  const body = (
+    <>
       <PersonAvatar p={p} size="lg" />
       <div>
-        <p className="font-semibold text-white text-sm">{p.name}</p>
-        {subtitle && (
-          <p className="text-blue-300/80 text-xs mt-0.5 group-hover:text-blue-300">
-            {subtitle}
-          </p>
-        )}
+        <p className="text-sm font-semibold text-white">{p.name}</p>
+        {subtitle ? (
+          <p className="mt-0.5 text-xs text-blue-300/80 group-hover:text-blue-300">{subtitle}</p>
+        ) : null}
       </div>
-    </Wrap>
+    </>
+  );
+  if (!href) {
+    return <div className={className}>{body}</div>;
+  }
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {body}
+    </a>
   );
 }
 
@@ -117,28 +119,34 @@ export function HostsSection() {
   return (
     <section
       id="hosts"
-      className="px-6 py-16 max-w-6xl mx-auto w-full border-t border-blue-500/10"
+      aria-labelledby="hosts-heading"
+      className="mt-14 scroll-mt-24 border-t border-blue-500/10 pt-14"
     >
-      <div className="text-center mb-10">
-        <h2 className="text-3xl md:text-4xl font-bold mb-3">
+      <div className="mb-10 text-center">
+        <h2 id="hosts-heading" className="mb-3 text-3xl font-bold md:text-4xl">
           The <span className="text-blue-300">Hosts</span>
         </h2>
-        <p className="text-gray-400 text-sm max-w-xl mx-auto">
+        <p className="mx-auto max-w-xl text-sm text-gray-400">
           The voices behind Moon Boys.
         </p>
       </div>
-      <div className="flex flex-wrap justify-center gap-4">
+      <ul className="flex flex-wrap justify-center gap-4">
         {HOSTS.map((h) => (
-          <HostCard key={h.name} p={h} />
+          <li
+            key={h.name}
+            className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)]"
+          >
+            <HostCard p={h} />
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
 
 export function NotableGuestChips() {
   return (
-    <div className="mt-8">
+    <div className="mt-12">
       <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-400">
         Notable guests
       </p>

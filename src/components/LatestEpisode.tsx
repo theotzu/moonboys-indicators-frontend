@@ -1,4 +1,4 @@
-import { NotableGuestChips } from "@/components/CastSection";
+import { HostsSection, NotableGuestChips } from "@/components/CastSection";
 import { EpisodeThumbnail } from "@/components/EpisodeThumbnail";
 import { getLatestEpisodes, PODCAST_PLAYLIST_URL } from "@/lib/latestEpisode";
 
@@ -88,6 +88,8 @@ export async function LatestEpisodes() {
           </a>
         ))}
       </div>
+
+      <HostsSection />
 
       <NotableGuestChips />
 
