@@ -81,26 +81,6 @@ export default function FreeStuffPage() {
           <ToolCards group="windows" />
         </div>
 
-        <div id="coming-soon" className="mt-16 scroll-mt-24">
-          <h2 className="text-2xl font-bold mb-1">Coming soon</h2>
-          <p className="text-gray-500 text-xs mb-5">
-            In progress. Nothing to open yet.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <div className="w-full sm:w-[calc(50%-0.5rem)] rounded-xl border border-blue-500/25 bg-[#0f1729]/60 p-5 flex flex-col gap-3">
-              <div className="flex items-start justify-between gap-2">
-                <p className="font-semibold text-white text-sm">ManyChat Integration</p>
-                <span className="px-1.5 py-0.5 text-xs rounded-full border whitespace-nowrap border-cyan-500/40 text-cyan-300 bg-cyan-500/10">
-                  Coming soon
-                </span>
-              </div>
-              <p className="text-gray-400 text-xs leading-relaxed">
-                A ManyChat connection for Moon Boys. Not available yet.
-              </p>
-            </div>
-          </div>
-        </div>
-
         <div className="mt-16 text-center">
           <Link
             href="/"
