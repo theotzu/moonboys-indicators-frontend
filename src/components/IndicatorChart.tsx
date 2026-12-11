@@ -16,12 +16,14 @@ export function IndicatorChart() {
         </span>
       </div>
 
-      {/* Indicator cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {/* Indicator cards. Flex-wrap and centre so a single card sits in the
+          middle at one column's width, matching the tool cards, instead of
+          hugging the left of a two-column grid. */}
+      <div className="flex flex-wrap justify-center gap-4">
         {INDICATORS.map((ind) => (
           <div
             key={ind.id}
-            className="rounded-xl border border-blue-500/25 bg-[#0f1729]/60 overflow-hidden flex flex-col"
+            className="w-full sm:w-[calc(50%-0.5rem)] rounded-xl border border-blue-500/25 bg-[#0f1729]/60 overflow-hidden flex flex-col"
           >
             {/* Screenshot preview */}
             <div className="relative w-full aspect-video bg-[#0f1729] border-b border-blue-500/15">

@@ -50,7 +50,7 @@ function HostCard({ p }: { p: Person }) {
       {...(href
         ? { href, target: "_blank" as const, rel: "noopener noreferrer" }
         : {})}
-      className="group flex flex-col items-center text-center gap-3 p-4 rounded-xl border border-blue-500/20 bg-[#0f1729]/60 hover:border-blue-400/50 hover:bg-blue-500/5 transition-colors"
+      className="group w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)] flex flex-col items-center text-center gap-3 p-4 rounded-xl border border-blue-500/20 bg-[#0f1729]/60 hover:border-blue-400/50 hover:bg-blue-500/5 transition-colors"
     >
       <PersonAvatar p={p} size="lg" />
       <div>
@@ -127,7 +127,7 @@ export function HostsSection() {
           The voices behind Moon Boys.
         </p>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+      <div className="flex flex-wrap justify-center gap-4">
         {HOSTS.map((h) => (
           <HostCard key={h.name} p={h} />
         ))}

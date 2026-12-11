@@ -8,7 +8,7 @@
 
 **Moon Boys Indicators** is the web frontend for the Moon Boys Podcast — a crypto trading & analysis show. The site serves two purposes:
 
-1. **Free landing page** — live TradingView chart embed + cards for all 4 published Pine Script indicators with direct links to add them in TradingView.
+1. **Free landing page** — live TradingView chart embed + a card for the published Pine Script indicator, with a direct link to add it in TradingView.
 2. **Web3 subscription (Phase 2)** — users connect their wallet and pay on-chain (ETH on Base L2) to unlock premium indicator access. The `/subscribe` page is scaffolded but **not linked in the nav** until paid indicators exist.
 
 The site is deployed to **Vercel** under a collaborator's account. Merging to `main` triggers an automatic deploy.
@@ -107,23 +107,15 @@ The `.env.local` file is gitignored. For Vercel, add env vars in the dashboard u
 
 ---
 
-## 7. The 4 Indicators
+## 7. The Indicator
 
-All are open-source Pine Script™ tools published on TradingView. **TradingView embeds cannot load user-published scripts** — this is a hard platform restriction. The site shows a live price chart and links users to each script page to add them to their own TradingView charts.
+Moon Boys Line is an open-source Pine Script™ tool published on TradingView. **TradingView embeds cannot load user-published scripts** — this is a hard platform restriction. The site shows a live price chart and links users to the script page to add it to their own TradingView charts.
 
 | Indicator | Author | BTC Only? | TradingView URL |
 |---|---|---|---|
 | Moon Boys Line | theotzu | No | https://www.tradingview.com/script/5xZSUQ3b-MoonBoys-Line/ |
-| Dollarized Volume | VickzinBK | No | https://www.tradingview.com/script/GKRGy2vD-Moon-Boys-Dollarized-Volume/ |
-| BTC Production Cost Daily | VickzinBK | Yes | https://www.tradingview.com/script/kDOElEFI-Moon-Boys-BTC-Production-Cost-Daily/ |
-| BTC Liquidation Heatmap | VickzinBK | Yes | https://www.tradingview.com/script/L5TplYwb-Moon-Boys-BTC-Liquidation-Heatmap/ |
 
 **Moon Boys Line** — 44/125/200-day SMAs with gold/blue/gray colour band showing trend regime.
-**Dollarized Volume** — Volume × Price, shows real capital flow. Works on any asset.
-**BTC Production Cost** — CBECI-based mining cost with 378 data points (2011–2026). Macro support zones.
-**BTC Liquidation Heatmap** — Binance + Bybit futures OI liquidation zones, heat-mapped by significance.
-
-The BTC-only cards automatically dim/disable when a non-BTC asset is selected in the chart switcher.
 
 ---
 
@@ -133,9 +125,6 @@ Each indicator card has an image slot. Images go in `/public/indicators/` with t
 
 ```
 public/indicators/moon-boys-line.png
-public/indicators/dollarized-volume.png
-public/indicators/btc-production-cost.png
-public/indicators/liquidation-heatmap.png
 ```
 
 **How to get them**: Go to each TradingView script page → screenshot or right-click save the chart preview image at the top. Recommended size: **800×450px** (16:9). PNG or JPG both work.
@@ -216,7 +205,7 @@ It is **intentionally not linked in the Navbar** until paid indicators are ready
 - [x] Next.js 15 + Tailwind + TypeScript scaffold
 - [x] Landing page: hero, ticker tape, live chart, indicator cards, community section
 - [x] TradingView embed with BTC/ETH/SOL/BNB asset switcher
-- [x] 4 indicator cards with descriptions, tags, BTC-only gating
+- [x] Indicator card with description and tags
 - [x] All social links in Navbar, Community section, and Footer
 - [x] Subscribe page scaffolded (hidden from nav)
 - [ ] **Add indicator screenshots** to `public/indicators/` (see Section 8)

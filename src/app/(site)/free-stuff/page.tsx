@@ -18,7 +18,7 @@ import { ToolCards } from "@/components/ToolCards";
 export const metadata: Metadata = {
   title: "Free Stuff | Moon Boys Podcast",
   description:
-    "Free open-source TradingView indicators, trading tools, streaming widgets, and a Windows folder icon pack from the Moon Boys Podcast — trend regimes, mining cost floors, liquidation heatmaps, capital flow, a live spot and leverage position tracker, a stream countdown overlay for OBS, and 43 emoji folder icons. No signup, no paywall.",
+    "Free open-source TradingView indicators, trading tools, streaming widgets, and a Windows folder icon pack from the Moon Boys Podcast — trend regimes, a live spot and leverage position tracker, a stream countdown overlay for OBS, and 43 emoji folder icons. No signup, no paywall.",
   alternates: { canonical: "/free-stuff" },
   openGraph: {
     title: "Free Stuff | Moon Boys Podcast",
