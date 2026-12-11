@@ -9,13 +9,12 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const description =
-  "Free software for streamers, content creators, traders, and analysts.";
+const description = "Software, news, and podcast.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.moonboyspod.com"),
   title: {
-    default: "Moon Boys",
+    default: "Moon Boys Pod",
     template: "%s — Moon Boys",
   },
   description,
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Moon Boys",
+    title: "Moon Boys Pod",
     description,
     type: "website",
     url: "https://www.moonboyspod.com",
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moon Boys",
+    title: "Moon Boys Pod",
     description,
     creator: "@moonboyspodcast",
   },

@@ -1,5 +1,6 @@
 import type { NewsItem, NewsIssue } from "@/lib/news";
 import { formatNewsDate } from "@/lib/news";
+import { TweetImage } from "@/components/TweetImage";
 
 function ExternalLink({
   href,
@@ -13,29 +14,6 @@ function ExternalLink({
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
-    </a>
-  );
-}
-
-function TweetImage({ src, href }: { src: string; href?: string }) {
-  const image = (
-    // External tweet media (pbs.twimg.com and article hosts). A plain img
-    // avoids next/image remotePatterns for every publisher.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      alt=""
-      loading="lazy"
-      referrerPolicy="no-referrer"
-      className="aspect-video w-full object-cover"
-    />
-  );
-
-  if (!href) return image;
-
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="block overflow-hidden">
-      {image}
     </a>
   );
 }
@@ -65,9 +43,9 @@ export function NewsItemCard({
   const badge = item.authorHandle || item.source;
 
   return (
-    <li className="flex h-full flex-col overflow-hidden rounded-xl border border-blue-500/25 bg-[#070b16]/80">
+    <li className="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-xl border border-blue-500/25 bg-[#070b16]/80 align-top">
       {item.image ? <TweetImage src={item.image} href={item.url} /> : null}
-      <div className="flex min-w-0 flex-1 gap-3 p-4">
+      <div className="flex min-w-0 gap-3 p-4">
         {item.avatar ? <AccountAvatar src={item.avatar} /> : null}
         <div className="min-w-0 flex-1">
           {item.emoji || badge ? (
@@ -141,7 +119,7 @@ export function NewsIssueView({
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-gray-300">{issue.summary}</p>
       ) : null}
       {issue.items.length > 0 ? (
-        <ul className="mt-6 flex flex-col gap-4">
+        <ul className="mt-6">
           {issue.items.map((item, index) => (
             <NewsItemCard key={`${item.headline}-${index}`} item={item} />
           ))}

@@ -1,9 +1,14 @@
 import { DailyNews } from "@/components/DailyNews";
 import { TradingViewTicker } from "@/components/TradingViewWidget";
-import Link from "next/link";
 import { LatestEpisodes } from "@/components/LatestEpisode";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SoftwareCatalogue } from "@/components/SoftwareCatalogue";
+
+const HERO_LINKS = [
+  { label: "Software", href: "#tools" },
+  { label: "News", href: "#news" },
+  { label: "Podcast", href: "#podcast" },
+] as const;
 
 export default function HomePage() {
   return (
@@ -12,35 +17,32 @@ export default function HomePage() {
         <TradingViewTicker />
       </div>
 
-      <section className="relative overflow-hidden px-6 py-20 md:py-28">
+      <section className="relative overflow-hidden px-6 py-12 md:py-16">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute top-1/2 left-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/15 blur-[120px]" />
-          <div className="absolute top-1/2 left-1/3 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[120px]" />
+          <div className="absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/15 blur-[120px]" />
+          <div className="absolute top-1/2 left-1/3 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[120px]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <h1 className="text-5xl font-extrabold leading-none tracking-tight sm:text-6xl md:text-7xl">
+          <h1 className="text-balance text-5xl font-extrabold leading-none tracking-tight sm:text-6xl md:text-7xl">
             <span className="bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">
-              Moon Boys
+              Moon Boys Pod
             </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-300 md:text-xl">
-            Free software for streamers, content creators, traders, and analysts.
+          <p className="mt-5 text-lg font-medium tracking-tight text-gray-100 sm:text-xl md:text-2xl">
+            {HERO_LINKS.map(({ label, href }, index) => (
+              <span key={href}>
+                {index > 0 ? " " : null}
+                <a
+                  href={href}
+                  className="rounded-sm transition-colors hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+                >
+                  {label}
+                </a>
+                .
+              </span>
+            ))}
           </p>
-          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-            <Link
-              href="/desk"
-              className="rounded-lg bg-blue-500 px-8 py-3 font-bold text-white transition-colors hover:bg-blue-400"
-            >
-              Open Desk
-            </Link>
-            <Link
-              href="/#tools"
-              className="rounded-lg border border-cyan-400/60 px-8 py-3 font-bold text-cyan-300 transition-colors hover:bg-cyan-500/10"
-            >
-              Browse tools
-            </Link>
-          </div>
         </div>
       </section>
 

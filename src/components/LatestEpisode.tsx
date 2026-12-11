@@ -7,7 +7,7 @@ export async function LatestEpisodes() {
 
   return (
     <section
-      id="episodes"
+      id="podcast"
       className="scroll-mt-24 px-6 py-16 max-w-6xl mx-auto w-full border-t border-blue-500/10"
     >
       <div className="text-center mb-8">
