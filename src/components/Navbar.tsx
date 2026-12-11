@@ -7,7 +7,9 @@ import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
   { label: "Desk", href: "/desk" },
-  { label: "Analytics", href: "/analytics" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Tools", href: "/tools" },
+  { label: "News", href: "/news" },
   { label: "Icons", href: "/icons" },
   { label: "Episodes", href: "/#episodes" },
 ];
@@ -47,7 +49,7 @@ export function Navbar() {
             priority
             className="h-10 w-10 rounded-full sm:h-11 sm:w-11"
           />
-          <span className="sr-only">Moon Boys Analytics</span>
+          <span className="sr-only">Moon Boys</span>
         </Link>
 
         <div className="hidden items-center gap-4 sm:flex md:gap-6">

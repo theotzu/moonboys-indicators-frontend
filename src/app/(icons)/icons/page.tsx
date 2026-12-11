@@ -1,5 +1,12 @@
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
+import { CopyPromptButton } from "../copy-prompt-button";
 import { IconPackActions } from "../share-link-button";
+
+const AI_SETUP_PROMPT = fs
+  .readFileSync(path.join(process.cwd(), "src/app/(icons)/ai-setup-prompt.txt"), "utf8")
+  .trim();
 
 const EMAIL_LINK =
   "mailto:?subject=Folder%20Emoji%20Icon%20Pack%20(Windows)&body=Download%20the%20free%2043-icon%20Windows%20Folder%20Emoji%20pack%20on%20your%20PC%3A%20https%3A%2F%2Fwww.moonboyspod.com%2Ficons";
@@ -108,7 +115,7 @@ export default function IconsPage() {
               <div>
                 <h3>Apply the icons</h3>
                 <p>
-                  Hand <code>AI-INSTRUCTIONS.md</code> to Grok Bot, Claude, or
+                  Copy the setup prompt on this page into Grok, Claude, or
                   Codex, or run <code>scripts/apply-icons.ps1</code> directly in
                   PowerShell. The script matches folder names to icons and can
                   show a preview before changing anything.
@@ -129,6 +136,25 @@ export default function IconsPage() {
               </div>
             </li>
           </ol>
+        </section>
+
+        <section className="prompt-section" aria-labelledby="prompt-title">
+          <p className="pill">For your AI assistant</p>
+          <h2 id="prompt-title">
+            Setup <span className="accent">prompt</span>
+          </h2>
+          <div className="prompt">
+            <div className="prompt-head">
+              <p>
+                Copy this prompt and paste it into Grok, Claude, or Codex on
+                your Windows PC. It asks before changing any folder.
+              </p>
+              <CopyPromptButton prompt={AI_SETUP_PROMPT} />
+            </div>
+            <pre className="prompt-code">
+              <code>{AI_SETUP_PROMPT}</code>
+            </pre>
+          </div>
         </section>
       </main>
 

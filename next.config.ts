@@ -5,7 +5,17 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/free-stuff",
-        destination: "/analytics",
+        destination: "/tools",
+        permanent: true,
+      },
+      {
+        source: "/analytics",
+        destination: "/tools",
+        permanent: true,
+      },
+      {
+        source: "/subscribe",
+        destination: "/",
         permanent: true,
       },
     ];

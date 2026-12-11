@@ -146,7 +146,6 @@ All social links are real and live. The Linktree is: https://linktr.ee/moonboysp
 | Discord | https://discord.com/invite/8qf3PTuzYw |
 | Telegram | https://t.me/moonboyspod |
 | Twitch | https://www.twitch.tv/moonboyspodcast |
-| Patreon | https://www.patreon.com/cw/moonboyspodcast |
 | Newsletter | https://substack.com/@moonmag |
 
 ---

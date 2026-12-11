@@ -142,7 +142,7 @@ export function NotableGuestChips() {
       <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-400">
         Notable guests
       </p>
-      <ul className="flex flex-wrap justify-center gap-2">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
         {GUESTS.map((person) => {
           const href = profileHref(person);
           const showHandle =
@@ -164,7 +164,7 @@ export function NotableGuestChips() {
             </>
           );
           const className =
-            "inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-[#0f1729]/70 py-1 pl-1 pr-3 text-sm transition-colors hover:border-cyan-400/50 hover:bg-[#0f1729]";
+            "flex w-full items-center gap-2.5 rounded-full border border-blue-500/25 bg-[#0f1729]/70 py-1.5 pl-1.5 pr-4 text-sm transition-colors hover:border-cyan-400/50 hover:bg-[#0f1729]";
           return (
             <li key={person.name}>
               {href ? (
