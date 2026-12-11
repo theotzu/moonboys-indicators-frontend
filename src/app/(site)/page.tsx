@@ -1,3 +1,4 @@
+import { DailyNews } from "@/components/DailyNews";
 import { TradingViewTicker } from "@/components/TradingViewWidget";
 import Link from "next/link";
 import { LatestEpisodes } from "@/components/LatestEpisode";
@@ -53,6 +54,7 @@ export default function HomePage() {
         <SoftwareCatalogue heading="h3" />
       </section>
 
+      <DailyNews />
       <LatestEpisodes />
       <SiteFooter />
     </>
