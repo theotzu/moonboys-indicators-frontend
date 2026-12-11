@@ -1,55 +1,46 @@
-// Resolves the most recent Moon Boys episode for the site hero.
-//
-// WHY THIS IS NOT A FEED
-// ----------------------
-// YouTube's per-channel Atom feed (youtube.com/feeds/videos.xml) has 404'd /
-// 500'd for our channels while the channel's own HTML pages answered 200 — it
-// is not a dependable source. Separately, a channel's *uploads* listing
-// (/videos) does NOT include past live streams: a show that goes live has
-// episodes that simply never appear there. That combination is what made this
-// section show a 10-day-old upload while a 3-day-old livestream sat unlisted.
-//
-// SOURCE OF TRUTH: the channel-curated "Moon Boys Podcast" playlist. It is
-// editorially controlled, it contains livestreams and standard uploads alike,
-// and it excludes anything the channel doesn't add.
-//
-// SHORTS ARE EXCLUDED AT EVERY TIER:
-//   tier 1 (playlist) — items <= SHORT_MAX_SECONDS are dropped
-//   tier 2 (/streams) — the streams tab structurally contains no Shorts
-//   tier 3 (/videos)  — the uploads tab structurally contains no Shorts
-//   tier 4 (floor)    — a pinned long-form video
-//
-// FAILURES ARE LOUD: every tier that fails logs, and if we fall through to the
-// hardcoded floor the caller renders a visible warning instead of silently
-// showing stale content forever.
-
-export const PLAYLIST_ID = "PLGcPf3I2HipUDWN66CzUKqrWDRptDujFA"; // "Moon Boys Podcast"
+export const PLAYLIST_ID = "PLGcPf3I2HipUDWN66CzUKqrWDRptDujFA";
 export const CHANNEL_HANDLE = "MoonBoysPodcast";
+export const CHANNEL_ID = "UCUC6FnxuxRncfBNmYwJx5Eg";
 
-/** Anything this short is a Short, not an episode. */
+export const PODCAST_PLAYLIST_URL = `https://www.youtube.com/playlist?list=${PLAYLIST_ID}`;
+
+const EPISODE_LIMIT = 6;
 const SHORT_MAX_SECONDS = 190;
+const REVALIDATE_SECONDS = 1800;
 
-/** How many playlist entries to consider when picking the newest. */
-const CANDIDATE_WINDOW = 30;
+const PLAYLIST_FEED = `https://www.youtube.com/feeds/videos.xml?playlist_id=${PLAYLIST_ID}`;
+const CHANNEL_FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
 
-const REVALIDATE_SECONDS = 1800; // 30 min — a stream that ends appears quickly
-
-/** Last-known-good long-form episode. A floor, never the primary source. */
-const FLOOR: Episode = {
-  id: "O14lP_RYPlQ",
-  title: "DeFi Summer Is Here: New Moon Boys Indicators Reveal What's Next",
-  source: "floor",
-  stale: true,
-};
-
-export type EpisodeSource = "playlist" | "streams" | "videos" | "floor";
+const UA =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
+  "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
 export interface Episode {
   id: string;
   title: string;
-  source: EpisodeSource;
-  /** True only when every live source failed and we're serving the floor. */
+  published: string | null;
+  publishedLabel: string | null;
+  thumbnail: string;
+  watchUrl: string;
+}
+
+export interface LatestEpisodesResult {
+  episodes: Episode[];
   stale: boolean;
+}
+
+interface FeedItem {
+  id: string;
+  title: string;
+  published: string | null;
+  link: string;
+}
+
+interface Draft {
+  id: string;
+  title: string;
+  published: string | null;
+  publishedLabel: string | null;
 }
 
 interface Candidate {
@@ -57,16 +48,83 @@ interface Candidate {
   title: string;
   durationSeconds: number | null;
   ageSeconds: number | null;
+  ageLabel: string | null;
 }
 
-const UA =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
-  "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+const FLOOR: Draft = {
+  id: "O14lP_RYPlQ",
+  title: "DeFi Summer Is Here: New Moon Boys Indicators Reveal What's Next",
+  published: "2026-08-31T05:54:39+00:00",
+  publishedLabel: null,
+};
 
-async function getHtml(url: string): Promise<string | null> {
+const AGE_UNITS: Record<string, number> = {
+  second: 1,
+  minute: 60,
+  hour: 3600,
+  day: 86400,
+  week: 604800,
+  month: 2629800,
+  year: 31557600,
+};
+
+const COMPACT_UNITS: Record<string, number> = {
+  s: 1,
+  m: 60,
+  h: 3600,
+  d: 86400,
+  w: 604800,
+  mo: 2629800,
+  y: 31557600,
+};
+
+function watchUrl(id: string): string {
+  return `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+}
+
+function formatPublished(iso: string | null): string | null {
+  if (!iso) return null;
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+function prettifyAge(text: string): string {
+  return text
+    .replace(/^Streamed\s+/i, "")
+    .replace(/(\d+)\s*mo\b/i, "$1 months")
+    .replace(/(\d+)\s*w\b/i, "$1 weeks")
+    .replace(/(\d+)\s*d\b/i, "$1 days")
+    .replace(/(\d+)\s*h\b/i, "$1 hours")
+    .replace(/(\d+)\s*m\b/i, "$1 minutes");
+}
+
+function decodeXml(value: string): string {
+  return value
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) =>
+      String.fromCodePoint(Number.parseInt(hex, 16)),
+    )
+    .replace(/&#(\d+);/g, (_, dec: string) =>
+      String.fromCodePoint(Number.parseInt(dec, 10)),
+    )
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+async function getText(url: string): Promise<string | null> {
   try {
     const res = await fetch(url, {
       headers: { "user-agent": UA, "accept-language": "en-US,en;q=0.9" },
+      signal: AbortSignal.timeout(12000),
       next: { revalidate: REVALIDATE_SECONDS },
     });
     if (!res.ok) {
@@ -80,51 +138,123 @@ async function getHtml(url: string): Promise<string | null> {
   }
 }
 
-/** Pull the ytInitialData blob out of a YouTube HTML page. */
+function parseFeed(xml: string): FeedItem[] {
+  const blocks = xml.match(/<entry\b[^>]*>[\s\S]*?<\/entry>/g) ?? [];
+  const items: FeedItem[] = [];
+
+  for (const block of blocks) {
+    const id = block.match(/<yt:videoId>([a-zA-Z0-9_-]{11})<\/yt:videoId>/)?.[1];
+    if (!id) continue;
+
+    const titleRaw = block.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "";
+    const published = block.match(/<published>([^<]+)<\/published>/)?.[1] ?? null;
+    const link =
+      block.match(/<link\b[^>]*rel="alternate"[^>]*href="([^"]+)"/)?.[1] ??
+      block.match(/<link\b[^>]*href="([^"]+)"[^>]*rel="alternate"/)?.[1] ??
+      "";
+
+    const title = decodeXml(titleRaw).trim() || "Moon Boys Podcast";
+    items.push({ id, title, published, link: decodeXml(link) });
+  }
+
+  return items;
+}
+
+function looksLikeShort(item: FeedItem): boolean {
+  return item.link.includes("/shorts/") || /#shorts\b/i.test(item.title);
+}
+
+function byNewest(a: { published: string | null }, b: { published: string | null }): number {
+  const left = a.published ? Date.parse(a.published) : 0;
+  const right = b.published ? Date.parse(b.published) : 0;
+  return (Number.isNaN(right) ? 0 : right) - (Number.isNaN(left) ? 0 : left);
+}
+
+function toDraft(item: FeedItem): Draft {
+  return {
+    id: item.id,
+    title: item.title,
+    published: item.published,
+    publishedLabel: formatPublished(item.published),
+  };
+}
+
+async function fromFeeds(): Promise<Draft[] | null> {
+  const [playlistXml, channelXml] = await Promise.all([
+    getText(PLAYLIST_FEED),
+    getText(CHANNEL_FEED),
+  ]);
+
+  if (!playlistXml && !channelXml) return null;
+
+  const playlistItems = playlistXml ? parseFeed(playlistXml) : [];
+  const channelItems = channelXml ? parseFeed(channelXml) : [];
+  const shortIds = new Set(
+    channelItems.filter(looksLikeShort).map((item) => item.id),
+  );
+
+  const playlistEpisodes = playlistItems
+    .filter((item) => !shortIds.has(item.id) && !looksLikeShort(item))
+    .sort(byNewest);
+
+  if (playlistEpisodes.length > 0) {
+    return playlistEpisodes.slice(0, EPISODE_LIMIT).map(toDraft);
+  }
+
+  const channelEpisodes = channelItems
+    .filter((item) => !looksLikeShort(item))
+    .sort(byNewest);
+  if (!playlistXml && channelEpisodes.length < EPISODE_LIMIT) return null;
+  if (channelEpisodes.length === 0) return null;
+  return channelEpisodes.slice(0, EPISODE_LIMIT).map(toDraft);
+}
+
 function parseInitialData(html: string): unknown | null {
-  // No /s flag — tsconfig targets ES2017, where dotAll isn't available.
-  const m = html.match(/ytInitialData\s*=\s*(\{[\s\S]+?\})\s*;\s*<\/script>/);
-  if (!m) return null;
+  const marker = html.indexOf("ytInitialData");
+  if (marker === -1) return null;
+  const eq = html.indexOf("=", marker);
+  if (eq === -1) return null;
+  const scriptEnd = html.indexOf("</script>", eq);
+  if (scriptEnd === -1) return null;
+  let blob = html.slice(eq + 1, scriptEnd).trim();
+  if (blob.endsWith(";")) blob = blob.slice(0, -1).trim();
   try {
-    return JSON.parse(m[1]);
+    return JSON.parse(blob);
   } catch {
     return null;
   }
 }
 
-/** "1:17:24" / "12:03" -> seconds. */
 function durationToSeconds(text: string | undefined): number | null {
   if (!text) return null;
   const parts = text.trim().split(":");
   if (parts.length < 2 || parts.length > 3) return null;
-  if (!parts.every((p) => /^\d+$/.test(p))) return null;
-  return parts.reduce((acc, p) => acc * 60 + Number(p), 0);
+  if (!parts.every((part) => /^\d+$/.test(part))) return null;
+  return parts.reduce((total, part) => total * 60 + Number(part), 0);
 }
 
-const AGE_UNITS: Record<string, number> = {
-  second: 1,
-  minute: 60,
-  hour: 3600,
-  day: 86400,
-  week: 604800,
-  month: 2629800,
-  year: 31557600,
-};
-
-/** "Streamed 3 days ago" / "2 weeks ago" -> approximate age in seconds. */
 function relativeAgeToSeconds(text: string | undefined): number | null {
   if (!text) return null;
-  const m = text.match(
+  const long = text.match(
     /(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago/i,
   );
-  if (!m) return null;
-  return Number(m[1]) * AGE_UNITS[m[2].toLowerCase()];
+  if (long) return Number(long[1]) * AGE_UNITS[long[2].toLowerCase()];
+  const compact = text.match(/(\d+)\s*(mo|[smhdwy])\s+ago/i);
+  if (!compact) return null;
+  return Number(compact[1]) * COMPACT_UNITS[compact[2].toLowerCase()];
 }
 
-/**
- * Walk ytInitialData collecting `lockupViewModel` entries — the renderer
- * YouTube currently uses for playlist/podcast items.
- */
+function readTitle(blob: string): string {
+  const titleMatch = blob.match(/"title":\{"content":"((?:[^"\\]|\\.)*)"/);
+  if (!titleMatch) return "Moon Boys Podcast";
+  try {
+    const parsed = JSON.parse(`"${titleMatch[1]}"`) as unknown;
+    return typeof parsed === "string" && parsed.trim() ? parsed : "Moon Boys Podcast";
+  } catch {
+    return "Moon Boys Podcast";
+  }
+}
+
 function collectCandidates(data: unknown): Candidate[] {
   const out: Candidate[] = [];
   const seen = new Set<string>();
@@ -141,26 +271,19 @@ function collectCandidates(data: unknown): Candidate[] {
 
     if (lockup && typeof lockup.contentId === "string") {
       const id = lockup.contentId;
-      // Video ids are 11 chars; anything else here is a nested playlist.
       if (/^[a-zA-Z0-9_-]{11}$/.test(id) && !seen.has(id)) {
         seen.add(id);
         const blob = JSON.stringify(lockup);
-
-        const titleMatch = blob.match(/"title":\{"content":"((?:[^"\\]|\\.)*)"/);
-        const title = titleMatch
-          ? JSON.parse(`"${titleMatch[1]}"`)
-          : "Moon Boys Podcast";
-
         const durMatch = blob.match(/"text":"(\d{1,2}:\d{2}(?::\d{2})?)"/);
         const ageMatch = blob.match(
-          /"content":"([^"]*\b\d+\s+(?:second|minute|hour|day|week|month|year)s?\s+ago)"/i,
+          /"content":"((?:Streamed\s+)?\d+\s*(?:mo|second|minute|hour|day|week|month|year|s|m|h|d|w|y)s?\s+ago)"/i,
         );
-
         out.push({
           id,
-          title,
+          title: readTitle(blob),
           durationSeconds: durationToSeconds(durMatch?.[1]),
           ageSeconds: relativeAgeToSeconds(ageMatch?.[1]),
+          ageLabel: ageMatch?.[1] ?? null,
         });
       }
     }
@@ -172,91 +295,90 @@ function collectCandidates(data: unknown): Candidate[] {
   return out;
 }
 
-/** Tier 1 — the curated playlist. */
-async function fromPlaylist(): Promise<Episode | null> {
-  const html = await getHtml(
-    `https://www.youtube.com/playlist?list=${PLAYLIST_ID}`,
+function pickNewest(candidates: Candidate[]): Draft[] {
+  const episodes = candidates.filter(
+    (candidate) =>
+      candidate.durationSeconds === null ||
+      candidate.durationSeconds > SHORT_MAX_SECONDS,
   );
-  if (!html) return null;
+  const dated = episodes.filter((candidate) => candidate.ageSeconds !== null);
+  const undated = episodes.filter((candidate) => candidate.ageSeconds === null);
+  dated.sort((a, b) => a.ageSeconds! - b.ageSeconds!);
+  const ordered = dated.length > 0 ? [...dated, ...undated] : episodes;
 
+  return ordered.slice(0, EPISODE_LIMIT).map((candidate) => ({
+    id: candidate.id,
+    title: candidate.title,
+    published: null,
+    publishedLabel: candidate.ageLabel ? prettifyAge(candidate.ageLabel) : null,
+  }));
+}
+
+async function fromBrowse(url: string): Promise<Draft[] | null> {
+  const html = await getText(url);
+  if (!html) return null;
   const data = parseInitialData(html);
   if (!data) {
-    console.error("[latestEpisode] playlist: no ytInitialData");
+    console.error(`[latestEpisode] no ytInitialData at ${url}`);
     return null;
   }
-
-  const all = collectCandidates(data);
-  if (all.length === 0) {
-    console.error("[latestEpisode] playlist: parsed 0 items");
+  const picked = pickNewest(collectCandidates(data));
+  if (picked.length === 0) {
+    console.error(`[latestEpisode] parsed 0 episodes at ${url}`);
     return null;
   }
-
-  // Shorts filter. Unknown duration is kept — the playlist is curated and a
-  // missing badge shouldn't drop a real episode.
-  const episodes = all
-    .slice(0, CANDIDATE_WINDOW)
-    .filter(
-      (c) => c.durationSeconds === null || c.durationSeconds > SHORT_MAX_SECONDS,
-    );
-  if (episodes.length === 0) {
-    console.error("[latestEpisode] playlist: every candidate looked like a Short");
-    return null;
-  }
-
-  // Prefer the genuinely newest entry rather than trusting playlist order, so
-  // a manual reorder can't pin the hero to an old episode.
-  const dated = episodes.filter((c) => c.ageSeconds !== null);
-  const pick = dated.length
-    ? dated.reduce((a, b) => (b.ageSeconds! < a.ageSeconds! ? b : a))
-    : episodes[0];
-
-  return { id: pick.id, title: pick.title, source: "playlist", stale: false };
+  return picked;
 }
 
-/** Tiers 2 & 3 — channel tabs. Neither tab ever contains Shorts. */
-async function fromChannelTab(
-  tab: "streams" | "videos",
-): Promise<Episode | null> {
-  const html = await getHtml(
-    `https://www.youtube.com/@${CHANNEL_HANDLE}/${tab}`,
-  );
-  if (!html) return null;
-
-  const idMatch = html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
-  if (!idMatch) {
-    console.error(`[latestEpisode] ${tab}: no videoId in page`);
-    return null;
-  }
-  const id = idMatch[1];
-  const title = (await fetchOembedTitle(id)) ?? FLOOR.title;
-  return { id, title, source: tab, stale: false };
+function toEpisodes(drafts: Draft[]): Episode[] {
+  return drafts.map((draft) => ({
+    id: draft.id,
+    title: draft.title,
+    published: draft.published,
+    publishedLabel: draft.publishedLabel ?? formatPublished(draft.published),
+    thumbnail: `https://i.ytimg.com/vi/${draft.id}/hq720.jpg`,
+    watchUrl: watchUrl(draft.id),
+  }));
 }
 
-async function fetchOembedTitle(id: string): Promise<string | null> {
+async function loadDrafts(): Promise<Draft[] | null> {
   try {
-    const res = await fetch(
-      `https://www.youtube.com/oembed?url=https://youtu.be/${id}&format=json`,
-      { next: { revalidate: REVALIDATE_SECONDS } },
-    );
-    if (!res.ok) return null;
-    const data = (await res.json()) as { title?: string };
-    return data.title ?? null;
-  } catch {
-    return null;
+    const fromFeed = await fromFeeds();
+    if (fromFeed) return fromFeed;
+  } catch (err) {
+    console.error("[latestEpisode] feeds failed", err);
   }
+
+  const pages = [
+    `https://www.youtube.com/playlist?list=${PLAYLIST_ID}`,
+    `https://www.youtube.com/@${CHANNEL_HANDLE}/streams`,
+    `https://www.youtube.com/@${CHANNEL_HANDLE}/videos`,
+  ];
+
+  for (const url of pages) {
+    try {
+      const browsed = await fromBrowse(url);
+      if (browsed) return browsed;
+    } catch (err) {
+      console.error(`[latestEpisode] browse failed for ${url}`, err);
+    }
+  }
+
+  return null;
 }
 
-export async function getLatestEpisode(): Promise<Episode> {
-  const tiers = [fromPlaylist, () => fromChannelTab("streams"), () => fromChannelTab("videos")];
-
-  for (const tier of tiers) {
-    const result = await tier();
-    if (result) return result;
+export async function getLatestEpisodes(): Promise<LatestEpisodesResult> {
+  const drafts = await loadDrafts();
+  if (drafts) {
+    return { episodes: toEpisodes(drafts), stale: false };
   }
 
   console.error(
     "[latestEpisode] ALL SOURCES FAILED — serving hardcoded floor. " +
-      "Check the playlist id and the channel handle.",
+      "Check the playlist id and the channel id.",
   );
-  return FLOOR;
+  return {
+    episodes: toEpisodes([FLOOR]),
+    stale: true,
+  };
 }

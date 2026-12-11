@@ -4,7 +4,7 @@ import Image from "next/image";
 import { INDICATORS } from "@/lib/indicators";
 import { TOOLS, TOOL_GROUPS } from "@/components/ToolCards";
 import { HostsSection, GuestsSection } from "@/components/CastSection";
-import { LatestEpisode } from "@/components/LatestEpisode";
+import { LatestEpisodes } from "@/components/LatestEpisode";
 import { SOCIAL_LINKS } from "@/lib/socials";
 
 export default function HomePage() {
@@ -52,7 +52,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <LatestEpisode />
+      <LatestEpisodes />
 
       {/*
         A TEASER, NOT THE SECTION. Theo, 2026-09-05: "maybe lets have a breakout
