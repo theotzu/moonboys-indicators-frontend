@@ -103,27 +103,34 @@ function parseIssue(data: unknown, file: string): NewsIssue {
   };
 }
 
-export function getNewsIssues(): NewsIssue[] {
+const LATEST_FILE = "latest.json";
+
+function jsonFiles(): string[] {
   if (!fs.existsSync(NEWS_DIR)) return [];
-
-  const files = fs.readdirSync(NEWS_DIR).filter((name) => name.endsWith(".json"));
-  const issues = files.map((file) => {
-    const raw = fs.readFileSync(path.join(NEWS_DIR, file), "utf8");
-    let data: unknown;
-    try {
-      data = JSON.parse(raw);
-    } catch {
-      throw new Error(`data/news/${file} is not valid JSON`);
-    }
-    return parseIssue(data, file);
-  });
-
-  issues.sort((a, b) => b.date.localeCompare(a.date));
-  return issues;
+  return fs.readdirSync(NEWS_DIR).filter((name) => name.endsWith(".json"));
 }
 
-export function getNewsIssue(date: string): NewsIssue | undefined {
-  return getNewsIssues().find((issue) => issue.date === date);
+function readIssueFile(file: string): NewsIssue {
+  const raw = fs.readFileSync(path.join(NEWS_DIR, file), "utf8");
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    throw new Error(`data/news/${file} is not valid JSON`);
+  }
+  return parseIssue(data, file);
+}
+
+/** The one current brief. `latest.json` is canonical; a dated file is only a handoff fallback. */
+export function getCurrentNews(): NewsIssue | undefined {
+  const files = jsonFiles();
+  if (files.includes(LATEST_FILE)) return readIssueFile(LATEST_FILE);
+
+  const dated = files
+    .filter((name) => name !== LATEST_FILE)
+    .map(readIssueFile)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  return dated[0];
 }
 
 export function formatNewsDate(date: string): string {

@@ -1,22 +1,19 @@
-import Link from "next/link";
 import { NewsItemCard } from "@/components/NewsIssue";
-import { formatNewsDate, getNewsIssues } from "@/lib/news";
+import { formatNewsDate, getCurrentNews } from "@/lib/news";
 
-function ArchiveLinks({ className = "" }: { className?: string }) {
+function RssLink({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-4 text-sm ${className}`}>
-      <Link href="/news" className="font-medium text-gray-300 transition-colors hover:text-cyan-300">
-        Past issues
-      </Link>
-      <a href="/news/rss.xml" className="font-medium text-gray-300 transition-colors hover:text-cyan-300">
-        RSS
-      </a>
-    </div>
+    <a
+      href="/news/rss.xml"
+      className={`text-sm font-medium text-gray-300 transition-colors hover:text-cyan-300 ${className}`}
+    >
+      RSS
+    </a>
   );
 }
 
 export function DailyNews() {
-  const latestIssue = getNewsIssues()[0];
+  const latestIssue = getCurrentNews();
 
   if (!latestIssue) {
     return (
@@ -36,7 +33,7 @@ export function DailyNews() {
                 Crypto market roundups, published weekdays at 9 AM CT.
               </p>
             </div>
-            <ArchiveLinks className="shrink-0" />
+            <RssLink className="shrink-0" />
           </div>
         </div>
       </section>
@@ -54,7 +51,7 @@ export function DailyNews() {
           <h2 id="daily-news-heading" className="text-3xl font-bold tracking-tight md:text-4xl">
             Daily News
           </h2>
-          <ArchiveLinks className="pb-1" />
+          <RssLink className="pb-1" />
         </div>
 
         <article className="overflow-hidden rounded-xl border border-cyan-300/40 bg-[#10192e] shadow-[0_0_48px_-16px_rgba(34,211,238,0.45)]">
@@ -84,9 +81,6 @@ export function DailyNews() {
               </ul>
             ) : null}
 
-            <div className="mt-6 border-t border-blue-500/20 pt-5">
-              <ArchiveLinks />
-            </div>
           </div>
         </article>
       </div>

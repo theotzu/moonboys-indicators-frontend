@@ -1,5 +1,9 @@
 import Image from "next/image";
+import { EpisodeThumbnail } from "@/components/EpisodeThumbnail";
 import { HOSTS, GUESTS, Person } from "@/lib/cast";
+
+/** One treatment for every @handle on hosts and notable guests. */
+const HANDLE_CLASS = "text-xs text-cyan-300";
 
 function initials(name: string) {
   return name
@@ -10,10 +14,10 @@ function initials(name: string) {
     .join("");
 }
 
-function PersonAvatar({ p, size = "lg" }: { p: Person; size?: "sm" | "lg" }) {
-  const dim = size === "lg" ? "w-20 h-20" : "w-14 h-14";
-  const text = size === "lg" ? "text-2xl" : "text-base";
-  const sizes = size === "lg" ? "80px" : "56px";
+function PersonAvatar({ p, size = "lg" }: { p: Person; size?: "sm" | "md" | "lg" }) {
+  const dim = size === "lg" ? "w-20 h-20" : size === "md" ? "w-16 h-16" : "w-14 h-14";
+  const text = size === "lg" ? "text-2xl" : size === "md" ? "text-lg" : "text-base";
+  const sizes = size === "lg" ? "80px" : size === "md" ? "64px" : "56px";
   return (
     <div
       className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-blue-500/30 to-cyan-500/30 border border-blue-500/30 flex items-center justify-center shrink-0`}
@@ -52,7 +56,7 @@ function HostCard({ p }: { p: Person }) {
       <div>
         <p className="text-sm font-semibold text-white">{p.name}</p>
         {subtitle ? (
-          <p className="mt-0.5 text-xs text-blue-300/80 group-hover:text-blue-300">{subtitle}</p>
+          <p className={`mt-0.5 ${p.handle ? HANDLE_CLASS : "text-xs text-gray-400"}`}>{subtitle}</p>
         ) : null}
       </div>
     </>
@@ -99,12 +103,12 @@ function GuestCard({ p }: { p: Person }) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-300/80 text-xs hover:text-blue-300 truncate block"
+                className={`${p.handle ? HANDLE_CLASS : "text-xs text-gray-400"} block truncate`}
               >
                 {subtitle}
               </a>
             ) : (
-              <p className="text-blue-300/80 text-xs truncate">{subtitle}</p>
+              <p className={`${p.handle ? HANDLE_CLASS : "text-xs text-gray-400"} truncate`}>{subtitle}</p>
             ))}
           {p.episodeTitle && (
             <p className="text-gray-500 text-xs mt-0.5 truncate">{p.episodeTitle}</p>
@@ -144,44 +148,89 @@ export function HostsSection() {
   );
 }
 
+function episodeWatchUrl(id: string) {
+  return `https://www.youtube.com/watch?v=${id}`;
+}
+
+function episodePoster(id: string) {
+  return `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+}
+
 export function NotableGuestChips() {
   return (
     <div className="mt-12">
-      <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-400">
+      <p className="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-400">
         Notable guests
       </p>
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {GUESTS.map((person) => {
-          const href = profileHref(person);
-          const showHandle =
-            person.handle &&
-            person.handle.toLowerCase() !== person.name.toLowerCase();
-          const chip = (
-            <>
-              <span className="relative flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full border border-blue-400/30 bg-blue-500/20 text-[10px] font-semibold text-cyan-100">
-                {person.photo ? (
-                  <Image src={person.photo} alt="" fill className="object-cover" sizes="24px" />
-                ) : (
-                  initials(person.name)
-                )}
-              </span>
-              <span className="font-medium text-white">{person.name}</span>
-              {showHandle ? (
-                <span className="text-xs text-cyan-300/80">@{person.handle}</span>
-              ) : null}
-            </>
-          );
-          const className =
-            "flex w-full items-center gap-2.5 rounded-full border border-blue-500/25 bg-[#0f1729]/70 py-1.5 pl-1.5 pr-4 text-sm transition-colors hover:border-cyan-400/50 hover:bg-[#0f1729]";
+          const profile = profileHref(person);
+          const watch = person.episodeId ? episodeWatchUrl(person.episodeId) : undefined;
+          const episodeLabel = person.episodeTitle
+            ? `${person.name} on ${person.episodeTitle}`
+            : `${person.name} on Moon Boys Podcast`;
           return (
-            <li key={person.name}>
-              {href ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-                  {chip}
-                </a>
-              ) : (
-                <span className={className}>{chip}</span>
-              )}
+            <li key={person.name} className="min-w-0">
+              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-blue-500/25 bg-[#0f1729]/60">
+                {watch && person.episodeId ? (
+                  <a
+                    href={watch}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Watch ${episodeLabel}`}
+                    className="group relative aspect-video w-full overflow-hidden border-b border-blue-500/15 bg-[#0f1729]"
+                  >
+                    <EpisodeThumbnail videoId={person.episodeId} src={episodePoster(person.episodeId)} />
+                    <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0a0e1a]/75 text-cyan-300 ring-1 ring-cyan-300/50 transition-colors group-hover:bg-blue-500 group-hover:text-white group-hover:ring-blue-300">
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-5 w-5 translate-x-px"
+                          fill="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                    </span>
+                  </a>
+                ) : (
+                  <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 border-b border-blue-500/15 bg-[#0f1729] text-blue-300/40">
+                    <span className="text-3xl" aria-hidden="true">
+                      🎙
+                    </span>
+                    <span className="text-xs uppercase tracking-widest">Episode coming soon</span>
+                  </div>
+                )}
+                <div className="p-4">
+                  {profile ? (
+                    <a
+                      href={profile}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-w-0 items-center gap-3.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                    >
+                      <PersonAvatar p={person} size="md" />
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-semibold text-white">{person.name}</span>
+                        {person.handle ? (
+                          <span className={`mt-0.5 block truncate ${HANDLE_CLASS}`}>{`@${person.handle}`}</span>
+                        ) : null}
+                      </span>
+                    </a>
+                  ) : (
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <PersonAvatar p={person} size="md" />
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-white">{person.name}</p>
+                        {person.handle ? (
+                          <p className={`mt-0.5 truncate ${HANDLE_CLASS}`}>{`@${person.handle}`}</p>
+                        ) : null}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </article>
             </li>
           );
         })}
