@@ -8,10 +8,8 @@ import { useEffect, useState } from "react";
 const NAV_LINKS = [
   { label: "Desk", href: "/desk" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Tools", href: "/tools" },
-  { label: "News", href: "/news" },
   { label: "Icons", href: "/icons" },
-  { label: "Episodes", href: "/#episodes" },
+  { label: "News", href: "/#news" },
 ];
 
 function isCurrent(href: string, pathname: string) {

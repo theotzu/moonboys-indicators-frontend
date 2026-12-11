@@ -35,7 +35,7 @@ export default function HomePage() {
               Open Desk
             </Link>
             <Link
-              href="/tools"
+              href="/#tools"
               className="rounded-lg border border-cyan-400/60 px-8 py-3 font-bold text-cyan-300 transition-colors hover:bg-cyan-500/10"
             >
               Browse tools
@@ -45,8 +45,9 @@ export default function HomePage() {
       </section>
 
       <section
+        id="tools"
         aria-labelledby="software-heading"
-        className="mx-auto w-full max-w-6xl border-t border-blue-500/10 px-6 py-16"
+        className="mx-auto w-full max-w-6xl scroll-mt-[72px] border-t border-blue-500/10 px-6 py-16"
       >
         <h2 id="software-heading" className="mb-8 text-3xl font-bold md:text-4xl">
           Software

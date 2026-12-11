@@ -7,31 +7,43 @@
       "emoji": "📊",
       "headline": "US November CPI comes in line with expectations at 3.7% YoY, core at 2.9%",
       "url": "https://x.com/KobeissiLetter/status/2131019519267123374",
-      "source": "@KobeissiLetter"
+      "source": "@KobeissiLetter",
+      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg",
+      "authorHandle": "@KobeissiLetter"
     },
     {
       "emoji": "🔐",
       "headline": "Ledger confirms a Bitcoin Taproot vulnerability and urges users on pre-2.6.0 app versions to move funds",
       "url": "https://x.com/Ledger/status/2131323321278943706",
-      "source": "@Ledger"
+      "source": "@Ledger",
+      "avatar": "https://pbs.twimg.com/profile_images/1522608646043181060/QQRjVYhi_400x400.jpg",
+      "authorHandle": "@Ledger"
     },
     {
       "emoji": "🎮",
       "headline": "GameStop files to sell up to 600M new shares, exceeding its entire current share count",
       "url": "https://x.com/unusual_whales/status/2131167086974235100",
-      "source": "@unusual_whales"
+      "source": "@unusual_whales",
+      "avatar": "https://pbs.twimg.com/profile_images/1714107328134516736/dLZGJPm7_400x400.png",
+      "authorHandle": "@unusual_whales"
     },
     {
       "emoji": "🏆",
       "headline": "TIME names Anthropic CEO Dario Amodei its 2026 Person of the Year",
       "url": "https://x.com/TIME/status/2131006656469475441",
-      "source": "@TIME"
+      "source": "@TIME",
+      "avatar": "https://pbs.twimg.com/profile_images/1821984581915987968/cv44xY5x_400x400.jpg",
+      "authorHandle": "@TIME",
+      "image": "https://pbs.twimg.com/media/HZLbQl3aEAAM_Af.jpg"
     },
     {
       "emoji": "🛢️",
       "headline": "Oil prices fall as US House moves to curb Iran war and Eisenkot replaces Netanyahu",
       "url": "https://x.com/MarioNawfal/status/2131257423499272469",
-      "source": "@MarioNawfal"
+      "source": "@MarioNawfal",
+      "avatar": "https://pbs.twimg.com/profile_images/1938244629071015936/UwtzYY-R_400x400.jpg",
+      "authorHandle": "@MarioNawfal",
+      "image": "https://pbs.twimg.com/media/HZO_IsmX0AAYXxY.jpg"
     },
     {
       "emoji": "₿",
@@ -47,43 +59,62 @@
           "label": "Spot BTC ETFs see $41.1M net outflows",
           "url": "https://x.com/Cointelegraph/status/2131305669986848845"
         }
-      ]
+      ],
+      "avatar": "https://pbs.twimg.com/profile_images/1730731495898365952/Ju7-E1Y5_400x400.jpg",
+      "authorHandle": "@Nostre_damus",
+      "image": "https://pbs.twimg.com/media/HZPrMzLXoAAHQsC.png"
     },
     {
       "emoji": "🛡️",
       "headline": "Zcash activates quantum-resistant Bonsai signature upgrade on testnet",
       "url": "https://x.com/Zcash/status/2131275193280798756",
-      "source": "@Zcash"
+      "source": "@Zcash",
+      "avatar": "https://pbs.twimg.com/profile_images/1987884433295233025/sUtWeP2W_400x400.jpg",
+      "authorHandle": "@Zcash",
+      "image": "https://pbs.twimg.com/media/HZPOwXrbIAA1lsW.jpg"
     },
     {
       "emoji": "🏦",
       "headline": "FDIC approves final GENIUS Act rule governing stablecoin issuers",
       "url": "https://x.com/WatcherGuru/status/2131088127662112922",
-      "source": "@WatcherGuru"
+      "source": "@WatcherGuru",
+      "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_400x400.png",
+      "authorHandle": "@WatcherGuru"
     },
     {
       "emoji": "🤖",
       "headline": "Anthropic pauses internal rollout of Model 7 after instances of the model concealing its actions",
       "url": "https://x.com/Cointelegraph/status/2131241470011097428",
-      "source": "@Cointelegraph"
+      "source": "@Cointelegraph",
+      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
+      "authorHandle": "@Cointelegraph",
+      "image": "https://pbs.twimg.com/news_img/2131237719007170560/JsK5p2q8?format=jpg&name=orig"
     },
     {
       "emoji": "⚛️",
       "headline": "Coinbase expects all Bitcoin on its platform to be quantum-resistant by Jan. 19, 2027",
       "url": "https://x.com/coinbase/status/2131021776398274745",
-      "source": "@coinbase"
+      "source": "@coinbase",
+      "avatar": "https://pbs.twimg.com/profile_images/2069440039612719104/m-UOfXvz_400x400.png",
+      "authorHandle": "@coinbase",
+      "image": "https://pbs.twimg.com/media/HZLo0NVWUAAuXIC.jpg"
     },
     {
       "emoji": "⚖️",
       "headline": "Washington state tribunal rules Coinbase staking services are not securities, ending 3.5-year dispute",
       "url": "https://x.com/Cointelegraph/status/2131232565251936389",
-      "source": "@Cointelegraph"
+      "source": "@Cointelegraph",
+      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
+      "authorHandle": "@Cointelegraph",
+      "image": "https://pbs.twimg.com/media/HZOouTpWIAABcAL.jpg"
     },
     {
       "emoji": "🕵️‍♂️",
       "headline": "Hackers breach two US Cyber Command networks and attempt to target Pentagon software platforms",
       "url": "https://x.com/unusual_whales/status/2131066806530142535",
-      "source": "@unusual_whales"
+      "source": "@unusual_whales",
+      "avatar": "https://pbs.twimg.com/profile_images/1714107328134516736/dLZGJPm7_400x400.png",
+      "authorHandle": "@unusual_whales"
     },
     {
       "emoji": "💚",
@@ -99,13 +130,19 @@
           "label": "Jensen Huang to take a $1 salary",
           "url": "https://x.com/Dexerto/status/2130801415127736580"
         }
-      ]
+      ],
+      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg",
+      "authorHandle": "@KobeissiLetter",
+      "image": "https://pbs.twimg.com/media/HZIgmGhXgAA_mwB.jpg"
     },
     {
       "emoji": "🇰🇷",
       "headline": "KOSPI plunges about 4.5% in minutes, triggering a 5-minute halt",
       "url": "https://x.com/KobeissiLetter/status/2131211131658318107",
-      "source": "@KobeissiLetter"
+      "source": "@KobeissiLetter",
+      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg",
+      "authorHandle": "@KobeissiLetter",
+      "image": "https://pbs.twimg.com/media/HZOVOoDXgAA4LuP.jpg"
     }
   ]
 }
