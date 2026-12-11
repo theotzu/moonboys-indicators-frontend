@@ -30,11 +30,20 @@ h3{font-size:30px;line-height:1;margin:0 0 8px}
 .hero{display:grid;gap:36px;align-items:center}
 .subtitle{font-size:clamp(18px,2.2vw,22px);color:#D4D4D8;margin:0 0 28px;max-width:34ch}
 .cta{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#18181B;text-decoration:none;
   font-family:var(--font-barlow),"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(28px,4vw,36px);letter-spacing:.02em;
-  padding:14px 34px;border-radius:16px;box-shadow:0 10px 30px rgba(245,184,46,.22);transition:background .15s,transform .15s}
+  padding:14px 34px;border-radius:16px;box-shadow:0 10px 30px rgba(245,184,46,.22);transition:background .15s,transform .15s;border:1.5px solid transparent;cursor:pointer}
 .btn:hover{background:var(--gold-hover);transform:translateY(-1px)}
+.btn-quiet{background:transparent;color:var(--gold);border-color:rgba(245,184,46,.55);box-shadow:none;
+  font-size:clamp(18px,2.4vw,22px);padding:12px 18px;gap:8px;border-radius:14px}
+.btn-quiet:hover{background:rgba(245,184,46,.12);color:var(--gold-hover)}
 .btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.phone-hint{margin:6px 0 2px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.5;font-weight:500}
+.phone-label{display:block;margin-bottom:2px;color:var(--gold);font-family:var(--font-barlow),"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+.phone-hint a{color:var(--gold);font-weight:600}
+.phone-hint a:hover{color:var(--gold-hover)}
 .meta{margin:0;color:var(--muted);font-size:15px;font-weight:500}
 .meta.small{font-size:14px;margin-top:-6px}
 

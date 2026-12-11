@@ -1,3 +1,8 @@
+import { IconPackActions } from "../share-link-button";
+
+const EMAIL_LINK =
+  "mailto:?subject=Folder%20Emoji%20Icon%20Pack%20(Windows)&body=Download%20the%20free%2043-icon%20Windows%20Folder%20Emoji%20pack%20on%20your%20PC%3A%20https%3A%2F%2Fwww.moonboyspod.com%2Ficons";
+
 export default function IconsPage() {
   return (
     <>
@@ -22,28 +27,37 @@ export default function IconsPage() {
             </p>
 
             <div className="cta">
-              <a
-                className="btn"
-                href="/icons/folder-emoji-icon-pack.zip"
-                download="folder-emoji-icon-pack.zip"
-              >
-                <svg
-                  aria-hidden="true"
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+              <div className="cta-actions">
+                <a
+                  className="btn"
+                  href="/icons/folder-emoji-icon-pack.zip"
+                  download="folder-emoji-icon-pack.zip"
                 >
-                  <path d="M12 3v12" />
-                  <path d="m6 10 6 6 6-6" />
-                  <path d="M4 21h16" />
-                </svg>
-                Download free (.zip)
-              </a>
+                  <svg
+                    aria-hidden="true"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 3v12" />
+                    <path d="m6 10 6 6 6-6" />
+                    <path d="M4 21h16" />
+                  </svg>
+                  Download free (.zip)
+                </a>
+                <IconPackActions />
+              </div>
+              <p className="phone-hint">
+                <span className="phone-label">On your phone?</span>
+                Windows folder icons install on a PC. Bookmark this page,{" "}
+                <a href={EMAIL_LINK}>email yourself the link</a>, or copy it to
+                open when you&apos;re back at your computer.
+              </p>
               <p className="meta">3.1 MB · Windows 10 & 11 · .ico (16–256 px)</p>
               <p className="meta small">No sign-up or email required.</p>
             </div>
