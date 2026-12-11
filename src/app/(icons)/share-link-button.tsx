@@ -30,8 +30,11 @@ export function IconPackActions() {
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
-    setCanShare(typeof navigator.share === "function");
+    const id = window.setTimeout(() => {
+      setCanShare(typeof navigator.share === "function");
+    }, 0);
     return () => {
+      window.clearTimeout(id);
       if (timer.current !== null) window.clearTimeout(timer.current);
     };
   }, []);

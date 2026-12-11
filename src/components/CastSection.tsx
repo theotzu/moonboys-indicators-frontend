@@ -136,6 +136,52 @@ export function HostsSection() {
   );
 }
 
+export function NotableGuestChips() {
+  return (
+    <div className="mt-8">
+      <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-400">
+        Notable guests
+      </p>
+      <ul className="flex flex-wrap justify-center gap-2">
+        {GUESTS.map((person) => {
+          const href = profileHref(person);
+          const showHandle =
+            person.handle &&
+            person.handle.toLowerCase() !== person.name.toLowerCase();
+          const chip = (
+            <>
+              <span className="relative flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full border border-blue-400/30 bg-blue-500/20 text-[10px] font-semibold text-cyan-100">
+                {person.photo ? (
+                  <Image src={person.photo} alt="" fill className="object-cover" sizes="24px" />
+                ) : (
+                  initials(person.name)
+                )}
+              </span>
+              <span className="font-medium text-white">{person.name}</span>
+              {showHandle ? (
+                <span className="text-xs text-cyan-300/80">@{person.handle}</span>
+              ) : null}
+            </>
+          );
+          const className =
+            "inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-[#0f1729]/70 py-1 pl-1 pr-3 text-sm transition-colors hover:border-cyan-400/50 hover:bg-[#0f1729]";
+          return (
+            <li key={person.name}>
+              {href ? (
+                <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+                  {chip}
+                </a>
+              ) : (
+                <span className={className}>{chip}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 export function GuestsSection() {
   return (
     <section

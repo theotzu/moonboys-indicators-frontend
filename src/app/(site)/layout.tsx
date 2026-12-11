@@ -9,24 +9,30 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const description =
+  "Crypto market intelligence and trading software from Moon Boys. Live macro liquidity, spot ETF flows, and the desk, indicator, and tools we ship.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.moonboyspod.com"),
-  title: "Moon Boys Podcast | Free Crypto Trading Indicators",
-  description: "Open-source TradingView indicators by the Moon Boys Podcast — trend regimes, plus free trading tools and streaming widgets. Free for everyone.",
+  title: {
+    default: "Moon Boys Analytics | Crypto Market Intelligence",
+    template: "%s — Moon Boys Analytics",
+  },
+  description,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Moon Boys Podcast | Free Crypto Trading Indicators",
-    description: "Open-source TradingView indicators by the Moon Boys Podcast.",
+    title: "Moon Boys Analytics | Crypto Market Intelligence",
+    description,
     type: "website",
     url: "https://www.moonboyspod.com",
-    siteName: "Moon Boys Podcast",
+    siteName: "Moon Boys Analytics",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moon Boys Podcast | Free Crypto Trading Indicators",
-    description: "Open-source TradingView indicators — free for everyone.",
+    title: "Moon Boys Analytics | Crypto Market Intelligence",
+    description,
     creator: "@moonboyspodcast",
   },
 };
