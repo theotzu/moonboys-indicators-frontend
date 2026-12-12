@@ -1,4 +1,4 @@
-import type { NewsItem, RelatedToolHref } from "@/lib/news";
+import type { NewsItem, RelatedToolHref } from "@/lib/newsPresent";
 
 export type RelatedToolLink = {
   href: RelatedToolHref;

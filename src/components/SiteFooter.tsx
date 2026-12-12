@@ -5,7 +5,7 @@ const FOOTER_LINKS = [
   { label: "Desk", href: "/desk" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Icons", href: "/icons" },
-  { label: "News", href: "/#news" },
+  { label: "News", href: "/news" },
   { label: "Privacy", href: "/privacy" },
 ];
 

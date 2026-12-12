@@ -1,6 +1,16 @@
 import Link from "next/link";
+import { CopyForDiscordButton } from "@/components/CopyForDiscordButton";
 import { EditionLabel, NewsItemCard } from "@/components/NewsIssue";
-import { editionLabelFor, formatNewsDate, getLatestNewsEdition } from "@/lib/news";
+import { listNewsEditions } from "@/lib/news";
+import {
+  discordBrief,
+  editionLabelFor,
+  editionPreview,
+  formatNewsDate,
+  formatNewsDateShort,
+  storyCountLabel,
+  stripLeadingEmoji,
+} from "@/lib/newsPresent";
 
 function RssLink({ className = "" }: { className?: string }) {
   return (
@@ -13,8 +23,21 @@ function RssLink({ className = "" }: { className?: string }) {
   );
 }
 
+function AllEditionsLink({ className = "" }: { className?: string }) {
+  return (
+    <Link
+      href="/news"
+      className={`text-sm font-medium text-gray-300 transition-colors hover:text-cyan-300 ${className}`}
+    >
+      All editions →
+    </Link>
+  );
+}
+
 export function DailyNews() {
-  const latestIssue = getLatestNewsEdition();
+  const editions = listNewsEditions();
+  const latestIssue = editions[0];
+  const previous = editions.slice(1);
 
   if (!latestIssue) {
     return (
@@ -34,7 +57,10 @@ export function DailyNews() {
                 Crypto and macro roundups, published Monday to Saturday at 9 AM CT.
               </p>
             </div>
-            <RssLink className="shrink-0" />
+            <div className="flex shrink-0 items-center gap-4">
+              <AllEditionsLink />
+              <RssLink />
+            </div>
           </div>
         </div>
       </section>
@@ -57,7 +83,10 @@ export function DailyNews() {
               Crypto and macro roundups, Monday to Saturday at 9 AM CT.
             </p>
           </div>
-          <RssLink className="pb-1" />
+          <div className="flex items-center gap-4 pb-1">
+            <AllEditionsLink />
+            <RssLink />
+          </div>
         </div>
 
         <article className="overflow-hidden rounded-xl border border-cyan-300/40 bg-[#10192e] shadow-[0_0_48px_-16px_rgba(34,211,238,0.45)]">
@@ -74,8 +103,11 @@ export function DailyNews() {
                 <time dateTime={latestIssue.date}>{formatNewsDate(latestIssue.date)}</time>
               </Link>
               <EditionLabel label={editionLabelFor(latestIssue)} />
+              <CopyForDiscordButton text={discordBrief(latestIssue)} />
             </div>
-            <h3 className="mt-4 text-2xl font-bold tracking-tight text-white md:text-3xl">{latestIssue.title}</h3>
+            <h3 className="mt-4 text-2xl font-bold tracking-tight text-white md:text-3xl">
+              {stripLeadingEmoji(latestIssue.title)}
+            </h3>
             {latestIssue.summary ? (
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-300">{latestIssue.summary}</p>
             ) : null}
@@ -87,9 +119,45 @@ export function DailyNews() {
                 ))}
               </ul>
             ) : null}
-
           </div>
         </article>
+
+        {previous.length > 0 ? (
+          <div className="mt-12">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+              <h3 className="text-xl font-bold tracking-tight text-white md:text-2xl">Previous Editions</h3>
+              <AllEditionsLink />
+            </div>
+            <ul className="grid justify-start gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),22rem))]">
+              {previous.map((issue) => {
+                const label = editionLabelFor(issue);
+                const preview = editionPreview(issue);
+                return (
+                  <li key={issue.date} className="min-w-0">
+                    <Link
+                      href={`/news/${issue.date}`}
+                      className="group flex h-full flex-col rounded-xl border border-blue-500/25 bg-[#10192e]/80 p-5 transition-colors hover:border-cyan-300/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                    >
+                      <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-300">
+                        <time dateTime={issue.date}>{formatNewsDateShort(issue.date)}</time>
+                        <EditionLabel label={label} />
+                      </p>
+                      <h4 className="mt-3 text-base font-bold leading-snug tracking-tight text-white group-hover:text-cyan-50">
+                        {stripLeadingEmoji(issue.title)}
+                      </h4>
+                      {preview ? (
+                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-400">{preview}</p>
+                      ) : null}
+                      <p className="mt-auto pt-4 text-xs font-medium text-gray-500">
+                        {storyCountLabel(issue.items.length)}
+                      </p>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : null}
       </div>
     </section>
   );
