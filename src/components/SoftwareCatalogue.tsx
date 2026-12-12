@@ -110,7 +110,7 @@ const CREATOR: StoreProduct[] = [
   {
     id: iconPack.id,
     title: iconPack.label,
-    description: "43 folder icons for Windows, with apply and undo.",
+    description: "60 folder icons for Windows, with apply and undo.",
     href: iconPack.href,
     external: false,
     image: iconPack.image,
