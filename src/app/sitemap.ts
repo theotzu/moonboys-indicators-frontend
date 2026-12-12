@@ -16,12 +16,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/software",
     "/podcast",
     "/icons",
+    "/privacy",
   ];
 
   const pages: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
-    changeFrequency: path === "/" || path === "/news" ? "daily" : "weekly",
-    priority: path === "/" ? 1 : 0.8,
+    changeFrequency:
+      path === "/" || path === "/news" ? "daily" : path === "/privacy" ? "yearly" : "weekly",
+    priority: path === "/" ? 1 : path === "/privacy" ? 0.3 : 0.8,
   }));
 
   for (const edition of editions) {
