@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EditionLabel, NewsIssueView } from "@/components/NewsIssue";
 import { JsonLd } from "@/components/JsonLd";
+import { NewsArchiveFilter } from "@/components/NewsArchiveFilter";
 import { SiteFooter } from "@/components/SiteFooter";
-import { editionLabelFor, formatNewsDate, getLatestNewsEdition, listNewsEditions } from "@/lib/news";
+import { getLatestNewsEdition, listNewsEditions } from "@/lib/news";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbLd, graphLd, newsArticleLd } from "@/lib/schema";
 
@@ -56,30 +56,7 @@ export default function NewsPage() {
         </div>
 
         {editions.length > 0 ? (
-          <div className="flex flex-col gap-16">
-            {editions.map((issue) => (
-              <section key={issue.date} aria-labelledby={`news-${issue.date}`} className="scroll-mt-24">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h2
-                      id={`news-${issue.date}`}
-                      className="text-xl font-bold tracking-tight text-white md:text-2xl"
-                    >
-                      <time dateTime={issue.date}>{formatNewsDate(issue.date)}</time>
-                    </h2>
-                    <EditionLabel label={editionLabelFor(issue)} />
-                  </div>
-                  <Link
-                    href={`/news/${issue.date}`}
-                    className="text-xs font-medium text-gray-500 transition-colors hover:text-cyan-300"
-                  >
-                    View edition →
-                  </Link>
-                </div>
-                <NewsIssueView issue={issue} heading="h3" showDate={false} />
-              </section>
-            ))}
-          </div>
+          <NewsArchiveFilter editions={editions} />
         ) : (
           <div className="rounded-xl border border-blue-500/25 bg-[#0f1729]/60 px-6 py-12 text-center">
             <p className="mx-auto max-w-md text-sm leading-relaxed text-gray-300">

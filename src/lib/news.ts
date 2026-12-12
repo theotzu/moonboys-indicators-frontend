@@ -1,43 +1,34 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { NewsIssue, NewsItem } from "./newsPresent";
+
+export type {
+  NewsIssue,
+  NewsItem,
+  NewsLink,
+  NewsTopic,
+  RelatedToolHref,
+} from "./newsPresent";
+export {
+  NEWS_TOPICS,
+  TOPIC_EMOJI,
+  discordBrief,
+  editionLabelFor,
+  editionPreview,
+  formatNewsDate,
+  formatNewsDateShort,
+  isSaturdayEdition,
+  newsEditionTitle,
+  newsItemTopic,
+  newsPublishedDate,
+  storyCountLabel,
+  stripLeadingEmoji,
+} from "./newsPresent";
 
 const NEWS_DIR = path.join(process.cwd(), "data", "news");
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const DATED_FILE_RE = /^(\d{4}-\d{2}-\d{2})\.json$/;
 const LATEST_FILE = "latest.json";
-
-export type RelatedToolHref = "/desk" | "/desk/m2" | "/portfolio";
-
-export type NewsLink = {
-  label: string;
-  url: string;
-};
-
-export type NewsItem = {
-  emoji?: string;
-  headline: string;
-  body?: string;
-  url?: string;
-  source?: string;
-  links?: NewsLink[];
-  avatar?: string;
-  authorHandle?: string;
-  image?: string;
-  /** Optional hand-set tool link. Keyword matching fills this in when it is absent. */
-  relatedTool?: {
-    href: RelatedToolHref;
-    label: string;
-  };
-};
-
-export type NewsIssue = {
-  date: string;
-  title: string;
-  summary?: string;
-  /** Shown beside the date. Saturday editions fall back to "Weekend Update". */
-  editionLabel?: string;
-  items: NewsItem[];
-};
 
 const RELATED_TOOLS: Record<string, NonNullable<NewsItem["relatedTool"]>> = {
   desk: { href: "/desk", label: "Track macro on Desk →" },
@@ -115,6 +106,7 @@ function parseIssue(data: unknown, file: string): NewsIssue {
 
     items.push({
       emoji: optionalString(item.emoji),
+      topic: optionalString(item.topic),
       headline,
       body: optionalString(item.body),
       url: optionalUrl(item.url),
@@ -208,59 +200,3 @@ export function adjacentNewsEditions(date: string): {
   };
 }
 
-export function isSaturdayEdition(date: string): boolean {
-  if (!DATE_RE.test(date)) return false;
-  const [year, month, day] = date.split("-").map(Number);
-  return new Date(Date.UTC(year, month - 1, day)).getUTCDay() === 6;
-}
-
-export function editionLabelFor(issue: Pick<NewsIssue, "date" | "editionLabel">): string | undefined {
-  if (issue.editionLabel) return issue.editionLabel;
-  if (isSaturdayEdition(issue.date)) return "Weekend Update";
-  return undefined;
-}
-
-export function formatNewsDate(date: string): string {
-  if (!DATE_RE.test(date)) return date;
-  const [year, month, day] = date.split("-").map(Number);
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(year, month - 1, day)));
-}
-
-export function formatNewsDateShort(date: string): string {
-  if (!DATE_RE.test(date)) return date;
-  const [year, month, day] = date.split("-").map(Number);
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(year, month - 1, day)));
-}
-
-/** Document title, for example `Moon Boys News — Dec 12, 2026 (Weekend Update): …`. */
-export function newsEditionTitle(issue: NewsIssue): string {
-  const label = editionLabelFor(issue);
-  const when = formatNewsDateShort(issue.date);
-  const stamp = label ? `${when} (${label})` : when;
-  return `Moon Boys News — ${stamp}: ${issue.title}`;
-}
-
-/** 9:00 AM America/Chicago on the briefing date. */
-export function newsPublishedDate(date: string): Date {
-  const standard = new Date(`${date}T15:00:00Z`);
-  const hour = Number(
-    new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/Chicago",
-      hour: "numeric",
-      hourCycle: "h23",
-    }).format(standard),
-  );
-  const utcHour = hour === 9 ? "15" : "14";
-  return new Date(`${date}T${utcHour}:00:00Z`);
-}
