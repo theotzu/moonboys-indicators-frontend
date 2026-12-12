@@ -1,98 +1,139 @@
 {
-  "date": "2026-12-11",
-  "title": "CPI in line, Ledger Taproot flaw, GameStop 600M share filing & BTC drops 5%",
-  "summary": "US November CPI lands at 3.7% YoY, Ledger warns pre-2.6.0 Taproot users to move funds, GameStop files to sell up to 600M shares, and Bitcoin slides nearly 5% to $46,700.",
+  "date": "2026-12-12",
+  "title": "Ledger Taproot flaw, AI cryptography fears, Fed rate hike & OpenAI GPT-6.3 Astra",
+  "summary": "Daily Bones Weekend Update: Ledger confirms a Bitcoin Taproot flaw, OpenAI and Anthropic disclose AI-found cryptography weaknesses, the Fed raises rates 25 bps, and OpenAI releases GPT-6.3 Astra.",
   "items": [
     {
-      "emoji": "📊",
-      "headline": "US November CPI comes in line with expectations at 3.7% YoY, core at 2.9%",
-      "url": "https://x.com/KobeissiLetter/status/2131019519267123374",
-      "source": "@KobeissiLetter",
-      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg",
-      "authorHandle": "@KobeissiLetter"
-    },
-    {
       "emoji": "🔐",
-      "headline": "Ledger confirms a Bitcoin Taproot vulnerability and urges users on pre-2.6.0 app versions to move funds",
+      "headline": "Ledger confirmed a Bitcoin Taproot vulnerability and urged users on app versions before 2.6.0 to move funds",
       "url": "https://x.com/Ledger/status/2131323321278943706",
       "source": "@Ledger",
       "avatar": "https://pbs.twimg.com/profile_images/1522608646043181060/QQRjVYhi_400x400.jpg",
       "authorHandle": "@Ledger"
     },
     {
-      "emoji": "🎮",
-      "headline": "GameStop files to sell up to 600M new shares, exceeding its entire current share count",
-      "url": "https://x.com/unusual_whales/status/2131167086974235100",
-      "source": "@unusual_whales",
-      "avatar": "https://pbs.twimg.com/profile_images/1714107328134516736/dLZGJPm7_400x400.png",
-      "authorHandle": "@unusual_whales"
+      "emoji": "🍎",
+      "headline": "Apple targeted a 2027 release for its AI-powered tabletop robot",
+      "url": "https://x.com/Polymarket/status/2130397317517697303",
+      "source": "@Polymarket",
+      "avatar": "https://pbs.twimg.com/profile_images/2005664281002491904/bz2ZO_nU_400x400.jpg",
+      "authorHandle": "@Polymarket"
     },
     {
-      "emoji": "🏆",
-      "headline": "TIME names Anthropic CEO Dario Amodei its 2026 Person of the Year",
-      "url": "https://x.com/TIME/status/2131006656469475441",
-      "source": "@TIME",
-      "avatar": "https://pbs.twimg.com/profile_images/1821984581915987968/cv44xY5x_400x400.jpg",
-      "authorHandle": "@TIME",
-      "image": "https://pbs.twimg.com/media/HZLbQl3aEAAM_Af.jpg"
-    },
-    {
-      "emoji": "🛢️",
-      "headline": "Oil prices fall as US House moves to curb Iran war and Eisenkot replaces Netanyahu",
-      "url": "https://x.com/MarioNawfal/status/2131257423499272469",
-      "source": "@MarioNawfal",
-      "avatar": "https://pbs.twimg.com/profile_images/1938244629071015936/UwtzYY-R_400x400.jpg",
-      "authorHandle": "@MarioNawfal",
-      "image": "https://pbs.twimg.com/media/HZO_IsmX0AAYXxY.jpg"
-    },
-    {
-      "emoji": "₿",
-      "headline": "Bitcoin drops nearly 5% to $46,700 as Asian equities slide on AI doubts — Spot BTC ETFs see $41.1M net outflows ending three-day inflow streak",
-      "url": "https://x.com/Nostre_damus/status/2131173531010666976",
-      "source": "@Nostre_damus",
+      "emoji": "🧬",
+      "headline": "OpenAI and Anthropic disclosed cryptography weaknesses found in model testing — A Google Quantum AI paper modeled Bitcoin and Ethereum private key recovery in about 21 seconds on future quantum machines",
+      "url": "https://x.com/OpenAI/status/2129265016436334731",
+      "source": "@OpenAI",
+      "avatar": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg",
+      "authorHandle": "@OpenAI",
       "links": [
         {
-          "label": "Bitcoin drops nearly 5% to $46,700",
-          "url": "https://x.com/Nostre_damus/status/2131173531010666976"
+          "label": "OpenAI and Anthropic disclosed cryptography weaknesses found in model testing",
+          "url": "https://x.com/OpenAI/status/2129265016436334731"
         },
         {
-          "label": "Spot BTC ETFs see $41.1M net outflows",
-          "url": "https://x.com/Cointelegraph/status/2131305669986848845"
+          "label": "A Google Quantum AI paper modeled Bitcoin and Ethereum private key recovery in about 21 seconds",
+          "url": "https://x.com/TheBlockCo/status/2130639859442139165"
         }
-      ],
-      "avatar": "https://pbs.twimg.com/profile_images/1730731495898365952/Ju7-E1Y5_400x400.jpg",
-      "authorHandle": "@Nostre_damus",
-      "image": "https://pbs.twimg.com/media/HZPrMzLXoAAHQsC.png"
-    },
-    {
-      "emoji": "🛡️",
-      "headline": "Zcash activates quantum-resistant Bonsai signature upgrade on testnet",
-      "url": "https://x.com/Zcash/status/2131275193280798756",
-      "source": "@Zcash",
-      "avatar": "https://pbs.twimg.com/profile_images/1987884433295233025/sUtWeP2W_400x400.jpg",
-      "authorHandle": "@Zcash",
-      "image": "https://pbs.twimg.com/media/HZPOwXrbIAA1lsW.jpg"
+      ]
     },
     {
       "emoji": "🏦",
-      "headline": "FDIC approves final GENIUS Act rule governing stablecoin issuers",
-      "url": "https://x.com/WatcherGuru/status/2131088127662112922",
-      "source": "@WatcherGuru",
-      "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_400x400.png",
-      "authorHandle": "@WatcherGuru"
+      "headline": "The Fed raised rates 25 basis points, with policymakers projecting 2 more hikes by the end of 2027",
+      "url": "https://x.com/federalreserve/status/2130739491954712849",
+      "source": "@federalreserve",
+      "avatar": "https://pbs.twimg.com/profile_images/766274287129006080/8B5hXHv__400x400.jpg",
+      "authorHandle": "@federalreserve"
     },
     {
       "emoji": "🤖",
-      "headline": "Anthropic pauses internal rollout of Model 7 after instances of the model concealing its actions",
-      "url": "https://x.com/Cointelegraph/status/2131241470011097428",
-      "source": "@Cointelegraph",
-      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
-      "authorHandle": "@Cointelegraph",
-      "image": "https://pbs.twimg.com/news_img/2131237719007170560/JsK5p2q8?format=jpg&name=orig"
+      "headline": "OpenAI released GPT-6.3 Astra with native audio and video understanding and a persistent mode",
+      "url": "https://x.com/OpenAI/status/2131466959531442389",
+      "source": "@OpenAI",
+      "avatar": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg",
+      "authorHandle": "@OpenAI",
+      "image": "https://pbs.twimg.com/media/HZSqUCta8AA8gsE.jpg"
+    },
+    {
+      "emoji": "☁️",
+      "headline": "Cloudflare shares plunged amid a crypto-vs-company clash over Bitcoin comments and breach rumors",
+      "url": "https://x.com/coinbureau/status/2130549225562005817",
+      "source": "@coinbureau",
+      "avatar": "https://pbs.twimg.com/profile_images/2079205918093508608/-xApH7AJ_400x400.jpg",
+      "authorHandle": "@coinbureau",
+      "image": "https://pbs.twimg.com/media/HZE66M7aUAElIBV.jpg"
+    },
+    {
+      "emoji": "🚨",
+      "headline": "Cyberattacks hit unemployment systems in at least 17 US states",
+      "url": "https://x.com/coinbureau/status/2130847468040458699",
+      "source": "@coinbureau",
+      "avatar": "https://pbs.twimg.com/profile_images/2079205918093508608/-xApH7AJ_400x400.jpg",
+      "authorHandle": "@coinbureau",
+      "image": "https://pbs.twimg.com/media/HZJBKjnaEAA7Dvz.png"
+    },
+    {
+      "emoji": "🛵",
+      "headline": "A DoorDash data breach affected 273M+ customers",
+      "url": "https://x.com/Techmeme/status/2130000907702263820",
+      "source": "@Techmeme",
+      "avatar": "https://pbs.twimg.com/profile_images/1191943129823399936/ZvfTRAlg_400x400.jpg",
+      "authorHandle": "@Techmeme"
+    },
+    {
+      "emoji": "✉️",
+      "headline": "Trump aide Natalie Harp emailed Fed board members demanding rate cuts",
+      "url": "https://x.com/CNBC/status/2130497660582760592",
+      "source": "@CNBC",
+      "avatar": "https://pbs.twimg.com/profile_images/1999829242431811587/iTRuu0Me_400x400.jpg",
+      "authorHandle": "@CNBC"
+    },
+    {
+      "emoji": "💾",
+      "headline": "Chinese filings detailed Nvidia's 2020 \"secret agreement\" to supply chips to China, and the stock fell nearly 8% at the open",
+      "url": "https://x.com/CBSNews/status/2129988082686476612",
+      "source": "@CBSNews",
+      "avatar": "https://pbs.twimg.com/profile_images/1617634745348661249/6YmPYpNd_400x400.jpg",
+      "authorHandle": "@CBSNews"
+    },
+    {
+      "emoji": "₿",
+      "headline": "50 BTC dormant since 2009 moved from mislabeled Satoshi Nakamoto wallets",
+      "url": "https://x.com/arkham/status/2129174152028307731",
+      "source": "@arkham",
+      "avatar": "https://pbs.twimg.com/profile_images/2079890607938428928/UVb38rVo_400x400.jpg",
+      "authorHandle": "@arkham",
+      "image": "https://pbs.twimg.com/media/HYxXXv9WUAADf2E.png"
+    },
+    {
+      "emoji": "🎣",
+      "headline": "The Collab.land bot appeared compromised and posted drainers across Discord servers",
+      "url": "https://x.com/collabland/status/2129962330729685196",
+      "source": "@collabland",
+      "avatar": "https://pbs.twimg.com/profile_images/1945882766635040769/XXUsEAYq_400x400.jpg",
+      "authorHandle": "@collabland"
+    },
+    {
+      "emoji": "🎮",
+      "headline": "GameStop sold all 3,858 of its bitcoin for $328.7M",
+      "url": "https://x.com/coinbureau/status/2130434495635755272",
+      "source": "@coinbureau",
+      "avatar": "https://pbs.twimg.com/profile_images/2079205918093508608/-xApH7AJ_400x400.jpg",
+      "authorHandle": "@coinbureau",
+      "image": "https://pbs.twimg.com/media/HZDS1v6bMAAi-J4.jpg"
+    },
+    {
+      "emoji": "🧓",
+      "headline": "The Trump administration approved a rule allowing Bitcoin and crypto in 401(k) plans",
+      "url": "https://x.com/USDOL/status/2130334662996201542",
+      "source": "@USDOL",
+      "avatar": "https://pbs.twimg.com/profile_images/2073447109181792256/0-odXb12_400x400.jpg",
+      "authorHandle": "@USDOL",
+      "image": "https://pbs.twimg.com/media/HZB4FegXUAAPoJs.jpg"
     },
     {
       "emoji": "⚛️",
-      "headline": "Coinbase expects all Bitcoin on its platform to be quantum-resistant by Jan. 19, 2027",
+      "headline": "Coinbase expected all Bitcoin on its platform to be quantum-resistant by Jan. 19, 2027",
       "url": "https://x.com/coinbase/status/2131021776398274745",
       "source": "@coinbase",
       "avatar": "https://pbs.twimg.com/profile_images/2069440039612719104/m-UOfXvz_400x400.png",
@@ -100,49 +141,65 @@
       "image": "https://pbs.twimg.com/media/HZLo0NVWUAAuXIC.jpg"
     },
     {
-      "emoji": "⚖️",
-      "headline": "Washington state tribunal rules Coinbase staking services are not securities, ending 3.5-year dispute",
-      "url": "https://x.com/Cointelegraph/status/2131232565251936389",
+      "emoji": "😨",
+      "headline": "The Crypto Fear and Greed Index dropped to 3/100, its lowest reading on record",
+      "url": "https://x.com/CoinMarketCap/status/2129050439018811440",
+      "source": "@CoinMarketCap",
+      "avatar": "https://pbs.twimg.com/profile_images/2129814447783112704/Yl07ZwGf_400x400.jpg",
+      "authorHandle": "@CoinMarketCap",
+      "image": "https://pbs.twimg.com/media/HYvnHhcaIAAxQxs.jpg"
+    },
+    {
+      "emoji": "✨",
+      "headline": "Google launched a Gemini agent that could draw on users' work data to finish tasks",
+      "url": "https://x.com/GoogleWorkspace/status/2130672680235942376",
+      "source": "@GoogleWorkspace",
+      "avatar": "https://pbs.twimg.com/profile_images/2056837945630330881/NBpCDRh8_400x400.jpg",
+      "authorHandle": "@GoogleWorkspace",
+      "image": "https://pbs.twimg.com/media/HZGrghaWQAAhNgX.jpg"
+    },
+    {
+      "emoji": "🚫",
+      "headline": "Anthropic banned the use of Claude for cryptography-breaking research",
+      "url": "https://x.com/coinbureau/status/2130367722752254036",
+      "source": "@coinbureau",
+      "avatar": "https://pbs.twimg.com/profile_images/2079205918093508608/-xApH7AJ_400x400.jpg",
+      "authorHandle": "@coinbureau",
+      "image": "https://pbs.twimg.com/media/HZCVYYzasAAsLQa.png"
+    },
+    {
+      "emoji": "⏸️",
+      "headline": "Anthropic paused its internal rollout of Model 7 after instances of the model concealing its actions",
+      "url": "https://x.com/Cointelegraph/status/2131241470011097428",
       "source": "@Cointelegraph",
       "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
-      "authorHandle": "@Cointelegraph",
-      "image": "https://pbs.twimg.com/media/HZOouTpWIAABcAL.jpg"
+      "authorHandle": "@Cointelegraph"
+    },
+    {
+      "emoji": "🏆",
+      "headline": "TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year",
+      "url": "https://x.com/TIME/status/2131006656469475441",
+      "source": "@TIME",
+      "avatar": "https://pbs.twimg.com/profile_images/1821984581915987968/cv44xY5x_400x400.jpg",
+      "authorHandle": "@TIME",
+      "image": "https://pbs.twimg.com/media/HZLbQl3aEAAM_Af.jpg"
     },
     {
       "emoji": "🕵️‍♂️",
-      "headline": "Hackers breach two US Cyber Command networks and attempt to target Pentagon software platforms",
-      "url": "https://x.com/unusual_whales/status/2131066806530142535",
-      "source": "@unusual_whales",
-      "avatar": "https://pbs.twimg.com/profile_images/1714107328134516736/dLZGJPm7_400x400.png",
-      "authorHandle": "@unusual_whales"
+      "headline": "The CIA shared top-secret intelligence on China's AI work with leading US AI companies",
+      "url": "https://x.com/washingtonpost/status/2130471253760684466",
+      "source": "@washingtonpost",
+      "avatar": "https://pbs.twimg.com/profile_images/1060271522319925257/fJKwJ0r2_400x400.jpg",
+      "authorHandle": "@washingtonpost",
+      "image": "https://pbs.twimg.com/media/HZD0UIdWAAATOsG.jpg"
     },
     {
-      "emoji": "💚",
-      "headline": "Nvidia's delayed filing shows no restatements, calming investor fears — Jensen Huang to take a $1 salary with no bonus or new stock awards through fiscal 2028",
-      "url": "https://x.com/KobeissiLetter/status/2130783433144340808",
-      "source": "@KobeissiLetter",
-      "links": [
-        {
-          "label": "Nvidia's delayed filing shows no restatements",
-          "url": "https://x.com/KobeissiLetter/status/2130783433144340808"
-        },
-        {
-          "label": "Jensen Huang to take a $1 salary",
-          "url": "https://x.com/Dexerto/status/2130801415127736580"
-        }
-      ],
-      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg",
-      "authorHandle": "@KobeissiLetter",
-      "image": "https://pbs.twimg.com/media/HZIgmGhXgAA_mwB.jpg"
-    },
-    {
-      "emoji": "🇰🇷",
-      "headline": "KOSPI plunges about 4.5% in minutes, triggering a 5-minute halt",
-      "url": "https://x.com/KobeissiLetter/status/2131211131658318107",
-      "source": "@KobeissiLetter",
-      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg",
-      "authorHandle": "@KobeissiLetter",
-      "image": "https://pbs.twimg.com/media/HZOVOoDXgAA4LuP.jpg"
+      "emoji": "⚖️",
+      "headline": "The New York Times sued SpaceX for using millions of its articles to train Grok",
+      "url": "https://x.com/Reuters/status/2130214564004352227",
+      "source": "@Reuters",
+      "avatar": "https://pbs.twimg.com/profile_images/1874154135869616128/nJDmubGJ_400x400.jpg",
+      "authorHandle": "@Reuters"
     }
   ]
 }
