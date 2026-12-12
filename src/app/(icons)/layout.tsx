@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Geist, Inter } from "next/font/google";
+import { AuthProvider } from "@/components/AuthProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { siteGraphLd } from "@/lib/schema";
@@ -65,11 +66,13 @@ export default function IconsLayout({
   return (
     <html lang="en-CA" className={`${barlow.variable} ${inter.variable} ${geistSans.variable}`}>
       <body>
-        <JsonLd data={siteGraphLd()} />
-        <div className="site-nav">
-          <Navbar />
-        </div>
-        {children}
+        <AuthProvider>
+          <JsonLd data={siteGraphLd()} />
+          <div className="site-nav">
+            <Navbar />
+          </div>
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AuthControl } from "@/components/AuthControl";
 
 const NAV_LINKS = [
   { label: "Desk", href: "/desk" },
@@ -131,6 +132,7 @@ export function Navbar() {
               </Link>
             );
           })}
+          <AuthControl variant="desktop" />
         </div>
 
         <button
@@ -176,6 +178,9 @@ export function Navbar() {
               </Link>
             );
           })}
+          <div className="mt-2 border-t border-blue-500/15 pt-2">
+            <AuthControl variant="mobile" onNavigate={() => setOpen(false)} />
+          </div>
         </div>
       </div>
     </nav>
