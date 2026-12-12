@@ -4,7 +4,8 @@ export const CHANNEL_ID = "UCUC6FnxuxRncfBNmYwJx5Eg";
 
 export const PODCAST_PLAYLIST_URL = `https://www.youtube.com/playlist?list=${PLAYLIST_ID}`;
 
-const EPISODE_LIMIT = 6;
+const HOME_EPISODE_LIMIT = 6;
+const PODCAST_EPISODE_LIMIT = 15;
 const SHORT_MAX_SECONDS = 190;
 const REVALIDATE_SECONDS = 1800;
 
@@ -179,7 +180,7 @@ function toDraft(item: FeedItem): Draft {
   };
 }
 
-async function fromFeeds(): Promise<Draft[] | null> {
+async function fromFeeds(limit: number): Promise<Draft[] | null> {
   const [playlistXml, channelXml] = await Promise.all([
     getText(PLAYLIST_FEED),
     getText(CHANNEL_FEED),
@@ -198,15 +199,15 @@ async function fromFeeds(): Promise<Draft[] | null> {
     .sort(byNewest);
 
   if (playlistEpisodes.length > 0) {
-    return playlistEpisodes.slice(0, EPISODE_LIMIT).map(toDraft);
+    return playlistEpisodes.slice(0, limit).map(toDraft);
   }
 
   const channelEpisodes = channelItems
     .filter((item) => !looksLikeShort(item))
     .sort(byNewest);
-  if (!playlistXml && channelEpisodes.length < EPISODE_LIMIT) return null;
+  if (!playlistXml && channelEpisodes.length < HOME_EPISODE_LIMIT) return null;
   if (channelEpisodes.length === 0) return null;
-  return channelEpisodes.slice(0, EPISODE_LIMIT).map(toDraft);
+  return channelEpisodes.slice(0, limit).map(toDraft);
 }
 
 function parseInitialData(html: string): unknown | null {
@@ -295,7 +296,7 @@ function collectCandidates(data: unknown): Candidate[] {
   return out;
 }
 
-function pickNewest(candidates: Candidate[]): Draft[] {
+function pickNewest(candidates: Candidate[], limit: number): Draft[] {
   const episodes = candidates.filter(
     (candidate) =>
       candidate.durationSeconds === null ||
@@ -306,7 +307,7 @@ function pickNewest(candidates: Candidate[]): Draft[] {
   dated.sort((a, b) => a.ageSeconds! - b.ageSeconds!);
   const ordered = dated.length > 0 ? [...dated, ...undated] : episodes;
 
-  return ordered.slice(0, EPISODE_LIMIT).map((candidate) => ({
+  return ordered.slice(0, limit).map((candidate) => ({
     id: candidate.id,
     title: candidate.title,
     published: null,
@@ -314,7 +315,7 @@ function pickNewest(candidates: Candidate[]): Draft[] {
   }));
 }
 
-async function fromBrowse(url: string): Promise<Draft[] | null> {
+async function fromBrowse(url: string, limit: number): Promise<Draft[] | null> {
   const html = await getText(url);
   if (!html) return null;
   const data = parseInitialData(html);
@@ -322,7 +323,7 @@ async function fromBrowse(url: string): Promise<Draft[] | null> {
     console.error(`[latestEpisode] no ytInitialData at ${url}`);
     return null;
   }
-  const picked = pickNewest(collectCandidates(data));
+  const picked = pickNewest(collectCandidates(data), limit);
   if (picked.length === 0) {
     console.error(`[latestEpisode] parsed 0 episodes at ${url}`);
     return null;
@@ -341,9 +342,9 @@ function toEpisodes(drafts: Draft[]): Episode[] {
   }));
 }
 
-async function loadDrafts(): Promise<Draft[] | null> {
+async function loadDrafts(limit: number): Promise<Draft[] | null> {
   try {
-    const fromFeed = await fromFeeds();
+    const fromFeed = await fromFeeds(limit);
     if (fromFeed) return fromFeed;
   } catch (err) {
     console.error("[latestEpisode] feeds failed", err);
@@ -357,7 +358,7 @@ async function loadDrafts(): Promise<Draft[] | null> {
 
   for (const url of pages) {
     try {
-      const browsed = await fromBrowse(url);
+      const browsed = await fromBrowse(url, limit);
       if (browsed) return browsed;
     } catch (err) {
       console.error(`[latestEpisode] browse failed for ${url}`, err);
@@ -367,8 +368,8 @@ async function loadDrafts(): Promise<Draft[] | null> {
   return null;
 }
 
-export async function getLatestEpisodes(): Promise<LatestEpisodesResult> {
-  const drafts = await loadDrafts();
+async function loadEpisodes(limit: number): Promise<LatestEpisodesResult> {
+  const drafts = await loadDrafts(limit);
   if (drafts) {
     return { episodes: toEpisodes(drafts), stale: false };
   }
@@ -381,4 +382,50 @@ export async function getLatestEpisodes(): Promise<LatestEpisodesResult> {
     episodes: toEpisodes([FLOOR]),
     stale: true,
   };
+}
+
+export function getLatestEpisodes(): Promise<LatestEpisodesResult> {
+  return loadEpisodes(HOME_EPISODE_LIMIT);
+}
+
+/** Episodes for the podcast index, episode pages, and the sitemap. */
+export function getPodcastEpisodes(): Promise<LatestEpisodesResult> {
+  return loadEpisodes(PODCAST_EPISODE_LIMIT);
+}
+
+export function isYouTubeVideoId(value: string): boolean {
+  return /^[a-zA-Z0-9_-]{11}$/.test(value);
+}
+
+export async function getEpisode(videoId: string): Promise<Episode | null> {
+  if (!isYouTubeVideoId(videoId)) return null;
+  const { episodes } = await getPodcastEpisodes();
+  const known = episodes.find((episode) => episode.id === videoId);
+  if (known) return known;
+
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl(videoId))}&format=json`,
+      {
+        headers: { "user-agent": UA, "accept-language": "en-US,en;q=0.9" },
+        signal: AbortSignal.timeout(12000),
+        next: { revalidate: REVALIDATE_SECONDS },
+      },
+    );
+    if (!res.ok) return null;
+    const data = (await res.json()) as { title?: unknown };
+    const title =
+      typeof data.title === "string" && data.title.trim() ? data.title.trim() : "Moon Boys Podcast";
+    return {
+      id: videoId,
+      title,
+      published: null,
+      publishedLabel: null,
+      thumbnail: `https://i.ytimg.com/vi/${videoId}/hq720.jpg`,
+      watchUrl: watchUrl(videoId),
+    };
+  } catch (err) {
+    console.error(`[latestEpisode] oembed failed for ${videoId}`, err);
+    return null;
+  }
 }

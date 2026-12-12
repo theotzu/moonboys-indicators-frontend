@@ -1,6 +1,17 @@
+import Link from "next/link";
 import type { NewsItem, NewsIssue } from "@/lib/news";
-import { formatNewsDate } from "@/lib/news";
+import { editionLabelFor, formatNewsDate } from "@/lib/news";
+import { relatedToolFor } from "@/lib/relatedTool";
 import { TweetImage } from "@/components/TweetImage";
+
+export function EditionLabel({ label }: { label?: string }) {
+  if (!label) return null;
+  return (
+    <span className="rounded-full border border-cyan-300/40 bg-cyan-400/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-100">
+      {label}
+    </span>
+  );
+}
 
 function ExternalLink({
   href,
@@ -44,7 +55,7 @@ export function NewsItemCard({
 
   return (
     <li className="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-xl border border-blue-500/25 bg-[#070b16]/80 align-top">
-      {item.image ? <TweetImage src={item.image} href={item.url} /> : null}
+      {item.image ? <TweetImage src={item.image} href={item.url} alt={item.headline} /> : null}
       <div className="flex min-w-0 gap-3 p-4">
         {item.avatar ? <AccountAvatar src={item.avatar} /> : null}
         <div className="min-w-0 flex-1">
@@ -94,27 +105,51 @@ export function NewsItemCard({
               ))}
             </p>
           ) : null}
+          <RelatedToolLink item={item} />
         </div>
       </div>
     </li>
   );
 }
 
+function RelatedToolLink({ item }: { item: NewsItem }) {
+  const tool = relatedToolFor(item);
+  if (!tool) return null;
+  return (
+    <p className="mt-2">
+      <Link
+        href={tool.href}
+        className="text-[11px] font-medium text-gray-500 transition-colors hover:text-cyan-300"
+      >
+        {tool.label}
+      </Link>
+    </p>
+  );
+}
+
 export function NewsIssueView({
   issue,
   heading = "h2",
+  showDate = true,
 }: {
   issue: NewsIssue;
-  heading?: "h1" | "h2";
+  heading?: "h1" | "h2" | "h3";
+  showDate?: boolean;
 }) {
   const Title = heading;
+  const label = editionLabelFor(issue);
 
   return (
     <article className="rounded-xl border border-blue-500/25 bg-[#0f1729]/60 p-5 sm:p-7">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">
-        <time dateTime={issue.date}>{formatNewsDate(issue.date)}</time>
-      </p>
-      <Title className="mt-2 text-2xl font-bold tracking-tight text-white md:text-3xl">{issue.title}</Title>
+      {showDate ? (
+        <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">
+          <time dateTime={issue.date}>{formatNewsDate(issue.date)}</time>
+          <EditionLabel label={label} />
+        </p>
+      ) : null}
+      <Title className={`${showDate ? "mt-2" : ""} text-2xl font-bold tracking-tight text-white md:text-3xl`}>
+        {issue.title}
+      </Title>
       {issue.summary ? (
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-gray-300">{issue.summary}</p>
       ) : null}

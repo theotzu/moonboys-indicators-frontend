@@ -13,7 +13,7 @@ function positionFor(image: HTMLImageElement) {
  * every publisher. Height stays zero until the file reports dimensions, so a
  * slow or broken image never leaves a blank dark box.
  */
-export function TweetImage({ src, href }: { src: string; href?: string }) {
+export function TweetImage({ src, href, alt }: { src: string; href?: string; alt: string }) {
   const ref = useRef<HTMLImageElement>(null);
   const [failed, setFailed] = useState(false);
   const [objectPosition, setObjectPosition] = useState<string | null>(null);
@@ -31,8 +31,10 @@ export function TweetImage({ src, href }: { src: string; href?: string }) {
     <img
       ref={ref}
       src={src}
-      alt=""
-      loading="eager"
+      alt={alt}
+      width={1200}
+      height={675}
+      loading="lazy"
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
@@ -45,11 +47,7 @@ export function TweetImage({ src, href }: { src: string; href?: string }) {
         setObjectPosition(positionFor(loaded));
       }}
       style={objectPosition ? { objectPosition } : undefined}
-      className={
-        objectPosition
-          ? "block max-h-64 w-full object-cover object-top"
-          : "block h-0 max-h-0 w-full object-cover object-top"
-      }
+      className="block aspect-video max-h-64 w-full object-cover"
     />
   );
 
@@ -58,7 +56,14 @@ export function TweetImage({ src, href }: { src: string; href?: string }) {
       {image}
       <noscript>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" className="block max-h-64 w-full object-cover object-top" />
+        <img
+          src={src}
+          alt={alt}
+          width={1200}
+          height={675}
+          loading="lazy"
+          className="block aspect-video max-h-64 w-full object-cover"
+        />
       </noscript>
     </>
   );

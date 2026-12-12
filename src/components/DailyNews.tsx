@@ -1,5 +1,6 @@
-import { NewsItemCard } from "@/components/NewsIssue";
-import { formatNewsDate, getCurrentNews } from "@/lib/news";
+import Link from "next/link";
+import { EditionLabel, NewsItemCard } from "@/components/NewsIssue";
+import { editionLabelFor, formatNewsDate, getLatestNewsEdition } from "@/lib/news";
 
 function RssLink({ className = "" }: { className?: string }) {
   return (
@@ -13,7 +14,7 @@ function RssLink({ className = "" }: { className?: string }) {
 }
 
 export function DailyNews() {
-  const latestIssue = getCurrentNews();
+  const latestIssue = getLatestNewsEdition();
 
   if (!latestIssue) {
     return (
@@ -27,10 +28,10 @@ export function DailyNews() {
             <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-300">Daily brief</p>
               <h2 id="daily-news-heading" className="mt-2 text-2xl font-bold tracking-tight text-white">
-                Daily News
+                Moon Boys News
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-gray-300">
-                Crypto market roundups, published weekdays at 9 AM CT.
+                Crypto and macro roundups, published Monday to Saturday at 9 AM CT.
               </p>
             </div>
             <RssLink className="shrink-0" />
@@ -48,9 +49,14 @@ export function DailyNews() {
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-16">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h2 id="daily-news-heading" className="text-3xl font-bold tracking-tight md:text-4xl">
-            Daily News
-          </h2>
+          <div>
+            <h2 id="daily-news-heading" className="text-3xl font-bold tracking-tight md:text-4xl">
+              Moon Boys News
+            </h2>
+            <p className="mt-2 text-sm text-gray-400">
+              Crypto and macro roundups, Monday to Saturday at 9 AM CT.
+            </p>
+          </div>
           <RssLink className="pb-1" />
         </div>
 
@@ -61,12 +67,13 @@ export function DailyNews() {
               <span className="rounded-full bg-cyan-300 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#041018]">
                 Daily brief
               </span>
-              <time
-                dateTime={latestIssue.date}
-                className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-200"
+              <Link
+                href={`/news/${latestIssue.date}`}
+                className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan-200 transition-colors hover:text-white"
               >
-                {formatNewsDate(latestIssue.date)}
-              </time>
+                <time dateTime={latestIssue.date}>{formatNewsDate(latestIssue.date)}</time>
+              </Link>
+              <EditionLabel label={editionLabelFor(latestIssue)} />
             </div>
             <h3 className="mt-4 text-2xl font-bold tracking-tight text-white md:text-3xl">{latestIssue.title}</h3>
             {latestIssue.summary ? (
