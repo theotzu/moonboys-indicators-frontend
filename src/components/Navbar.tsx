@@ -8,8 +8,9 @@ import { useEffect, useState } from "react";
 const NAV_LINKS = [
   { label: "Desk", href: "/desk" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Icons", href: "/icons" },
   { label: "News", href: "/#news" },
+  { label: "Software", href: "/#tools" },
+  { label: "Podcast", href: "/#podcast" },
 ];
 
 function isCurrent(href: string, pathname: string) {
@@ -17,9 +18,73 @@ function isCurrent(href: string, pathname: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+// News images start at height 0, and the ticker mounts after paint. A hash
+// scroll that runs on the first layout then sits short of Software and Podcast.
+// Follow the target until that shift settles, and leave it alone if the
+// reader scrolls away.
+function useHashAlignment(pathname: string) {
+  useEffect(() => {
+    const id = window.location.hash.replace(/^#/, "");
+    if (!id) return;
+
+    let cancelled = false;
+    let frame = 0;
+    let trackedId = id;
+    let lastOffset = Number.NaN;
+    let lastScroll = window.scrollY;
+    let deadline = performance.now() + 4000;
+
+    const tick = () => {
+      if (cancelled || performance.now() > deadline) return;
+
+      const currentId = window.location.hash.replace(/^#/, "");
+      if (!currentId) return;
+      if (currentId !== trackedId) {
+        trackedId = currentId;
+        lastOffset = Number.NaN;
+        lastScroll = window.scrollY;
+        deadline = performance.now() + 4000;
+      }
+
+      const target = document.getElementById(trackedId);
+      if (!target) {
+        frame = requestAnimationFrame(tick);
+        return;
+      }
+
+      const offset = target.offsetTop;
+      const layoutMoved = offset !== lastOffset;
+      const readerScrolled =
+        Number.isFinite(lastOffset) && !layoutMoved && Math.abs(window.scrollY - lastScroll) > 4;
+      if (readerScrolled) return;
+
+      const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const delta = target.getBoundingClientRect().top - margin;
+      if (Math.abs(delta) > 2) {
+        const root = document.documentElement;
+        const previous = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, window.scrollY + delta);
+        root.style.scrollBehavior = previous;
+      }
+
+      lastOffset = target.offsetTop;
+      lastScroll = window.scrollY;
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  useHashAlignment(pathname);
 
   useEffect(() => {
     if (!open) return;
