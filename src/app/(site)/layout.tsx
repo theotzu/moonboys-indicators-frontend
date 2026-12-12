@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "../globals.css";
+import { AuthProvider } from "@/components/AuthProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { siteGraphLd } from "@/lib/schema";
@@ -41,9 +42,11 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#0a0e1a] text-white">
-        <JsonLd data={siteGraphLd()} />
-        <Navbar />
-        <main className="flex-1 pt-[72px]">{children}</main>
+        <AuthProvider>
+          <JsonLd data={siteGraphLd()} />
+          <Navbar />
+          <main className="flex-1 pt-[72px]">{children}</main>
+        </AuthProvider>
       </body>
     </html>
   );
