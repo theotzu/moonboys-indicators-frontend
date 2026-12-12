@@ -28,8 +28,8 @@ const geistSans = Geist({
 
 const title = "Folder Emoji Icon Pack: Free Download for Windows";
 const description =
-  "43 custom 3D emoji folder icons for Windows 10 and 11. Free download with auto-apply and one-command undo scripts.";
-const imageAlt = "Folder Emoji Icon Pack: grid of 43 custom 3D emoji folder icons";
+  "60 MIT-licensed Microsoft Fluent Emoji 3D folder icons for Windows 10 and 11. Free download with auto-apply and one-command undo scripts.";
+const imageAlt = "Folder Emoji Icon Pack: grid of 60 Microsoft Fluent Emoji 3D folder icons";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

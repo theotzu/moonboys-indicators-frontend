@@ -78,14 +78,14 @@ export const TOOLS: {
     group: "windows",
     label: "Folder Emoji Icon Pack",
     description:
-      "43 custom 3D emoji folder icons for Windows 10 and 11, with auto-apply and one-command undo scripts. Free download, no sign-up.",
+      "60 MIT-licensed Microsoft Fluent Emoji 3D folder icons for Windows 10 and 11, with auto-apply and one-command undo scripts. Free download, no sign-up.",
     href: "/icons",
     cta: "Get the icon pack →",
     author: "theotzu",
     tags: ["Windows", "Free", ".ico"],
     image: "/icons/preview.png",
     imageAlt:
-      "Preview sheet showing all 43 folder icons, including videos, music, photos, documents, downloads, games, travel and files.",
+      "Preview of all 60 folder icons, including videos, music, photos, documents, downloads, games, clients and files.",
   },
 ];
 
