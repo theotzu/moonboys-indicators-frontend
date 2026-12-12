@@ -1,5 +1,3 @@
-import { SITE_URL } from "./seo";
-
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 export type RelatedToolHref = "/desk" | "/desk/m2" | "/portfolio";
@@ -212,14 +210,7 @@ function discordItemLine(item: NewsItem): string {
 export function discordBrief(issue: NewsIssue): string {
   const label = editionLabelFor(issue);
   const when = formatNewsDate(issue.date);
-  const stamp = label ? `${when} (${label})` : when;
+  const stamp = label ? `${when} — ${label}` : when;
   const title = oneLine(stripLeadingEmoji(issue.title));
-  return [
-    `**Moon Boys News — ${stamp}**`,
-    `_${title}_`,
-    "",
-    ...issue.items.map(discordItemLine),
-    "",
-    `Read the full brief: <${SITE_URL}/news/${issue.date}>`,
-  ].join("\n");
+  return [`**${stamp}**`, `_${title}_`, "", ...issue.items.map(discordItemLine)].join("\n");
 }
