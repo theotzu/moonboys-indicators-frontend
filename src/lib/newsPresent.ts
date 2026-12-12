@@ -192,25 +192,52 @@ export function storyCountLabel(count: number): string {
   return count === 1 ? "1 story" : `${count} stories`;
 }
 
+/** Masked Discord link. Angle brackets suppress the embed. */
+function maskedDiscordLink(label: string, url: string): string {
+  const text = label.trim() || "Source";
+  return `[${text}](<${url.trim()}>)`;
+}
+
+/**
+ * Citation with no wrapping parentheses.
+ * Multiple `links` become `[Label](<url>) · [Label 2](<url>)`.
+ * A lone url uses the source name, or "Source" when that name is missing.
+ */
+function discordCitation(item: NewsItem): string {
+  const links = (item.links ?? []).filter((link) => link.url.trim().length > 0);
+  if (links.length > 0) {
+    return links.map((link) => maskedDiscordLink(link.label, link.url)).join(" · ");
+  }
+
+  const source = item.source?.trim() || item.authorHandle?.trim();
+  const url = item.url?.trim();
+  if (url) return maskedDiscordLink(source || "Source", url);
+  return source ?? "";
+}
+
 function discordItemLine(item: NewsItem): string {
   const emoji = item.emoji?.trim() || TOPIC_EMOJI[newsItemTopic(item)];
   const headline = oneLine(stripLeadingEmoji(item.headline));
-  const body = item.body ? oneLine(item.body) : "";
-  const source = item.source?.trim() || item.authorHandle?.trim();
-  const url = item.url?.trim();
-  let line = `- ${emoji} **${headline}**`;
-  if (body) line += ` — ${body}`;
-  if (source && url) line += ` (${source}: <${url}>)`;
-  else if (url) line += ` (<${url}>)`;
-  else if (source) line += ` (${source})`;
+  const body = item.body ? oneLine(stripLeadingEmoji(item.body)) : "";
+  const citation = discordCitation(item);
+  let line = `${emoji} **${headline}**`;
+  if (body && body !== headline) line += ` — ${body}`;
+  if (citation) line += ` — ${citation}`;
   return line;
 }
 
-/** Discord markdown for one edition. URLs stay in angle brackets so they do not embed. */
+/**
+ * Neutral Discord brief: bold date (and edition label), italic title, then
+ * each story on its own block. No site branding and no bullet list, so
+ * Discord keeps a full blank line between stories.
+ */
 export function discordBrief(issue: NewsIssue): string {
   const label = editionLabelFor(issue);
   const when = formatNewsDate(issue.date);
   const stamp = label ? `${when} — ${label}` : when;
   const title = oneLine(stripLeadingEmoji(issue.title));
-  return [`**${stamp}**`, `_${title}_`, "", ...issue.items.map(discordItemLine)].join("\n");
+  const header = `**${stamp}**\n_${title}_`;
+  const stories = issue.items.map(discordItemLine);
+  if (stories.length === 0) return header;
+  return [header, ...stories].join("\n\n");
 }
