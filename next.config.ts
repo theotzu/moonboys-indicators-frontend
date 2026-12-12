@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/tools",
-        destination: "/#tools",
+        destination: "/software",
         permanent: true,
       },
       {
@@ -21,11 +21,6 @@ const nextConfig: NextConfig = {
       {
         source: "/subscribe",
         destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/news/:date(\\d{4}-\\d{2}-\\d{2})",
-        destination: "/#news",
         permanent: true,
       },
     ];

@@ -1,38 +1,26 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "../globals.css";
-import { Web3Providers } from "@/components/Web3Providers";
+import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
+import { siteGraphLd } from "@/lib/schema";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata, SITE_URL } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const description = "Software, news, and podcast.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.moonboyspod.com"),
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    path: "/",
+  }),
   title: {
-    default: "Moon Boys Pod",
+    default: HOME_TITLE,
     template: "%s — Moon Boys",
-  },
-  description,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Moon Boys Pod",
-    description,
-    type: "website",
-    url: "https://www.moonboyspod.com",
-    siteName: "Moon Boys",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Moon Boys Pod",
-    description,
-    creator: "@moonboyspodcast",
   },
 };
 
@@ -53,10 +41,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#0a0e1a] text-white">
-        <Web3Providers>
-          <Navbar />
-          <main className="flex-1 pt-[72px]">{children}</main>
-        </Web3Providers>
+        <JsonLd data={siteGraphLd()} />
+        <Navbar />
+        <main className="flex-1 pt-[72px]">{children}</main>
       </body>
     </html>
   );

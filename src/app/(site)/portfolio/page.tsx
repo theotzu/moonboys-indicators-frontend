@@ -1,45 +1,84 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { EmbeddedTool } from "@/components/EmbeddedTool";
+import { JsonLd } from "@/components/JsonLd";
+import { SiteFooter } from "@/components/SiteFooter";
+import { getLatestNewsEdition } from "@/lib/news";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, graphLd, softwareAppLd } from "@/lib/schema";
 
-const title = "Moon Boys Portfolio";
+const title = "Moon Boys Portfolio — Free Crypto & Stock Tracker";
 const description =
-  "Live crypto, stock, and on-chain portfolio tracker with USD/CAD support. Holdings stay in your browser.";
+  "Free crypto and stock portfolio tracker with live prices and USD or CAD totals. Holdings stay in your browser.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title,
   description,
-  alternates: { canonical: "/portfolio" },
-  openGraph: {
-    title: "Moon Boys Portfolio — Moon Boys",
-    description,
-    url: "/portfolio",
-  },
-  twitter: {
-    title: "Moon Boys Portfolio — Moon Boys",
-    description,
-  },
-};
+  path: "/portfolio",
+  image: "/previews/portfolio-overview.webp",
+  imageAlt: "Moon Boys Portfolio demo holdings with an allocation chart and a positions table",
+  imageWidth: 2560,
+  imageHeight: 1600,
+});
+
+const linkClass = "font-medium text-cyan-300 transition-colors hover:text-cyan-200";
 
 export default function PortfolioPage() {
+  const latest = getLatestNewsEdition();
+
   return (
-    <div className="flex h-[calc(100dvh-72px)] flex-col overflow-hidden bg-[#0a0e1a]">
-      <div className="flex h-8 shrink-0 items-center justify-between gap-3 border-b border-blue-500/15 px-4 sm:px-6">
-        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gray-500">
-          Moon Boys Portfolio
-        </p>
-        <a
-          href="https://moon-boys-portfolio.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs font-medium text-cyan-300/90 transition-colors hover:text-cyan-200"
-        >
-          Open in new tab
-        </a>
-      </div>
-      <iframe
-        title="Moon Boys Portfolio"
-        src="https://moon-boys-portfolio.vercel.app"
-        className="h-[calc(100vh-4rem)] w-full min-h-0 flex-1 border-0 bg-[#0a0e1a]"
+    <>
+      <JsonLd
+        data={graphLd([
+          softwareAppLd({ name: "Moon Boys Portfolio", description, path: "/portfolio" }),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Moon Boys Portfolio", path: "/portfolio" },
+          ]),
+        ])}
       />
-    </div>
+      <EmbeddedTool
+        name="Moon Boys Portfolio"
+        src="https://moon-boys-portfolio.vercel.app"
+        externalHref="https://moon-boys-portfolio.vercel.app"
+      />
+      <section className="mx-auto w-full max-w-3xl px-6 py-16">
+        <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">What Portfolio tracks</h2>
+        <div className="mt-4 space-y-4 text-sm leading-relaxed text-gray-300 md:text-base">
+          <p>
+            Moon Boys Portfolio is a free tracker for crypto, stocks, and on-chain holdings. Totals
+            can be shown in USD or CAD. Positions stay in the browser. There is no account and no
+            exchange login, and the tool does not ask for keys.
+          </p>
+          <p>
+            Type a holding in directly, or use Import with AI to turn a plain list into the
+            positions table. The overview shows the allocation mix and a live value for each line,
+            so a wallet, a brokerage account, and a coin stack can sit in one view. Prices come
+            from public markets. The numbers you enter stay on your machine.
+          </p>
+          <p>
+            The page is a way to read what you own. It does not send orders. Open{" "}
+            <Link href="/desk" className={linkClass}>
+              Moon Boys Desk
+            </Link>{" "}
+            when you want the macro backdrop: global M2, liquidity, and spot ETF flows behind
+            those holdings. Every Moon Boys tool is free, and the full set is listed on the{" "}
+            <Link href="/software" className={linkClass}>
+              software page
+            </Link>
+            .
+          </p>
+          <p>
+            When a coin, a stock, or a macro print moves the book,{" "}
+            <Link href={latest ? `/news/${latest.date}` : "/news"} className={linkClass}>
+              Moon Boys News
+            </Link>{" "}
+            is the roundup of what changed. It is published Monday to Saturday at 9 AM CT, and the
+            latest edition sits one click away from the holdings above.
+          </p>
+        </div>
+      </section>
+      <SiteFooter />
+    </>
   );
 }

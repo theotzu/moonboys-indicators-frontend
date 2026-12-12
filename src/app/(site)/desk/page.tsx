@@ -1,45 +1,85 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { EmbeddedTool } from "@/components/EmbeddedTool";
+import { JsonLd } from "@/components/JsonLd";
+import { SiteFooter } from "@/components/SiteFooter";
+import { getLatestNewsEdition } from "@/lib/news";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, graphLd, softwareAppLd } from "@/lib/schema";
 
-const title = "Moon Boys Desk";
+const title = "Moon Boys Desk — Live Crypto Macro, M2 & ETF Flows";
 const description =
-  "Live macro liquidity, M2, Spot ETF flows, options, perps, DeFi, and sentiment — Moon Boys Desk.";
+  "Free live crypto macro dashboard for global M2, liquidity, spot ETF flows, options, perps, DeFi, and sentiment.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title,
   description,
-  alternates: { canonical: "/desk" },
-  openGraph: {
-    title: "Moon Boys Desk — Moon Boys",
-    description,
-    url: "/desk",
-  },
-  twitter: {
-    title: "Moon Boys Desk — Moon Boys",
-    description,
-  },
-};
+  path: "/desk",
+  image: "/previews/desk-etfs.webp",
+  imageAlt: "Moon Boys Desk spot ETF flows for Bitcoin and Ether",
+  imageWidth: 2560,
+  imageHeight: 1600,
+});
+
+const linkClass = "font-medium text-cyan-300 transition-colors hover:text-cyan-200";
 
 export default function DeskPage() {
+  const latest = getLatestNewsEdition();
+
   return (
-    <div className="flex h-[calc(100dvh-72px)] flex-col overflow-hidden bg-[#0a0e1a]">
-      <div className="flex h-8 shrink-0 items-center justify-between gap-3 border-b border-blue-500/15 px-4 sm:px-6">
-        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gray-500">
-          Moon Boys Desk
-        </p>
-        <a
-          href="https://moon-boys-desk.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs font-medium text-cyan-300/90 transition-colors hover:text-cyan-200"
-        >
-          Open in new tab
-        </a>
-      </div>
-      <iframe
-        title="Moon Boys Desk"
-        src="https://moon-boys-desk.vercel.app"
-        className="h-[calc(100vh-4rem)] w-full min-h-0 flex-1 border-0 bg-[#0a0e1a]"
+    <>
+      <JsonLd
+        data={graphLd([
+          softwareAppLd({ name: "Moon Boys Desk", description, path: "/desk" }),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Moon Boys Desk", path: "/desk" },
+          ]),
+        ])}
       />
-    </div>
+      <EmbeddedTool
+        name="Moon Boys Desk"
+        src="https://moon-boys-desk.vercel.app"
+        externalHref="https://moon-boys-desk.vercel.app"
+      />
+      <section className="mx-auto w-full max-w-3xl px-6 py-16">
+        <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">What Desk tracks</h2>
+        <div className="mt-4 space-y-4 text-sm leading-relaxed text-gray-300 md:text-base">
+          <p>
+            Moon Boys Desk is free crypto macro software in the browser. It tracks global M2
+            money supply, liquidity, spot Bitcoin and Ether ETF flows, options, perpetual futures,
+            DeFi, and market sentiment on one screen, so the backdrop is visible before a chart.
+          </p>
+          <p>
+            Global M2 adds up the broad money supply of the major economies. Expanding liquidity
+            has usually meant easier conditions for risk assets. Contracting liquidity has usually
+            meant thinner rallies. Desk places that series next to ETF creations and redemptions,
+            funding, and positioning, which gives a price move a macro context.
+          </p>
+          <p>
+            Spot ETF flows show whether the Bitcoin and Ether funds took in or paid out cash.
+            Options and perps show how leverage is leaning. DeFi covers stablecoin supply, value
+            locked, and exchange volume. Sentiment is there for the days when the tape and the mood
+            disagree.
+          </p>
+          <p>
+            The desk above is live and free. Open{" "}
+            <Link href="/desk/m2" className={linkClass}>
+              Global M2 and liquidity
+            </Link>{" "}
+            for the money-supply view, see the rest of the{" "}
+            <Link href="/software" className={linkClass}>
+              free software
+            </Link>
+            , or read the latest{" "}
+            <Link href={latest ? `/news/${latest.date}` : "/news"} className={linkClass}>
+              Moon Boys News
+            </Link>{" "}
+            for the Monday to Saturday roundup.
+          </p>
+        </div>
+      </section>
+      <SiteFooter />
+    </>
   );
 }
