@@ -28,7 +28,10 @@ export function TradingViewTicker() {
         { proName: "BINANCE:TRXUSDT",   title: "TRX" },
       ],
       showSymbolLogo: true,
-      isTransparent: true,
+      // Transparent lets the iframe canvas show through. iOS Safari (and any
+      // WebKit browser in Light Mode) paints that canvas white and ignores the
+      // page color-scheme, so the tape must use TradingView's own dark surface.
+      isTransparent: false,
       displayMode: "compact",
       colorTheme: "dark",
       locale: "en",
@@ -37,13 +40,27 @@ export function TradingViewTicker() {
     containerRef.current.appendChild(script);
 
     const node = containerRef.current;
+    // The embed script injects a cross-origin iframe under this node. Stamp a
+    // dark color-scheme on it so WebKit does not flash a light canvas.
+    const observer = new MutationObserver(() => {
+      node.querySelectorAll("iframe").forEach((frame) => {
+        frame.style.colorScheme = "dark";
+        frame.style.backgroundColor = "#000000";
+      });
+    });
+    observer.observe(node, { childList: true, subtree: true });
+
     return () => {
+      observer.disconnect();
       if (node) node.innerHTML = "";
     };
   }, []);
 
   return (
-    <div className="tradingview-widget-container w-full overflow-hidden">
+    <div
+      className="tradingview-widget-container w-full overflow-hidden bg-black"
+      style={{ colorScheme: "dark", backgroundColor: "#000000" }}
+    >
       <div ref={containerRef} className="tradingview-widget-container__widget" />
     </div>
   );

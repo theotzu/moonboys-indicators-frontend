@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} h-full antialiased`} data-scroll-behavior="smooth">
+    <html lang="en" className={`${geistSans.variable} dark h-full antialiased`} data-scroll-behavior="smooth" style={{ colorScheme: "dark" }}>
       <head>
         <link
           rel="stylesheet"
