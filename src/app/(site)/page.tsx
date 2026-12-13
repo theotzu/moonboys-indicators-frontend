@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { AuthNotice } from "@/components/AuthNotice";
 import { DailyNews } from "@/components/DailyNews";
 import { TradingViewTicker } from "@/components/TradingViewWidget";
 import { LatestEpisodes } from "@/components/LatestEpisode";
@@ -13,6 +15,9 @@ const HERO_LINKS = [
 export default function HomePage() {
   return (
     <>
+      <Suspense fallback={null}>
+        <AuthNotice />
+      </Suspense>
       <div className="border-b border-line">
         <TradingViewTicker />
       </div>

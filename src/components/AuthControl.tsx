@@ -4,6 +4,7 @@ import type { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { isAdminEmail } from "@/lib/admin";
 
 function accountLabel(user: User): string {
   const meta = user.user_metadata ?? {};
@@ -160,6 +161,7 @@ export function AuthControl({
 
   const label = accountLabel(user);
   const avatar = accountAvatar(user);
+  const admin = isAdminEmail(user.email);
   const avatarFailed = failedAvatarId === user.id;
   const initial = accountInitial(label);
   const email = user.email || "Signed in with Google";
@@ -210,6 +212,19 @@ export function AuthControl({
             {email}
           </p>
           <div className="my-1 h-px bg-line" />
+          {admin ? (
+            <Link
+              href="/admin"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                onNavigate?.();
+              }}
+              className="block rounded-lg px-3 py-2 text-sm text-btc transition-colors hover:bg-btc/10 hover:text-btc-hover"
+            >
+              Admin
+            </Link>
+          ) : null}
           <Link
             href="/desk"
             role="menuitem"

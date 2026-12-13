@@ -1,35 +1,62 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createBrowserClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { supabaseCookieOptions, supabaseKey, supabaseUrl } from "@/lib/supabaseConfig";
 
-export const AUTH_RETURN_KEY = "moonboys_auth_return_to";
+export { AUTH_RETURN_KEY, safeReturnTo } from "@/lib/supabaseConfig";
 
-// Publishable client key. Env vars win; the fallback keeps preview deploys working.
-const supabaseUrl =
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://depnhpqaeimbfioxsydb.supabase.co";
-const supabaseKey =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "sb_publishable_oYTC8y_mhLdbx9ZFLWWOng_AeU-k1xc";
+const LEGACY_MIGRATION_KEY = "moonboys_legacy_auth_checked";
 
 let browserClient: SupabaseClient | undefined;
+let migrationStarted = false;
 
 export function getSupabaseBrowserClient(): SupabaseClient {
   if (!browserClient) {
-    browserClient = createClient(supabaseUrl, supabaseKey, {
+    const secure = typeof window !== "undefined" && window.location.protocol === "https:";
+    browserClient = createBrowserClient(supabaseUrl, supabaseKey, {
+      cookieOptions: supabaseCookieOptions(secure),
       auth: {
         flowType: "pkce",
-        detectSessionInUrl: true,
+        detectSessionInUrl: false,
         persistSession: true,
         autoRefreshToken: true,
       },
     });
   }
+  if (!migrationStarted && typeof window !== "undefined") {
+    migrationStarted = true;
+    void migrateLegacySession(browserClient);
+  }
   return browserClient;
 }
 
-/** Same-origin relative path only. Anything else goes to Desk. */
-export function safeReturnTo(value: string | null): string {
-  if (!value) return "/desk";
-  if (!value.startsWith("/") || value.startsWith("//")) return "/desk";
-  if (value.includes("://") || value.includes("\\")) return "/desk";
-  if (value.startsWith("/auth/callback")) return "/desk";
-  return value;
+/** Move a pre-cookie localStorage session into the site-wide cookie once. */
+async function migrateLegacySession(client: SupabaseClient) {
+  try {
+    if (window.sessionStorage.getItem(LEGACY_MIGRATION_KEY)) return;
+    window.sessionStorage.setItem(LEGACY_MIGRATION_KEY, "1");
+    const ref = new URL(supabaseUrl).hostname.split(".")[0];
+    const storageKey = `sb-${ref}-auth-token`;
+    const raw = window.localStorage.getItem(storageKey);
+    if (!raw) return;
+
+    const { data } = await client.auth.getSession();
+    if (data.session) {
+      window.localStorage.removeItem(storageKey);
+      return;
+    }
+
+    const parsed = JSON.parse(raw) as { access_token?: unknown; refresh_token?: unknown };
+    if (typeof parsed.access_token !== "string" || typeof parsed.refresh_token !== "string") {
+      window.localStorage.removeItem(storageKey);
+      return;
+    }
+
+    const { error } = await client.auth.setSession({
+      access_token: parsed.access_token,
+      refresh_token: parsed.refresh_token,
+    });
+    if (!error) window.localStorage.removeItem(storageKey);
+  } catch {
+    // A malformed legacy session should not block sign-in.
+  }
 }

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AuthControl } from "@/components/AuthControl";
+import { useAuth } from "@/components/AuthProvider";
+import { isAdminEmail } from "@/lib/admin";
 
 const NAV_LINKS = [
   { label: "Desk", href: "/desk" },
@@ -84,6 +86,8 @@ function useHashAlignment(pathname: string) {
 
 export function Navbar() {
   const pathname = usePathname();
+  const { user } = useAuth();
+  const showAdmin = isAdminEmail(user?.email);
   const [open, setOpen] = useState(false);
   useHashAlignment(pathname);
 
@@ -132,6 +136,17 @@ export function Navbar() {
               </Link>
             );
           })}
+          {showAdmin ? (
+            <Link
+              href="/admin"
+              aria-current={isCurrent("/admin", pathname) ? "page" : undefined}
+              className={`text-sm font-medium transition-colors ${
+                isCurrent("/admin", pathname) ? "text-btc" : "text-muted hover:text-btc-hover"
+              }`}
+            >
+              Admin
+            </Link>
+          ) : null}
           <AuthControl variant="desktop" />
         </div>
 
@@ -178,6 +193,20 @@ export function Navbar() {
               </Link>
             );
           })}
+          {showAdmin ? (
+            <Link
+              href="/admin"
+              aria-current={isCurrent("/admin", pathname) ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className={`rounded-lg px-3 py-3 text-sm font-medium transition-colors ${
+                isCurrent("/admin", pathname)
+                  ? "bg-btc/14 text-btc"
+                  : "text-foreground hover:bg-btc/10 hover:text-btc"
+              }`}
+            >
+              Admin
+            </Link>
+          ) : null}
           <div className="mt-2 border-t border-line pt-2">
             <AuthControl variant="mobile" onNavigate={() => setOpen(false)} />
           </div>
