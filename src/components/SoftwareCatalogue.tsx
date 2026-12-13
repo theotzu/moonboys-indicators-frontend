@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { INDICATORS } from "@/lib/indicators";
 import { CREATOR_COMMAND_CENTRE } from "@/lib/creatorCommandCentre";
-import { balancedGridItemClass } from "@/lib/gridBalance";
+import { balancedGridClass, balancedGridItemClass } from "@/lib/gridBalance";
 import { TOOLS } from "@/components/ToolCards";
 import { ProductPreview, type ProductPreviewView } from "@/components/ProductPreview";
 
@@ -103,6 +103,17 @@ const MARKET: StoreProduct[] = [
 
 const CREATOR: StoreProduct[] = [
   {
+    id: CREATOR_COMMAND_CENTRE.id,
+    title: CREATOR_COMMAND_CENTRE.title,
+    description: CREATOR_COMMAND_CENTRE.cardDescription,
+    href: CREATOR_COMMAND_CENTRE.path,
+    external: false,
+    image: CREATOR_COMMAND_CENTRE.image,
+    imageAlt: CREATOR_COMMAND_CENTRE.imageAlt,
+    imageClass: "object-top",
+    badge: CREATOR_COMMAND_CENTRE.badge,
+  },
+  {
     id: countdown.id,
     title: countdown.label,
     description: "A stream-starting-soon overlay for OBS.",
@@ -111,6 +122,9 @@ const CREATOR: StoreProduct[] = [
     image: countdown.image,
     imageAlt: countdown.imageAlt,
   },
+];
+
+const DESKTOP: StoreProduct[] = [
   {
     id: iconPack.id,
     title: iconPack.label,
@@ -128,17 +142,6 @@ const CREATOR: StoreProduct[] = [
     external: true,
     image: line.image,
     imageAlt: `${line.label} preview`,
-  },
-  {
-    id: CREATOR_COMMAND_CENTRE.id,
-    title: CREATOR_COMMAND_CENTRE.title,
-    description: CREATOR_COMMAND_CENTRE.cardDescription,
-    href: CREATOR_COMMAND_CENTRE.path,
-    external: false,
-    image: CREATOR_COMMAND_CENTRE.image,
-    imageAlt: CREATOR_COMMAND_CENTRE.imageAlt,
-    imageClass: "object-top",
-    badge: CREATOR_COMMAND_CENTRE.badge,
   },
 ];
 
@@ -228,7 +231,7 @@ function Lane({
   return (
     <section className="flex flex-col gap-4">
       <Heading className="text-center text-xs font-bold uppercase tracking-[0.18em] text-btc">{title}</Heading>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={balancedGridClass(products.length)}>
         {products.map((product, index) => (
           <div key={product.id} className={balancedGridItemClass(products.length, index)}>
             <StoreCard product={product} />
@@ -243,7 +246,8 @@ export function SoftwareCatalogue({ heading = "h2" }: { heading?: "h2" | "h3" })
   return (
     <div className="flex flex-col gap-10">
       <Lane title="Market & Trading" products={MARKET} heading={heading} />
-      <Lane title="Creator, Desktop & Indicators" products={CREATOR} heading={heading} />
+      <Lane title="Creator" products={CREATOR} heading={heading} />
+      <Lane title="Desktop & Indicators" products={DESKTOP} heading={heading} />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { TOOLS } from "@/components/ToolCards";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CREATOR_COMMAND_CENTRE } from "@/lib/creatorCommandCentre";
-import { balancedGridItemClass } from "@/lib/gridBalance";
+import { balancedGridClass, balancedGridItemClass } from "@/lib/gridBalance";
 import { INDICATORS } from "@/lib/indicators";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { breadcrumbLd, collectionLd, graphLd } from "@/lib/schema";
@@ -84,9 +84,19 @@ const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
     ],
   },
   {
-    id: "creator-desktop-indicators",
-    title: "Creator, Desktop & Indicators",
+    id: "creator",
+    title: "Creator",
     products: [
+      {
+        title: CREATOR_COMMAND_CENTRE.title,
+        description: CREATOR_COMMAND_CENTRE.cardDescription,
+        href: CREATOR_COMMAND_CENTRE.path,
+        external: false,
+        image: CREATOR_COMMAND_CENTRE.image,
+        imageAlt: CREATOR_COMMAND_CENTRE.imageAlt,
+        imageClass: "object-top",
+        badge: CREATOR_COMMAND_CENTRE.badge,
+      },
       {
         title: countdown.label,
         description: "A stream-starting-soon overlay for OBS.",
@@ -95,6 +105,12 @@ const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
         image: countdown.image,
         imageAlt: countdown.imageAlt,
       },
+    ],
+  },
+  {
+    id: "desktop-indicators",
+    title: "Desktop & Indicators",
+    products: [
       {
         title: iconPack.label,
         description: "60 folder icons for Windows, with apply and undo.",
@@ -110,16 +126,6 @@ const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
         external: true,
         image: line.image,
         imageAlt: `${line.label} chart preview`,
-      },
-      {
-        title: CREATOR_COMMAND_CENTRE.title,
-        description: CREATOR_COMMAND_CENTRE.cardDescription,
-        href: CREATOR_COMMAND_CENTRE.path,
-        external: false,
-        image: CREATOR_COMMAND_CENTRE.image,
-        imageAlt: CREATOR_COMMAND_CENTRE.imageAlt,
-        imageClass: "object-top",
-        badge: CREATOR_COMMAND_CENTRE.badge,
       },
     ],
   },
@@ -161,11 +167,11 @@ export default function SoftwarePage() {
             <section key={group.id} className="flex flex-col gap-4" aria-labelledby={group.id}>
               <h2
                 id={group.id}
-                className="text-xs font-bold uppercase tracking-[0.18em] text-btc"
+                className={`text-xs font-bold uppercase tracking-[0.18em] text-btc ${group.products.length === 2 ? "text-center" : ""}`}
               >
                 {group.title}
               </h2>
-              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className={balancedGridClass(group.products.length)}>
                 {group.products.map((product, index) => {
                   const card = (
                     <>
