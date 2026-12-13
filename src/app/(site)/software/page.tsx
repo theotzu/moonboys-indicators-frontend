@@ -10,7 +10,7 @@ import { breadcrumbLd, collectionLd, graphLd } from "@/lib/schema";
 
 const title = "Free Crypto Software & Tools | Moon Boys";
 const description =
-  "Free Moon Boys tools: Desk, global M2 and liquidity, Portfolio, Position Desk, Moon Boys Line, Stream Countdown, and the Folder Emoji Icon Pack.";
+  "Free Moon Boys tools: Desk, Portfolio, Position Desk, Moon Boys Line, Stream Countdown, and the Folder Emoji Icon Pack.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -60,14 +60,6 @@ const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
         external: false,
         image: "/previews/desk-etfs.webp",
         imageAlt: "Moon Boys Desk spot ETF flows",
-      },
-      {
-        title: "Global M2 & Liquidity",
-        description: "Global money supply and liquidity inside Moon Boys Desk.",
-        href: "/desk/m2",
-        external: false,
-        image: "/previews/desk-market.webp",
-        imageAlt: "Moon Boys Desk market view used for global M2 and liquidity",
       },
       {
         title: "Moon Boys Portfolio",
@@ -158,7 +150,7 @@ export default function SoftwarePage() {
               >
                 {group.title}
               </h2>
-              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {group.products.map((product) => {
                   const card = (
                     <>
@@ -167,7 +159,7 @@ export default function SoftwarePage() {
                           src={product.image}
                           alt={product.imageAlt}
                           fill
-                          sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                           className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                       </div>
