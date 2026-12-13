@@ -45,5 +45,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  pages.push({
+    url: `${SITE_URL}/zero-g-syndicate`,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  });
+
   return pages;
 }
