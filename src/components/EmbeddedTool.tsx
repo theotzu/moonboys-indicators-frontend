@@ -1,7 +1,7 @@
 "use client";
 
 import type { Session, User } from "@supabase/supabase-js";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 
 const EMBED_ORIGINS = [
@@ -54,20 +54,25 @@ function isWindowSource(source: MessageEventSource | null): source is Window {
   return !!source && "closed" in source;
 }
 
+const DESK_ORIGIN = "https://moon-boys-desk.vercel.app";
+
+function deskFrameHeight(value: unknown): number | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  return Math.max(700, Math.min(20000, Math.ceil(value)));
+}
+
 export function EmbeddedTool({
   name,
   src,
-  externalHref,
-  layout = "viewport",
+  syncHeight = false,
 }: {
   name: string;
   src: string;
-  externalHref: string;
-  /** `viewport` fills the screen under the nav. `document` sits in page flow so copy below can scroll. */
-  layout?: "viewport" | "document";
+  syncHeight?: boolean;
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const pendingRef = useRef<Array<{ target: Window; origin: EmbedOrigin }>>([]);
+  const [frameHeight, setFrameHeight] = useState<number | null>(null);
   const { session, user, loading, signInWithGoogle, signOut } = useAuth();
   const targetOrigin = embedOrigin(src);
 
@@ -103,6 +108,13 @@ export function EmbeddedTool({
     const onMessage = (event: MessageEvent) => {
       if (!isEmbedOrigin(event.origin)) return;
       const type = messageType(event.data);
+      if (type === "moonboys-desk-height" && syncHeight && event.origin === DESK_ORIGIN && event.origin === targetOrigin) {
+        const frame = iframeRef.current?.contentWindow;
+        if (!frame || event.source !== frame) return;
+        const height = deskFrameHeight((event.data as { height?: unknown }).height);
+        if (height !== null) setFrameHeight(height);
+        return;
+      }
       if (type === "moonboys-auth-request") {
         if (!isWindowSource(event.source)) return;
         if (loading) {
@@ -123,34 +135,23 @@ export function EmbeddedTool({
 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [loading, session, user, signInWithGoogle, signOut]);
+  }, [loading, session, user, signInWithGoogle, signOut, syncHeight, targetOrigin]);
 
   return (
-    <div
-      className={
-        layout === "document"
-          ? "flex h-[min(52rem,70vh)] min-h-[20rem] w-full flex-col border-b border-line bg-background"
-          : "flex h-[calc(100dvh-72px)] min-h-[32rem] flex-col bg-background"
-      }
-    >
-      <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line px-4 sm:px-6">
-        <h1 className="truncate text-sm font-semibold tracking-tight text-foreground sm:text-[15px]">{name}</h1>
-        <a
-          href={externalHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 text-xs font-medium text-btc transition-colors hover:text-btc-hover"
-        >
-          Open in new tab
-        </a>
-      </div>
+    <div className={syncHeight ? "bg-background" : "h-[calc(100dvh-72px)] bg-background"}>
+      <h1 className="sr-only">{name}</h1>
       <iframe
         ref={iframeRef}
         title={name}
         src={src}
         onLoad={postToFrame}
         allow="clipboard-write; clipboard-read"
-        className="min-h-0 w-full flex-1 border-0 bg-background"
+        style={syncHeight && frameHeight ? { height: `${frameHeight}px` } : undefined}
+        className={
+          syncHeight
+            ? "block min-h-[calc(100dvh-72px)] w-full border-0 bg-background"
+            : "block h-full w-full border-0 bg-background"
+        }
       />
     </div>
   );

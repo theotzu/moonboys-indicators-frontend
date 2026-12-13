@@ -37,12 +37,7 @@ export default function DeskPage() {
           ]),
         ])}
       />
-      <EmbeddedTool
-        name="Moon Boys Desk"
-        src="https://moon-boys-desk.vercel.app"
-        externalHref="https://moon-boys-desk.vercel.app"
-        layout="document"
-      />
+      <EmbeddedTool name="Moon Boys Desk" src="https://moon-boys-desk.vercel.app" syncHeight />
       <section className="mx-auto w-full max-w-3xl px-6 py-16">
         <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">What Desk tracks</h2>
         <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted md:text-base">
