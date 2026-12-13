@@ -9,7 +9,6 @@ export interface Person {
   photo?: string;           // /public path, e.g. /cast/theotzu.jpg
   episodeId?: string;       // YouTube video ID for the guest's appearance
   episodeTitle?: string;    // short title shown above the embed (optional)
-  episodePoster?: string;   // local still when the YouTube poster is cropped
 }
 
 export const HOSTS: Person[] = [
@@ -52,17 +51,14 @@ export const GUESTS: Person[] = [
   {
     name: "Nickoo7",
     photo: "/cast/nickoo7.webp",
-    episodeId: "5yqh6216uh0",
-    episodeTitle: "Robinhood Broke a Stock?! AMC’s 50x Depeg | Moon Boys",
-    // Only verified Nickoo7 episode. Cropped off the left, where RomReactor is.
-    episodePoster: "/cast/episodes/nickoo7.webp",
+    episodeId: "O14lP_RYPlQ",
+    episodeTitle: "DeFi Summer Is Here: New Moon Boys Indicators Reveal What’s Next",
   },
   {
     name: "Peter Pisarz",
+    href: "https://www.instagram.com/peterpisarz/",
     photo: "/cast/peter-pisarz.webp",
     episodeId: "5yqh6216uh0",
     episodeTitle: "Robinhood Broke a Stock?! AMC’s 50x Depeg | Moon Boys",
-    // Final episode. Cropped so RomReactor's headphones are out of frame.
-    episodePoster: "/cast/episodes/peter-pisarz.webp",
   },
 ];

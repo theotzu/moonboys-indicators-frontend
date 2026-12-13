@@ -4,11 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 export function EpisodeThumbnail({ videoId, src }: { videoId: string; src: string }) {
-  // A local poster is already framed. Falling back to the YouTube still would
-  // put a cropped-out person back in the card.
-  const fallback = src.startsWith("/")
-    ? src
-    : `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+  const fallback = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
   const [current, setCurrent] = useState(src);
 
   return (
