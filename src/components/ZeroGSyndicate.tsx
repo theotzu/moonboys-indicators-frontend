@@ -76,8 +76,6 @@ function Portrait({
   id,
   opacity,
   fade,
-  drift,
-  paused,
   above,
   alt,
   onTransitionEnd,
@@ -85,8 +83,6 @@ function Portrait({
   id: number;
   opacity: number;
   fade: boolean;
-  drift: boolean;
-  paused: boolean;
   above?: boolean;
   alt: string;
   onTransitionEnd?: (event: TransitionEvent<HTMLImageElement>) => void;
@@ -102,7 +98,7 @@ function Portrait({
       onTransitionEnd={onTransitionEnd}
       className={`object-cover [image-rendering:pixelated] ${
         fade ? "transition-opacity duration-[1100ms] ease-in-out motion-reduce:transition-none" : ""
-      } ${drift ? "zero-g-drift" : ""} ${paused ? "zero-g-paused" : ""}`}
+      }`}
       style={{ opacity, zIndex: above ? 2 : 1 }}
     />
   );
@@ -231,19 +227,6 @@ export function ZeroGSyndicate({ framed = false }: { framed?: boolean }) {
       aria-labelledby="zero-g-syndicate-heading"
       className={`scroll-mt-[72px] px-6 py-16 ${framed ? "border-t border-line" : ""}`}
     >
-      <style>{`
-        @keyframes zero-g-drift {
-          from { transform: scale(1); }
-          to { transform: scale(1.03); }
-        }
-        .zero-g-drift {
-          animation: zero-g-drift ${HOLD_MS + FADE_MS}ms linear forwards;
-        }
-        .zero-g-paused { animation-play-state: paused; }
-        @media (prefers-reduced-motion: reduce) {
-          .zero-g-drift { animation: none; }
-        }
-      `}</style>
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
         <div className="relative aspect-square overflow-hidden rounded-2xl border border-line-strong bg-elevated transition-[border-color,box-shadow] duration-300 hover:border-[#f7931a] hover:shadow-[0_0_28px_rgba(247,147,26,0.35)] focus-within:border-[#f7931a] focus-within:shadow-[0_0_28px_rgba(247,147,26,0.35)]">
           <Portrait
@@ -251,8 +234,6 @@ export function ZeroGSyndicate({ framed = false }: { framed?: boolean }) {
             id={baseId}
             opacity={fade?.on ? 0 : 1}
             fade={fade != null}
-            drift={!reduced}
-            paused={!playing}
             alt={fade?.on ? "" : `${NFT.name} #${baseId}`}
           />
           {fade ? (
@@ -261,8 +242,6 @@ export function ZeroGSyndicate({ framed = false }: { framed?: boolean }) {
               id={fade.to}
               opacity={fade.on ? 1 : 0}
               fade
-              drift={!reduced}
-              paused={!playing}
               above
               alt={fade.on ? `${NFT.name} #${fade.to}` : ""}
               onTransitionEnd={finishFade}
