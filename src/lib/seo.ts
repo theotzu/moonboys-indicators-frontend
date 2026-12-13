@@ -6,7 +6,8 @@ export const SITE_NAME = "Moon Boys";
 export const DEFAULT_OG_IMAGE = "/og/moon-boys.jpg";
 export const DEFAULT_OG_WIDTH = 1200;
 export const DEFAULT_OG_HEIGHT = 630;
-export const DEFAULT_OG_ALT = "Moon Boys — free crypto software, Moon Boys News, and the podcast";
+export const DEFAULT_OG_ALT =
+  "Moon Boys — free crypto software, Moon Boys News, the podcast, and the Zero-G NFT collection";
 
 export const HOME_TITLE = "Moon Boys — Free Crypto Software, Moon Boys News & Podcast";
 export const HOME_DESCRIPTION =
@@ -75,7 +76,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      images: [{ url: image, alt: imageAlt }],
       creator: "@moonboyspodcast",
     },
   };
