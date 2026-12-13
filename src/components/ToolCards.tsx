@@ -105,9 +105,9 @@ export function ToolCards({ group }: { group: ToolGroup }) {
       {TOOLS.filter((tool) => tool.group === group).map((tool) => (
         <div
           key={tool.id}
-          className="w-full sm:w-[calc(50%-0.5rem)] rounded-xl border border-blue-500/25 bg-[#0f1729]/60 overflow-hidden flex flex-col"
+          className="w-full sm:w-[calc(50%-0.5rem)] rounded-xl border border-line bg-surface overflow-hidden flex flex-col"
         >
-          <div className="relative w-full aspect-video bg-[#0f1729] border-b border-blue-500/15">
+          <div className="relative w-full aspect-video bg-background border-b border-line">
             <Image
               src={tool.image}
               alt={tool.imageAlt}
@@ -120,14 +120,14 @@ export function ToolCards({ group }: { group: ToolGroup }) {
           <div className="p-5 flex flex-col gap-3 flex-1">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="font-semibold text-white text-sm">{tool.label}</p>
-                <p className="text-gray-500 text-xs mt-0.5">by @{tool.author}</p>
+                <p className="font-semibold text-foreground text-sm">{tool.label}</p>
+                <p className="text-faint text-xs mt-0.5">by @{tool.author}</p>
               </div>
               <div className="flex flex-wrap gap-1 justify-end">
                 {tool.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-1.5 py-0.5 text-xs rounded-full border whitespace-nowrap border-cyan-500/40 text-cyan-300 bg-cyan-500/10"
+                    className="px-1.5 py-0.5 text-xs rounded-full border whitespace-nowrap border-em/40 text-em bg-em-deep/30"
                   >
                     {tag}
                   </span>
@@ -135,7 +135,7 @@ export function ToolCards({ group }: { group: ToolGroup }) {
               </div>
             </div>
 
-            <p className="text-gray-400 text-xs leading-relaxed flex-1">
+            <p className="text-muted text-xs leading-relaxed flex-1">
               {tool.description}
             </p>
 
@@ -154,7 +154,7 @@ export function ToolCards({ group }: { group: ToolGroup }) {
               {...(tool.href.startsWith("http")
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className="mt-auto flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-sm font-semibold bg-blue-500/10 border border-blue-500/40 text-blue-300 hover:bg-blue-500/20 hover:text-blue-200 transition-colors"
+              className="mt-auto flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-sm font-semibold bg-btc/10 border border-btc/55 text-btc hover:bg-btc/20 hover:text-btc-hover transition-colors"
             >
               {tool.cta}
             </a>

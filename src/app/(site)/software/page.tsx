@@ -134,9 +134,9 @@ export default function SoftwarePage() {
         ])}
       />
       <div className="mx-auto w-full max-w-6xl px-6 py-12">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">Free tools</p>
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-btc">Free tools</p>
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">Software</h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 md:text-base">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
           Moon Boys software is free. The show gives away a macro desk, a portfolio tracker, a
           TradingView trend script, a position sheet, a stream countdown, and a Windows folder icon
           pack. The web tools run in the browser. Nothing on this page is paid.
@@ -146,7 +146,7 @@ export default function SoftwarePage() {
             <section key={group.id} className="flex flex-col gap-4" aria-labelledby={group.id}>
               <h2
                 id={group.id}
-                className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300"
+                className="text-xs font-bold uppercase tracking-[0.18em] text-btc"
               >
                 {group.title}
               </h2>
@@ -154,7 +154,7 @@ export default function SoftwarePage() {
                 {group.products.map((product) => {
                   const card = (
                     <>
-                      <div className="relative aspect-video overflow-hidden border-b border-blue-500/15 bg-[#070b16]">
+                      <div className="relative aspect-video overflow-hidden border-b border-line bg-background">
                         <Image
                           src={product.image}
                           alt={product.imageAlt}
@@ -165,17 +165,17 @@ export default function SoftwarePage() {
                       </div>
                       <div className="flex flex-1 flex-col gap-2 p-4">
                         <div className="flex items-start justify-between gap-3">
-                          <h3 className="text-sm font-semibold leading-snug text-white">{product.title}</h3>
-                          <span className="shrink-0 rounded-full border border-cyan-300/35 bg-cyan-400/10 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-cyan-200">
+                          <h3 className="text-sm font-semibold leading-snug text-foreground">{product.title}</h3>
+                          <span className="shrink-0 rounded-full border border-em/40 bg-em-deep/35 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-em">
                             Free
                           </span>
                         </div>
-                        <p className="text-xs leading-relaxed text-gray-400">{product.description}</p>
+                        <p className="text-xs leading-relaxed text-muted">{product.description}</p>
                       </div>
                     </>
                   );
                   const className =
-                    "group flex h-full flex-col overflow-hidden rounded-xl border border-blue-500/25 bg-[#0f1729]/70 transition-colors hover:border-cyan-300/60 hover:bg-[#0f1729]";
+                    "group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/60 hover:bg-elevated";
                   return (
                     <li key={product.href}>
                       {product.external ? (
@@ -194,9 +194,9 @@ export default function SoftwarePage() {
             </section>
           ))}
         </div>
-        <p className="mt-10 text-sm text-gray-400">
+        <p className="mt-10 text-sm text-muted">
           Market roundups publish Monday to Saturday at 9 AM CT on{" "}
-          <Link href="/news" className="font-medium text-cyan-300 transition-colors hover:text-cyan-200">
+          <Link href="/news" className="font-medium text-btc transition-colors hover:text-btc-hover">
             Moon Boys News
           </Link>
           .

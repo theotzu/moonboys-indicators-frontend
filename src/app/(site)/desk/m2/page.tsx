@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
   imageHeight: 1600,
 });
 
-const linkClass = "font-medium text-cyan-300 transition-colors hover:text-cyan-200";
+const linkClass = "font-medium text-btc transition-colors hover:text-btc-hover";
 
 export default function DeskM2Page() {
   return (
@@ -40,21 +40,21 @@ export default function DeskM2Page() {
         ])}
       />
       <article className="mx-auto w-full max-w-3xl px-6 py-12">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">Moon Boys Desk</p>
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-btc">Moon Boys Desk</p>
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">
-          Global M2 <span className="text-cyan-300">& Liquidity</span>
+          Global M2 <span className="text-btc">& Liquidity</span>
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-gray-300">
+        <p className="mt-4 text-base leading-relaxed text-muted">
           Global M2 is the broad money supply of the major economies added together. Moon Boys Desk
           tracks it for free, next to spot ETF flows, rates, and risk sentiment.
         </p>
         <Link
           href="/desk"
-          className="mt-6 inline-flex items-center justify-center rounded-lg border border-cyan-400/60 px-6 py-3 text-sm font-bold text-cyan-300 transition-colors hover:bg-cyan-500/10"
+          className="mt-6 inline-flex items-center justify-center rounded-lg border border-btc/60 px-6 py-3 text-sm font-bold text-btc transition-colors hover:bg-btc/14"
         >
           Open Moon Boys Desk
         </Link>
-        <figure className="mt-8 overflow-hidden rounded-xl border border-blue-500/25 bg-[#070b16]">
+        <figure className="mt-8 overflow-hidden rounded-xl border border-line bg-background">
           <Image
             src="/previews/desk-market.webp"
             alt="Moon Boys Desk market view with stats, the top coins by market cap, and trending searches"
@@ -63,7 +63,7 @@ export default function DeskM2Page() {
             className="h-auto w-full"
           />
         </figure>
-        <div className="mt-8 space-y-4 text-sm leading-relaxed text-gray-300 md:text-base">
+        <div className="mt-8 space-y-4 text-sm leading-relaxed text-muted md:text-base">
           <p>
             Liquidity does not reprice every coin on a quiet afternoon. It changes the room those
             coins trade in. Expanding money supply has lined up with easier conditions for Bitcoin

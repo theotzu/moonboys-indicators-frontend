@@ -51,8 +51,8 @@ export function CopyForDiscordButton({ text }: { text: string }) {
       }}
       className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal transition-colors ${
         copied
-          ? "border-cyan-300/60 text-cyan-200"
-          : "border-blue-500/30 text-gray-400 hover:border-cyan-300/50 hover:text-cyan-200"
+          ? "border-em/60 text-em"
+          : "border-line text-muted hover:border-btc/50 hover:text-btc-hover"
       }`}
     >
       <span aria-live="polite">{copied ? "Copied!" : "Copy for Discord"}</span>

@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
   imageHeight: 1600,
 });
 
-const linkClass = "font-medium text-cyan-300 transition-colors hover:text-cyan-200";
+const linkClass = "font-medium text-btc transition-colors hover:text-btc-hover";
 
 export default function PortfolioPage() {
   const latest = getLatestNewsEdition();
@@ -43,8 +43,8 @@ export default function PortfolioPage() {
         externalHref="https://moon-boys-portfolio.vercel.app"
       />
       <section className="mx-auto w-full max-w-3xl px-6 py-16">
-        <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">What Portfolio tracks</h2>
-        <div className="mt-4 space-y-4 text-sm leading-relaxed text-gray-300 md:text-base">
+        <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">What Portfolio tracks</h2>
+        <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted md:text-base">
           <p>
             Moon Boys Portfolio is a free tracker for crypto, stocks, and on-chain holdings. Totals
             can be shown in USD or CAD. Positions stay in the browser. There is no account and no

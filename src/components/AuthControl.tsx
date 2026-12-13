@@ -55,7 +55,7 @@ function Chevron({ open }: { open: boolean }) {
   return (
     <svg
       viewBox="0 0 20 20"
-      className={`h-3.5 w-3.5 shrink-0 text-gray-400 transition-transform ${open ? "rotate-180" : ""}`}
+      className={`h-3.5 w-3.5 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
       aria-hidden="true"
     >
       <path
@@ -142,8 +142,8 @@ export function AuthControl({
           onClick={() => void onSignIn()}
           className={
             mobile
-              ? "flex w-full items-center gap-2.5 rounded-lg px-3 py-3 text-sm font-medium text-gray-200 transition-colors hover:bg-blue-500/10 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300/80"
-              : "inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm font-medium text-gray-200 transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300/80"
+              ? "flex w-full items-center gap-2.5 rounded-lg px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-btc/10 hover:text-btc focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80"
+              : "inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.04] px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-btc/50 hover:bg-btc/10 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80"
           }
         >
           <GoogleMark />
@@ -174,8 +174,8 @@ export function AuthControl({
         onClick={() => setOpen((value) => !value)}
         className={
           mobile
-            ? "flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-gray-100 transition-colors hover:bg-blue-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300/80"
-            : "inline-flex max-w-[12.5rem] items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-2.5 text-sm font-medium text-gray-100 transition-colors hover:border-cyan-400/40 hover:bg-cyan-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300/80"
+            ? "flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-foreground transition-colors hover:bg-btc/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80"
+            : "inline-flex max-w-[12.5rem] items-center gap-2 rounded-full border border-line bg-white/[0.04] py-1 pl-1 pr-2.5 text-sm font-medium text-foreground transition-colors hover:border-btc/50 hover:bg-btc/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80"
         }
       >
         {avatar && !avatarFailed ? (
@@ -189,7 +189,7 @@ export function AuthControl({
             className="h-7 w-7 shrink-0 rounded-full object-cover"
           />
         ) : (
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-400/15 text-xs font-semibold text-cyan-200">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-btc/15 text-xs font-semibold text-btc">
             {initial}
           </span>
         )}
@@ -202,14 +202,14 @@ export function AuthControl({
           role="menu"
           className={
             mobile
-              ? "mt-1 overflow-hidden rounded-xl border border-blue-500/20 bg-[#0b1020] p-1 shadow-2xl shadow-black/40"
-              : "absolute right-0 z-50 mt-2 w-60 overflow-hidden rounded-xl border border-blue-500/25 bg-[#0b1020]/95 p-1 shadow-2xl shadow-black/50 backdrop-blur-md"
+              ? "mt-1 overflow-hidden rounded-xl border border-line bg-elevated p-1 shadow-2xl shadow-black/40"
+              : "absolute right-0 z-50 mt-2 w-60 overflow-hidden rounded-xl border border-line bg-elevated/95 p-1 shadow-2xl shadow-black/50 backdrop-blur-md"
           }
         >
-          <p className="truncate px-3 py-2 text-xs text-gray-400" title={email}>
+          <p className="truncate px-3 py-2 text-xs text-muted" title={email}>
             {email}
           </p>
-          <div className="my-1 h-px bg-blue-500/15" />
+          <div className="my-1 h-px bg-line" />
           <Link
             href="/desk"
             role="menuitem"
@@ -217,7 +217,7 @@ export function AuthControl({
               setOpen(false);
               onNavigate?.();
             }}
-            className="block rounded-lg px-3 py-2 text-sm text-gray-200 transition-colors hover:bg-blue-500/10 hover:text-cyan-200"
+            className="block rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-btc/10 hover:text-btc-hover"
           >
             Desk
           </Link>
@@ -228,16 +228,16 @@ export function AuthControl({
               setOpen(false);
               onNavigate?.();
             }}
-            className="block rounded-lg px-3 py-2 text-sm text-gray-200 transition-colors hover:bg-blue-500/10 hover:text-cyan-200"
+            className="block rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-btc/10 hover:text-btc-hover"
           >
             Portfolio
           </Link>
-          <div className="my-1 h-px bg-blue-500/15" />
+          <div className="my-1 h-px bg-line" />
           <button
             type="button"
             role="menuitem"
             onClick={() => void onSignOut()}
-            className="block w-full rounded-lg px-3 py-2 text-left text-sm text-gray-300 transition-colors hover:bg-blue-500/10 hover:text-white"
+            className="block w-full rounded-lg px-3 py-2 text-left text-sm text-muted transition-colors hover:bg-btc/10 hover:text-foreground"
           >
             Sign out
           </button>

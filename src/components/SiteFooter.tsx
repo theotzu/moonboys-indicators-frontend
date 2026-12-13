@@ -11,14 +11,14 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-blue-500/20 px-6 py-10 mt-12">
+    <footer className="border-t border-line px-6 py-10 mt-12">
       <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
         <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
           {FOOTER_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-gray-400 transition-colors hover:text-cyan-300"
+              className="text-sm font-medium text-muted transition-colors hover:text-btc"
             >
               {link.label}
             </Link>
@@ -33,7 +33,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.label}
-              className="flex items-center justify-center w-10 h-10 rounded-full text-gray-400 hover:text-blue-300 hover:bg-blue-500/10 transition-colors text-base"
+              className="flex items-center justify-center w-10 h-10 rounded-full text-muted hover:text-btc-hover hover:bg-btc/10 transition-colors text-base"
             >
               {s.svgPath ? (
                 <svg
@@ -52,7 +52,7 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <p className="text-gray-500 text-xs text-center">
+        <p className="text-faint text-xs text-center">
           © {new Date().getFullYear()} Moon Boys. Not financial advice.
         </p>
       </div>

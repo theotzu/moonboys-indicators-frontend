@@ -97,7 +97,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-blue-500/20 bg-[#0a0e1a]/85 backdrop-blur-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-line bg-background/85 backdrop-blur-sm">
       <div className="flex items-center justify-between px-4 py-4 sm:px-6">
         {/*
           The mark is the visible home link. The name stays in the DOM for
@@ -125,7 +125,7 @@ export function Navbar() {
                 href={link.href}
                 aria-current={current ? "page" : undefined}
                 className={`text-sm font-medium transition-colors ${
-                  current ? "text-cyan-300" : "text-gray-300 hover:text-blue-300"
+                  current ? "text-btc" : "text-muted hover:text-btc-hover"
                 }`}
               >
                 {link.label}
@@ -137,7 +137,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-300 transition-colors hover:bg-blue-500/10 hover:text-cyan-300 sm:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-btc/10 hover:text-btc sm:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((value) => !value)}
@@ -157,7 +157,7 @@ export function Navbar() {
 
       <div
         id="site-menu"
-        className={`${open ? "block" : "hidden"} border-t border-blue-500/15 bg-[#0a0e1a]/95 backdrop-blur-md sm:hidden`}
+        className={`${open ? "block" : "hidden"} border-t border-line bg-background/95 backdrop-blur-md sm:hidden`}
       >
         <div className="flex flex-col gap-1 px-3 py-3">
           {NAV_LINKS.map((link) => {
@@ -170,15 +170,15 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className={`rounded-lg px-3 py-3 text-sm font-medium transition-colors ${
                   current
-                    ? "bg-cyan-400/10 text-cyan-300"
-                    : "text-gray-200 hover:bg-blue-500/10 hover:text-cyan-300"
+                    ? "bg-btc/14 text-btc"
+                    : "text-foreground hover:bg-btc/10 hover:text-btc"
                 }`}
               >
                 {link.label}
               </Link>
             );
           })}
-          <div className="mt-2 border-t border-blue-500/15 pt-2">
+          <div className="mt-2 border-t border-line pt-2">
             <AuthControl variant="mobile" onNavigate={() => setOpen(false)} />
           </div>
         </div>

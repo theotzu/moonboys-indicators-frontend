@@ -8,16 +8,16 @@ export async function LatestEpisodes() {
   return (
     <section
       id="podcast"
-      className="scroll-mt-24 px-6 py-16 max-w-6xl mx-auto w-full border-t border-blue-500/10"
+      className="scroll-mt-24 px-6 py-16 max-w-6xl mx-auto w-full border-t border-line"
     >
       <div className="text-center mb-8">
-        <p className="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-2">
+        <p className="text-btc text-xs font-bold uppercase tracking-widest mb-2">
           Podcast archive
         </p>
         <h2 className="text-3xl md:text-4xl font-bold mb-3">
           Episodes
         </h2>
-        <p className="text-gray-400 text-sm max-w-xl mx-auto">
+        <p className="text-muted text-sm max-w-xl mx-auto">
           The podcast archive. Recent episodes from the Moon Boys show.
         </p>
       </div>
@@ -48,12 +48,12 @@ export async function LatestEpisodes() {
             href={episode.watchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group rounded-xl border border-blue-500/25 bg-[#0f1729]/60 overflow-hidden flex flex-col hover:border-cyan-400/50 hover:bg-[#0f1729] transition-colors"
+            className="group rounded-xl border border-line bg-surface overflow-hidden flex flex-col hover:border-btc/55 hover:bg-elevated transition-colors"
           >
-            <div className="relative aspect-video w-full overflow-hidden bg-[#0f1729] border-b border-blue-500/15">
+            <div className="relative aspect-video w-full overflow-hidden bg-background border-b border-line">
               <EpisodeThumbnail videoId={episode.id} src={episode.thumbnail} />
               <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0a0e1a]/75 text-cyan-300 ring-1 ring-cyan-300/50 transition-colors group-hover:bg-blue-500 group-hover:text-white group-hover:ring-blue-300">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-background/75 text-btc ring-1 ring-btc/50 transition-colors group-hover:bg-btc group-hover:text-background group-hover:ring-btc-hover">
                   <svg
                     viewBox="0 0 24 24"
                     className="h-5 w-5 translate-x-px"
@@ -66,21 +66,21 @@ export async function LatestEpisodes() {
               </span>
             </div>
             <div className="p-4 flex flex-col gap-2 flex-1">
-              <h3 className="font-semibold text-white text-sm md:text-[15px] leading-snug line-clamp-2">
+              <h3 className="font-semibold text-foreground text-sm md:text-[15px] leading-snug line-clamp-2">
                 {episode.title}
               </h3>
               <div className="mt-auto flex items-center justify-between gap-3 text-xs">
                 {episode.publishedLabel ? (
                   <time
                     dateTime={episode.published ?? undefined}
-                    className="text-gray-400"
+                    className="text-muted"
                   >
                     {episode.publishedLabel}
                   </time>
                 ) : (
                   <span />
                 )}
-                <span className="text-cyan-300 font-semibold shrink-0 group-hover:text-cyan-200">
+                <span className="text-btc font-semibold shrink-0 group-hover:text-btc-hover">
                   Watch on YouTube
                 </span>
               </div>
@@ -98,7 +98,7 @@ export async function LatestEpisodes() {
           href={PODCAST_PLAYLIST_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block px-8 py-3 border border-cyan-400/60 text-cyan-300 font-bold rounded-lg hover:bg-cyan-500/10 transition-colors"
+          className="inline-block px-8 py-3 border border-btc/60 text-btc font-bold rounded-lg hover:bg-btc/14 transition-colors"
         >
           Watch all episodes on YouTube
         </a>

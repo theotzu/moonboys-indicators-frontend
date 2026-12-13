@@ -14,17 +14,17 @@ import {
 } from "@/lib/newsPresent";
 
 const TOPIC_STYLES: Record<NewsTopic, string> = {
-  Crypto: "border-amber-300/25 bg-amber-400/10 text-amber-100/90",
-  Macro: "border-sky-300/25 bg-sky-400/10 text-sky-100/90",
-  AI: "border-violet-300/25 bg-violet-400/10 text-violet-100/90",
-  Markets: "border-emerald-300/25 bg-emerald-400/10 text-emerald-100/90",
-  Security: "border-rose-300/25 bg-rose-400/10 text-rose-100/90",
+  Crypto: "border-btc/40 bg-btc/10 text-btc",
+  Macro: "border-[#a8a29e]/35 bg-[#a8a29e]/10 text-[#d6d3d1]",
+  AI: "border-violet-400/35 bg-violet-500/10 text-violet-300",
+  Markets: "border-em/40 bg-em-deep/35 text-em",
+  Security: "border-rose-400/35 bg-rose-500/10 text-rose-300",
 };
 
 export function EditionLabel({ label }: { label?: string }) {
   if (!label) return null;
   return (
-    <span className="rounded-full border border-cyan-300/40 bg-cyan-400/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-100">
+    <span className="rounded-full border border-em/40 bg-em-deep/35 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-em">
       {label}
     </span>
   );
@@ -82,7 +82,7 @@ export function NewsItemCard({
   const headline = stripLeadingEmoji(item.headline);
 
   return (
-    <li className="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-xl border border-blue-500/25 bg-[#070b16]/80 align-top">
+    <li className="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-xl border border-line bg-background/80 align-top">
       {item.image ? <TweetImage src={item.image} href={item.url} alt={headline} /> : null}
       <div className="flex min-w-0 gap-3 p-4">
         {item.avatar ? <AccountAvatar src={item.avatar} /> : null}
@@ -93,34 +93,34 @@ export function NewsItemCard({
               item.url ? (
                 <ExternalLink
                   href={item.url}
-                  className="rounded-full border border-cyan-300/35 bg-cyan-400/10 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-100 transition-colors hover:border-cyan-200/70 hover:text-white"
+                  className="rounded-full border border-em/40 bg-em-deep/35 px-2.5 py-0.5 text-[11px] font-semibold text-em transition-colors hover:border-em/70 hover:text-foreground"
                 >
                   {badge}
                 </ExternalLink>
               ) : (
-                <span className="rounded-full border border-blue-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-gray-400">
+                <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] font-semibold text-muted">
                   {badge}
                 </span>
               )
             ) : null}
           </p>
-          <Title className="text-sm font-semibold leading-snug text-white">
+          <Title className="text-sm font-semibold leading-snug text-foreground">
             {item.url ? (
-              <ExternalLink href={item.url} className="transition-colors hover:text-cyan-200">
+              <ExternalLink href={item.url} className="transition-colors hover:text-btc-hover">
                 {headline}
               </ExternalLink>
             ) : (
               headline
             )}
           </Title>
-          {item.body ? <p className="mt-1 text-xs leading-relaxed text-gray-400">{item.body}</p> : null}
+          {item.body ? <p className="mt-1 text-xs leading-relaxed text-muted">{item.body}</p> : null}
           {item.links?.length ? (
             <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
               {item.links.map((link) => (
                 <ExternalLink
                   key={`${link.label}-${link.url}`}
                   href={link.url}
-                  className="text-xs font-medium text-cyan-300/90 transition-colors hover:text-cyan-200"
+                  className="text-xs font-medium text-btc transition-colors hover:text-btc-hover"
                 >
                   {link.label}
                 </ExternalLink>
@@ -141,7 +141,7 @@ function RelatedToolLink({ item }: { item: NewsItem }) {
     <p className="mt-2">
       <Link
         href={tool.href}
-        className="text-[11px] font-medium text-gray-500 transition-colors hover:text-cyan-300"
+        className="text-[11px] font-medium text-faint transition-colors hover:text-btc"
       >
         {tool.label}
       </Link>
@@ -163,21 +163,21 @@ export function NewsIssueView({
   const title = stripLeadingEmoji(issue.title);
 
   return (
-    <article className="rounded-xl border border-blue-500/25 bg-[#0f1729]/60 p-5 sm:p-7">
+    <article className="rounded-xl border border-line bg-surface p-5 sm:p-7">
       {showDate ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">
+          <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-btc">
             <time dateTime={issue.date}>{formatNewsDate(issue.date)}</time>
             <EditionLabel label={label} />
           </p>
           <CopyForDiscordButton text={discordBrief(issue)} />
         </div>
       ) : null}
-      <Title className={`${showDate ? "mt-2" : ""} text-2xl font-bold tracking-tight text-white md:text-3xl`}>
+      <Title className={`${showDate ? "mt-2" : ""} text-2xl font-bold tracking-tight text-foreground md:text-3xl`}>
         {title}
       </Title>
       {issue.summary ? (
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-gray-300">{issue.summary}</p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{issue.summary}</p>
       ) : null}
       {issue.items.length > 0 ? (
         <ul className="mt-6">

@@ -156,12 +156,12 @@ function CardCopy({ product }: { product: StoreProduct }) {
   return (
     <div className="flex flex-1 flex-col gap-2 p-4">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-sm font-semibold leading-snug text-white">{product.title}</h3>
-        <span className="shrink-0 rounded-full border border-cyan-300/35 bg-cyan-400/10 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-cyan-200">
+        <h3 className="text-sm font-semibold leading-snug text-foreground">{product.title}</h3>
+        <span className="shrink-0 rounded-full border border-em/40 bg-em-deep/35 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-em">
           Free
         </span>
       </div>
-      <p className="line-clamp-1 text-xs leading-relaxed text-gray-400">{product.description}</p>
+      <p className="line-clamp-1 text-xs leading-relaxed text-muted">{product.description}</p>
     </div>
   );
 }
@@ -169,7 +169,7 @@ function CardCopy({ product }: { product: StoreProduct }) {
 function StoreCard({ product }: { product: StoreProduct }) {
   if (product.views) {
     return (
-      <article className="group/card flex flex-col overflow-hidden rounded-xl border border-blue-500/25 bg-[#0f1729]/70 shadow-[0_0_0_rgba(34,211,238,0)] transition-[background-color,border-color,box-shadow] duration-300 hover:border-cyan-300/60 hover:bg-[#0f1729] hover:shadow-[0_0_32px_rgba(34,211,238,0.16)]">
+      <article className="group/card flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-[0_0_0_rgba(247,147,26,0)] transition-[background-color,border-color,box-shadow] duration-300 hover:border-btc/60 hover:bg-elevated hover:shadow-[0_0_32px_rgba(247,147,26,0.16)]">
         <ProductPreview href={product.href} title={product.title} views={product.views} />
         <ProductLink href={product.href} external={product.external} className="flex flex-1 flex-col">
           <CardCopy product={product} />
@@ -182,15 +182,15 @@ function StoreCard({ product }: { product: StoreProduct }) {
     <ProductLink
       href={product.href}
       external={product.external}
-      className="group flex flex-col overflow-hidden rounded-xl border border-blue-500/25 bg-[#0f1729]/70 transition-colors hover:border-cyan-300/60 hover:bg-[#0f1729]"
+      className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/60 hover:bg-elevated"
     >
-      <div className="relative aspect-video overflow-hidden border-b border-blue-500/15 bg-[#070b16]">
+      <div className="relative aspect-video overflow-hidden border-b border-line bg-background">
         {product.image ? (
           <Image
             src={product.image}
             alt={product.imageAlt ?? ""}
             fill
-            sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : null}
@@ -212,8 +212,8 @@ function Lane({
   const Heading = heading;
   return (
     <section className="flex flex-col gap-4">
-      <Heading className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">{title}</Heading>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <Heading className="text-center text-xs font-bold uppercase tracking-[0.18em] text-btc">{title}</Heading>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
           <StoreCard key={product.id} product={product} />
         ))}

@@ -99,7 +99,7 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
           <div className="relative">
             <svg
               viewBox="0 0 24 24"
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-gray-500"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-faint"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -114,7 +114,7 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search news..."
-              className="w-full rounded-full border border-blue-500/25 bg-[#070b16] py-2.5 pr-4 pl-10 text-sm text-white outline-none transition-colors placeholder:text-gray-500 focus:border-cyan-300/60"
+              className="w-full rounded-full border border-line bg-background py-2.5 pr-4 pl-10 text-sm text-foreground outline-none transition-colors placeholder:text-faint focus:border-btc/60"
             />
           </div>
         </form>
@@ -145,7 +145,7 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
                 <div className="flex flex-wrap items-center gap-3">
                   <h2
                     id={`news-${issue.date}`}
-                    className="text-xl font-bold tracking-tight text-white md:text-2xl"
+                    className="text-xl font-bold tracking-tight text-foreground md:text-2xl"
                   >
                     <time dateTime={issue.date}>{formatNewsDate(issue.date)}</time>
                   </h2>
@@ -155,7 +155,7 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
                   <CopyForDiscordButton text={discordBrief(issue)} />
                   <Link
                     href={`/news/${issue.date}`}
-                    className="text-xs font-medium text-gray-500 transition-colors hover:text-cyan-300"
+                    className="text-xs font-medium text-faint transition-colors hover:text-btc"
                   >
                     View edition →
                   </Link>
@@ -166,8 +166,8 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-blue-500/25 bg-[#0f1729]/60 px-6 py-12 text-center">
-          <p className="mx-auto max-w-md text-sm leading-relaxed text-gray-300">
+        <div className="rounded-xl border border-line bg-surface px-6 py-12 text-center">
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-muted">
             {filtersActive
               ? "No stories match these filters."
               : "Moon Boys News publishes Monday to Saturday at 9 AM CT. Check back shortly for the next briefing."}
@@ -176,7 +176,7 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
             <button
               type="button"
               onClick={reset}
-              className="mt-5 rounded-full border border-cyan-300/40 px-4 py-1.5 text-xs font-semibold text-cyan-100 transition-colors hover:border-cyan-200/70 hover:text-white"
+              className="mt-5 rounded-full border border-btc/40 px-4 py-1.5 text-xs font-semibold text-btc transition-colors hover:border-btc/70 hover:text-foreground"
             >
               Reset filters
             </button>
@@ -205,12 +205,12 @@ function TopicPill({
       onClick={onClick}
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
         pressed
-          ? "bg-cyan-300 text-[#041018]"
-          : "border border-blue-500/30 text-gray-300 hover:border-cyan-300/50 hover:text-white"
+          ? "bg-btc text-background"
+          : "border border-line text-muted hover:border-btc/50 hover:text-foreground"
       } ${count === 0 && !pressed ? "opacity-45" : ""}`}
     >
       {label}
-      <span className={`tabular-nums ${pressed ? "text-[#041018]/70" : "text-gray-500"}`}>{count}</span>
+      <span className={`tabular-nums ${pressed ? "text-background/70" : "text-faint"}`}>{count}</span>
     </button>
   );
 }
