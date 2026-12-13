@@ -4,13 +4,15 @@ import Link from "next/link";
 import { TOOLS } from "@/components/ToolCards";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CREATOR_COMMAND_CENTRE } from "@/lib/creatorCommandCentre";
+import { balancedGridClass, balancedGridItemClass } from "@/lib/gridBalance";
 import { INDICATORS } from "@/lib/indicators";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { breadcrumbLd, collectionLd, graphLd } from "@/lib/schema";
 
 const title = "Free Crypto Software & Tools | Moon Boys";
 const description =
-  "Free Moon Boys tools: Desk, Portfolio, Position Desk, Moon Boys Line, Stream Countdown, and the Folder Emoji Icon Pack.";
+  "Free Moon Boys tools: Desk, Portfolio, Position Desk, Moon Boys Line, Stream Countdown, the Folder Emoji Icon Pack, and Creator Command Centre.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -46,6 +48,8 @@ type SoftwareProduct = {
   external: boolean;
   image: string;
   imageAlt: string;
+  imageClass?: string;
+  badge?: string;
 };
 
 const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
@@ -80,9 +84,19 @@ const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
     ],
   },
   {
-    id: "creator-desktop-indicators",
-    title: "Creator, Desktop & Indicators",
+    id: "creator",
+    title: "Creator",
     products: [
+      {
+        title: CREATOR_COMMAND_CENTRE.title,
+        description: CREATOR_COMMAND_CENTRE.cardDescription,
+        href: CREATOR_COMMAND_CENTRE.path,
+        external: false,
+        image: CREATOR_COMMAND_CENTRE.image,
+        imageAlt: CREATOR_COMMAND_CENTRE.imageAlt,
+        imageClass: "object-top",
+        badge: CREATOR_COMMAND_CENTRE.badge,
+      },
       {
         title: countdown.label,
         description: "A stream-starting-soon overlay for OBS.",
@@ -91,6 +105,12 @@ const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
         image: countdown.image,
         imageAlt: countdown.imageAlt,
       },
+    ],
+  },
+  {
+    id: "desktop-indicators",
+    title: "Desktop & Indicators",
+    products: [
       {
         title: iconPack.label,
         description: "60 folder icons for Windows, with apply and undo.",
@@ -139,19 +159,20 @@ export default function SoftwarePage() {
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
           Moon Boys software is free. The show gives away a macro desk, a portfolio tracker, a
           TradingView trend script, a position sheet, a stream countdown, and a Windows folder icon
-          pack. The web tools run in the browser. Nothing on this page is paid.
+          pack. Creator Command Centre is a free Notion dashboard for editors. The web tools run in
+          the browser. Nothing on this page is paid.
         </p>
         <div className="mt-10 flex flex-col gap-10">
           {GROUPS.map((group) => (
             <section key={group.id} className="flex flex-col gap-4" aria-labelledby={group.id}>
               <h2
                 id={group.id}
-                className="text-xs font-bold uppercase tracking-[0.18em] text-btc"
+                className={`text-xs font-bold uppercase tracking-[0.18em] text-btc ${group.products.length === 2 ? "text-center" : ""}`}
               >
                 {group.title}
               </h2>
-              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {group.products.map((product) => {
+              <ul className={balancedGridClass(group.products.length)}>
+                {group.products.map((product, index) => {
                   const card = (
                     <>
                       <div className="relative aspect-video overflow-hidden border-b border-line bg-background">
@@ -160,14 +181,14 @@ export default function SoftwarePage() {
                           alt={product.imageAlt}
                           fill
                           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${product.imageClass ?? ""}`}
                         />
                       </div>
                       <div className="flex flex-1 flex-col gap-2 p-4">
-                        <div className="flex items-start justify-between gap-3">
-                          <h3 className="text-sm font-semibold leading-snug text-foreground">{product.title}</h3>
-                          <span className="shrink-0 rounded-full border border-em/40 bg-em-deep/35 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-em">
-                            Free
+                        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+                          <h3 className="min-w-0 text-sm font-semibold leading-snug text-foreground">{product.title}</h3>
+                          <span className="shrink-0 rounded-full border border-em/40 bg-em-deep/35 px-2 py-0.5 text-[11px] font-semibold tracking-wide whitespace-nowrap text-em">
+                            {product.badge ?? "Free"}
                           </span>
                         </div>
                         <p className="text-xs leading-relaxed text-muted">{product.description}</p>
@@ -177,7 +198,7 @@ export default function SoftwarePage() {
                   const className =
                     "group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/25 hover:bg-control";
                   return (
-                    <li key={product.href}>
+                    <li key={product.href} className={balancedGridItemClass(group.products.length, index)}>
                       {product.external ? (
                         <a href={product.href} target="_blank" rel="noopener noreferrer" className={className}>
                           {card}
