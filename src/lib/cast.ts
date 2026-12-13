@@ -48,17 +48,4 @@ export const GUESTS: Person[] = [
     episodeId: "WE_Shqt9M9k",
     episodeTitle: "Cash, Gold, Bitcoin or ETFs? Free Advice Guy Breaks It Down",
   },
-  {
-    name: "Nickoo7",
-    photo: "/cast/nickoo7.webp",
-    episodeId: "O14lP_RYPlQ",
-    episodeTitle: "DeFi Summer Is Here: New Moon Boys Indicators Reveal What’s Next",
-  },
-  {
-    name: "Peter Pisarz",
-    href: "https://www.instagram.com/peterpisarz/",
-    photo: "/cast/peter-pisarz.webp",
-    episodeId: "5yqh6216uh0",
-    episodeTitle: "Robinhood Broke a Stock?! AMC’s 50x Depeg | Moon Boys",
-  },
 ];
