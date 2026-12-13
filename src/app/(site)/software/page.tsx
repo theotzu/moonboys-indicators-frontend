@@ -175,7 +175,7 @@ export default function SoftwarePage() {
                     </>
                   );
                   const className =
-                    "group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/60 hover:bg-elevated";
+                    "group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/25 hover:bg-control";
                   return (
                     <li key={product.href}>
                       {product.external ? (

@@ -72,7 +72,7 @@ export function ProductPreview({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.72)] transition-shadow duration-300 group-hover/card:shadow-[inset_0_0_0_1px_rgba(103,232,249,0.5)]"
+        className="pointer-events-none absolute inset-0 z-10 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.72)] transition-shadow duration-300 group-hover/card:shadow-[inset_0_0_0_1px_rgba(247,147,26,0.45)]"
       />
       <div
         aria-hidden="true"

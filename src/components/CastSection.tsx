@@ -49,7 +49,7 @@ function HostCard({ p }: { p: Person }) {
   const href = profileHref(p);
   const subtitle = subtitleFor(p);
   const className =
-    "group flex h-full w-full flex-col items-center gap-3 rounded-xl border border-line bg-surface p-4 text-center transition-colors hover:border-btc/55 hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc";
+    "group flex h-full w-full flex-col items-center gap-3 rounded-xl border border-line bg-surface p-4 text-center transition-colors hover:border-btc/25 hover:bg-control focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc";
   const body = (
     <>
       <PersonAvatar p={p} size="lg" />

@@ -255,14 +255,14 @@ export function AdminPanel({
             <button
               type="button"
               onClick={() => void setAllGlobal(true)}
-              className="rounded-full border border-em/40 px-3 py-1.5 text-xs font-medium text-em transition-colors hover:bg-em/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-em/70"
+              className="rounded-full border border-btc/40 px-3 py-1.5 text-xs font-medium text-btc transition-colors hover:bg-btc/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80"
             >
               Enable all
             </button>
             <button
               type="button"
               onClick={() => void setAllGlobal(false)}
-              className="rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-amber-300/40 hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80"
+              className="rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-btc/25 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80"
             >
               Disable all
             </button>
@@ -273,7 +273,7 @@ export function AdminPanel({
           {flags.map((flag) => (
             <li
               key={flag.feature_key}
-              className="flex items-center gap-4 rounded-xl border border-line bg-background/60 px-4 py-3"
+              className="flex items-center gap-4 rounded-xl border border-line bg-control px-4 py-3"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -286,7 +286,7 @@ export function AdminPanel({
                       Public
                     </span>
                   ) : (
-                    <span className="rounded-full bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-300">
+                    <span className="rounded-full bg-control-hover px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-faint">
                       Disabled globally
                     </span>
                   )}
@@ -322,7 +322,7 @@ export function AdminPanel({
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="friend@email.com"
-              className="w-full rounded-xl border border-line bg-elevated px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-faint focus:border-btc/60"
+              className="w-full rounded-xl border border-line bg-control px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-faint focus:border-btc/40"
             />
           </div>
           <div>
@@ -335,13 +335,13 @@ export function AdminPanel({
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Optional"
-              className="w-full rounded-xl border border-line bg-elevated px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-faint focus:border-btc/60"
+              className="w-full rounded-xl border border-line bg-control px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-faint focus:border-btc/40"
             />
           </div>
           <div className="flex items-end">
             <button
               type="submit"
-              className="w-full rounded-xl bg-btc px-4 py-2.5 text-sm font-semibold text-[#1a1004] transition-colors hover:bg-btc-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80 sm:w-auto"
+              className="w-full rounded-xl bg-btc px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-btc-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80 sm:w-auto"
             >
               Add friend / user
             </button>
@@ -365,7 +365,7 @@ export function AdminPanel({
             {friends.map((friend) => {
               const fullAccess = friend.keys.includes(ALL_SECTIONS_KEY);
               return (
-                <li key={friend.email} className="rounded-2xl border border-line bg-background/50 p-4">
+                <li key={friend.email} className="rounded-2xl border border-line bg-elevated p-4">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-foreground">{friend.email}</p>
@@ -387,7 +387,7 @@ export function AdminPanel({
                             )
                           }
                           placeholder="Optional name"
-                          className="mt-1 w-full max-w-xs rounded-lg border border-line bg-elevated px-3 py-1.5 text-sm font-normal normal-case tracking-normal text-foreground outline-none placeholder:text-faint focus:border-btc/60"
+                          className="mt-1 w-full max-w-xs rounded-lg border border-line bg-control px-3 py-1.5 text-sm font-normal normal-case tracking-normal text-foreground outline-none placeholder:text-faint focus:border-btc/40"
                         />
                       </label>
                     </div>
@@ -422,7 +422,7 @@ export function AdminPanel({
                           aria-pressed={on}
                           onClick={() => void persistKey(friend, flag.feature_key, !on)}
                           className={`flex items-start justify-between gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80 ${
-                            on ? "border-em/45 bg-em/10" : "border-line bg-elevated hover:border-line"
+                            on ? "border-em/45 bg-em/10" : "border-line bg-control hover:border-btc/25"
                           }`}
                         >
                           <span className="min-w-0">
@@ -430,7 +430,7 @@ export function AdminPanel({
                               {flag.label}
                             </span>
                             {!flag.enabled_globally ? (
-                              <span className="mt-1 inline-block text-[10px] font-semibold uppercase tracking-wide text-amber-300">
+                              <span className="mt-1 inline-block text-[10px] font-semibold uppercase tracking-wide text-faint">
                                 Off globally
                               </span>
                             ) : null}

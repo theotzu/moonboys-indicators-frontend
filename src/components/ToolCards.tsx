@@ -127,7 +127,11 @@ export function ToolCards({ group }: { group: ToolGroup }) {
                 {tool.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-1.5 py-0.5 text-xs rounded-full border whitespace-nowrap border-em/40 text-em bg-em-deep/30"
+                    className={`px-1.5 py-0.5 text-xs rounded-full border whitespace-nowrap ${
+                      tag === "Free"
+                        ? "border-em/40 text-em bg-em-deep/30"
+                        : "border-line text-muted bg-control"
+                    }`}
                   >
                     {tag}
                   </span>

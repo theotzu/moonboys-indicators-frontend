@@ -15,16 +15,16 @@ import {
 
 const TOPIC_STYLES: Record<NewsTopic, string> = {
   Crypto: "border-btc/40 bg-btc/10 text-btc",
-  Macro: "border-[#a8a29e]/35 bg-[#a8a29e]/10 text-[#d6d3d1]",
-  AI: "border-violet-400/35 bg-violet-500/10 text-violet-300",
-  Markets: "border-em/40 bg-em-deep/35 text-em",
+  Macro: "border-line-strong bg-control text-muted",
+  AI: "border-btc/25 bg-control-hover text-foreground",
+  Markets: "border-line-strong bg-elevated text-foreground",
   Security: "border-rose-400/35 bg-rose-500/10 text-rose-300",
 };
 
 export function EditionLabel({ label }: { label?: string }) {
   if (!label) return null;
   return (
-    <span className="rounded-full border border-em/40 bg-em-deep/35 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-em">
+    <span className="rounded-full border border-btc/40 bg-btc/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-btc">
       {label}
     </span>
   );
@@ -82,7 +82,7 @@ export function NewsItemCard({
   const headline = stripLeadingEmoji(item.headline);
 
   return (
-    <li className="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-xl border border-line bg-background/80 align-top">
+    <li className="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-xl border border-line bg-surface align-top">
       {item.image ? <TweetImage src={item.image} href={item.url} alt={headline} /> : null}
       <div className="flex min-w-0 gap-3 p-4">
         {item.avatar ? <AccountAvatar src={item.avatar} /> : null}
@@ -93,7 +93,7 @@ export function NewsItemCard({
               item.url ? (
                 <ExternalLink
                   href={item.url}
-                  className="rounded-full border border-em/40 bg-em-deep/35 px-2.5 py-0.5 text-[11px] font-semibold text-em transition-colors hover:border-em/70 hover:text-foreground"
+                  className="rounded-full border border-line bg-control px-2.5 py-0.5 text-[11px] font-semibold text-muted transition-colors hover:border-btc/25 hover:text-btc"
                 >
                   {badge}
                 </ExternalLink>

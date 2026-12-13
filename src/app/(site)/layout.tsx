@@ -13,7 +13,7 @@ const geistSans = Geist({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#07080a",
+  themeColor: "#000000",
 };
 
 export const metadata: Metadata = {

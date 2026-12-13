@@ -25,7 +25,7 @@ export async function LatestEpisodes() {
       {stale && (
         <p
           role="status"
-          className="mb-6 mx-auto max-w-xl rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-200 text-center"
+          className="mb-6 mx-auto max-w-xl rounded-lg border border-btc/40 bg-btc/10 px-4 py-3 text-sm text-foreground text-center"
         >
           We couldn&apos;t reach YouTube just now, so this is the last episode we
           have on file.{" "}
@@ -33,7 +33,7 @@ export async function LatestEpisodes() {
             href={PODCAST_PLAYLIST_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2 font-semibold hover:text-amber-100"
+            className="underline underline-offset-2 font-semibold text-btc hover:text-btc-hover"
           >
             See the newest on YouTube
           </a>
@@ -48,7 +48,7 @@ export async function LatestEpisodes() {
             href={episode.watchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group rounded-xl border border-line bg-surface overflow-hidden flex flex-col hover:border-btc/55 hover:bg-elevated transition-colors"
+            className="group rounded-xl border border-line bg-surface overflow-hidden flex flex-col hover:border-btc/25 hover:bg-control transition-colors"
           >
             <div className="relative aspect-video w-full overflow-hidden bg-background border-b border-line">
               <EpisodeThumbnail videoId={episode.id} src={episode.thumbnail} />

@@ -56,6 +56,9 @@ function isWindowSource(source: MessageEventSource | null): source is Window {
 
 const DESK_ORIGIN = "https://moon-boys-desk.vercel.app";
 
+/** Ignore 1–4px iframe jitter. Only commit height moves of 8px or more. */
+const HEIGHT_DELTA_PX = 8;
+
 function deskFrameHeight(value: unknown): number | null {
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
   return Math.max(700, Math.min(20000, Math.ceil(value)));
@@ -73,6 +76,7 @@ export function EmbeddedTool({
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const pendingRef = useRef<Array<{ target: Window; origin: EmbedOrigin }>>([]);
   const [frameHeight, setFrameHeight] = useState<number | null>(null);
+  const [frameReady, setFrameReady] = useState(false);
   const { session, user, loading, signInWithGoogle, signOut } = useAuth();
   const targetOrigin = embedOrigin(src);
 
@@ -112,7 +116,12 @@ export function EmbeddedTool({
         const frame = iframeRef.current?.contentWindow;
         if (!frame || event.source !== frame) return;
         const height = deskFrameHeight((event.data as { height?: unknown }).height);
-        if (height !== null) setFrameHeight(height);
+        if (height !== null) {
+          setFrameHeight((current) => {
+            if (current !== null && Math.abs(height - current) < HEIGHT_DELTA_PX) return current;
+            return height;
+          });
+        }
         return;
       }
       if (type === "moonboys-auth-request") {
@@ -137,20 +146,37 @@ export function EmbeddedTool({
     return () => window.removeEventListener("message", onMessage);
   }, [loading, session, user, signInWithGoogle, signOut, syncHeight, targetOrigin]);
 
+  const frameMotion = frameReady
+    ? "translate-y-0 opacity-100"
+    : "translate-y-2 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100";
+
   return (
-    <div className={syncHeight ? "bg-background" : "h-[calc(100dvh-72px)] bg-background"}>
+    <div
+      className={
+        syncHeight
+          ? "min-h-[calc(100dvh-72px)] bg-black"
+          : "h-[calc(100dvh-72px)] bg-black"
+      }
+    >
       <h1 className="sr-only">{name}</h1>
       <iframe
         ref={iframeRef}
         title={name}
         src={src}
-        onLoad={postToFrame}
+        onLoad={() => {
+          postToFrame();
+          setFrameReady(true);
+        }}
         allow="clipboard-write; clipboard-read"
-        style={syncHeight && frameHeight ? { height: `${frameHeight}px` } : undefined}
+        style={
+          syncHeight && frameHeight
+            ? { height: `${frameHeight}px`, backgroundColor: "#000000", colorScheme: "dark" }
+            : { backgroundColor: "#000000", colorScheme: "dark" }
+        }
         className={
           syncHeight
-            ? "block min-h-[calc(100dvh-72px)] w-full border-0 bg-background"
-            : "block h-full w-full border-0 bg-background"
+            ? `embed-enter block min-h-[calc(100dvh-72px)] w-full border-0 bg-black ${frameMotion}`
+            : `embed-enter block h-full w-full border-0 bg-black ${frameMotion}`
         }
       />
     </div>

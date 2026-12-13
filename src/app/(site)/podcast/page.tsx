@@ -60,14 +60,14 @@ export default async function PodcastPage() {
         {stale ? (
           <p
             role="status"
-            className="mt-8 max-w-xl rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-200"
+            className="mt-8 max-w-xl rounded-lg border border-btc/40 bg-btc/10 px-4 py-3 text-sm text-foreground"
           >
             YouTube could not be reached just now, so this is the last episode on file.{" "}
             <a
               href={PODCAST_PLAYLIST_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold underline underline-offset-2 hover:text-amber-100"
+              className="font-semibold text-btc underline underline-offset-2 hover:text-btc-hover"
             >
               See the newest on YouTube
             </a>
@@ -80,7 +80,7 @@ export default async function PodcastPage() {
             <li key={episode.id}>
               <Link
                 href={`/podcast/${episode.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/55 hover:bg-elevated"
+                className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/25 hover:bg-control"
               >
                 <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-background">
                   <EpisodeThumbnail videoId={episode.id} src={episode.thumbnail} />
