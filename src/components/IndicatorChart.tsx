@@ -58,9 +58,7 @@ export function IndicatorChart() {
                       className={`px-1.5 py-0.5 text-xs rounded-full border whitespace-nowrap ${
                         tag === "BTC Only"
                           ? "border-btc/40 text-btc bg-btc/10"
-                          : tag === "Any Asset"
-                          ? "border-em/40 text-em bg-em-deep/30"
-                          : "border-em/35 text-em bg-em-deep/25"
+                          : "border-line text-muted bg-control"
                       }`}
                     >
                       {tag}

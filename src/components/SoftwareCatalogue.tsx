@@ -169,7 +169,7 @@ function CardCopy({ product }: { product: StoreProduct }) {
 function StoreCard({ product }: { product: StoreProduct }) {
   if (product.views) {
     return (
-      <article className="group/card flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-[0_0_0_rgba(247,147,26,0)] transition-[background-color,border-color,box-shadow] duration-300 hover:border-btc/60 hover:bg-elevated hover:shadow-[0_0_32px_rgba(247,147,26,0.16)]">
+      <article className="group/card flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-[0_0_0_rgba(247,147,26,0)] transition-[background-color,border-color,box-shadow] duration-300 hover:border-btc/25 hover:bg-control hover:shadow-[0_0_32px_rgba(247,147,26,0.14)]">
         <ProductPreview href={product.href} title={product.title} views={product.views} />
         <ProductLink href={product.href} external={product.external} className="flex flex-1 flex-col">
           <CardCopy product={product} />
@@ -182,7 +182,7 @@ function StoreCard({ product }: { product: StoreProduct }) {
     <ProductLink
       href={product.href}
       external={product.external}
-      className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/60 hover:bg-elevated"
+      className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/25 hover:bg-control"
     >
       <div className="relative aspect-video overflow-hidden border-b border-line bg-background">
         {product.image ? (

@@ -114,7 +114,7 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search news..."
-              className="w-full rounded-full border border-line bg-background py-2.5 pr-4 pl-10 text-sm text-foreground outline-none transition-colors placeholder:text-faint focus:border-btc/60"
+              className="w-full rounded-full border border-line bg-control py-2.5 pr-4 pl-10 text-sm text-foreground outline-none transition-colors placeholder:text-faint focus:border-btc/40"
             />
           </div>
         </form>
