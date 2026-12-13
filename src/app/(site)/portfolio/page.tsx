@@ -9,7 +9,7 @@ import { breadcrumbLd, graphLd, softwareAppLd } from "@/lib/schema";
 
 const title = "Moon Boys Portfolio — Free Crypto & Stock Tracker";
 const description =
-  "Free crypto and stock portfolio tracker with live prices and USD or CAD totals. Holdings stay in your browser.";
+  "Free crypto and stock portfolio tracker with live prices, leverage trades, liquidation, and ROE. Totals in USD or CAD. Holdings stay in your browser.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -42,9 +42,10 @@ export default function PortfolioPage() {
         <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">What Portfolio tracks</h2>
         <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted md:text-base">
           <p>
-            Moon Boys Portfolio is a free tracker for crypto, stocks, and on-chain holdings. Totals
-            can be shown in USD or CAD. Positions stay in the browser. There is no account and no
-            exchange login, and the tool does not ask for keys.
+            Moon Boys Portfolio is a free tracker for crypto, stocks, and on-chain holdings, plus
+            leverage trades with liquidation and ROE. Totals can be shown in USD or CAD. Positions
+            stay in the browser. There is no account and no exchange login, and the tool does not
+            ask for keys.
           </p>
           <p>
             Type a holding in directly, or use Import with AI to turn a plain list into the

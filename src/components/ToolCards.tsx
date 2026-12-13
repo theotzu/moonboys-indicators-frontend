@@ -14,11 +14,12 @@ import Image from "next/image";
  * overlays, spreadsheets, scripts — goes in this list rather than getting a
  * section of its own.
  *
- * Theo, 2026-09-19: Position Desk joins as the first TRADING tool. It isn't a
- * streamer widget and it isn't a TradingView script, so each entry now names
- * its `group`. The button text and
- * image alt were countdown-specific strings in the card; they are per-entry
- * fields now.
+ * Each entry names its `group`. The button text and image alt were
+ * countdown-specific strings in the card; they are per-entry fields now.
+ *
+ * Leverage trades used to be a separate Position Desk card. They now live on
+ * the Leverage Trades tab inside Moon Boys Portfolio (/portfolio), so this
+ * list does not link out to that old app.
  *
  * Deliberately the same card shape as the indicators: same border, same 16:9
  * preview, same tag pills, same button at the bottom. Two groups that look
@@ -44,19 +45,6 @@ export const TOOLS: {
   image: string;
   imageAlt: string;
 }[] = [
-  {
-    id: "position-desk",
-    group: "trading",
-    label: "Position Desk",
-    description:
-      "Track your spot and leverage trades in one place. Type in the coin, margin, leverage, entry and stop-loss, and it marks everything against live prices: total portfolio value, profit/loss, and where each leverage trade gets liquidated. No sign-up, no exchange login; your numbers stay in your browser.",
-    href: "https://position-desk.vercel.app/",
-    cta: "Open Position Desk →",
-    author: "theotzu",
-    tags: ["Spot", "Leverage", "Live Prices"],
-    image: "/tools/position-desk.jpg",
-    imageAlt: "Position Desk preview: total portfolio value above spot and leverage trade tables",
-  },
   {
     id: "stream-countdown",
     group: "streamer",
