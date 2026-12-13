@@ -45,6 +45,17 @@ function profileHref(p: Person) {
   return p.href ?? (p.handle ? `https://x.com/${p.handle}` : undefined);
 }
 
+function profileAriaLabel(p: Person): string | undefined {
+  if (!p.href) return undefined;
+  try {
+    const host = new URL(p.href).hostname.replace(/^www\./, "");
+    if (host === "instagram.com") return `${p.name} on Instagram`;
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
 function HostCard({ p }: { p: Person }) {
   const href = profileHref(p);
   const subtitle = subtitleFor(p);
@@ -180,10 +191,7 @@ export function NotableGuestChips() {
                     aria-label={`Watch ${episodeLabel}`}
                     className="group relative aspect-video w-full overflow-hidden border-b border-line bg-background"
                   >
-                    <EpisodeThumbnail
-                      videoId={person.episodeId}
-                      src={person.episodePoster ?? episodePoster(person.episodeId)}
-                    />
+                    <EpisodeThumbnail videoId={person.episodeId} src={episodePoster(person.episodeId)} />
                     <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
                       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-background/75 text-btc ring-1 ring-btc/50 transition-colors group-hover:bg-btc group-hover:text-background group-hover:ring-btc-hover">
                         <svg
@@ -211,6 +219,7 @@ export function NotableGuestChips() {
                       href={profile}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={profileAriaLabel(person)}
                       className="flex min-w-0 items-center gap-3.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc"
                     >
                       <PersonAvatar p={person} size="md" />
