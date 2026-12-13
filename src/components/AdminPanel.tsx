@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
 import { getSupabaseBrowserClient } from "@/lib/supabaseBrowser";
 import {
   ALL_SECTIONS_KEY,
@@ -13,6 +14,21 @@ import {
 } from "@/lib/deskFlags";
 
 type Notice = { tone: "saved" | "error"; text: string } | null;
+
+type SectionPreview = { src: string; width: number; height: number };
+
+/** Real Desk screenshots, keyed by `desk_feature_flags.feature_key`. */
+const SECTION_PREVIEWS: Record<string, SectionPreview> = {
+  live_chart: { src: "/admin/sections/live-chart.webp", width: 1280, height: 703 },
+  market_overview: { src: "/admin/sections/market-overview.webp", width: 1274, height: 1534 },
+  fear_greed: { src: "/admin/sections/fear-greed.webp", width: 413, height: 619 },
+  crypto_bubbles: { src: "/admin/sections/crypto-bubbles.webp", width: 1274, height: 710 },
+  onchain_valuation: { src: "/admin/sections/onchain-valuation.webp", width: 1274, height: 2256 },
+  cycles_technicals: { src: "/admin/sections/cycles-technicals.webp", width: 1274, height: 2322 },
+  compounding_sim: { src: "/admin/sections/compounding-sim.webp", width: 1274, height: 587 },
+  global_asset_ranking: { src: "/admin/sections/global-asset-ranking.webp", width: 1274, height: 760 },
+  moonboys_line: { src: "/admin/sections/moonboys-line.webp", width: 965, height: 476 },
+};
 
 function Switch({
   checked,
@@ -30,14 +46,42 @@ function Switch({
       aria-checked={checked}
       aria-label={label}
       onClick={onToggle}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80 ${
+      className={`inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80 ${
         checked ? "bg-btc" : "bg-line"
       }`}
     >
       <span
-        className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${
-          checked ? "translate-x-5" : "translate-x-0.5"
+        aria-hidden="true"
+        className={`pointer-events-none block h-5 w-5 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.45)] transition-transform duration-200 ease-out ${
+          checked ? "translate-x-5" : "translate-x-0"
         }`}
+      />
+    </button>
+  );
+}
+
+function SectionThumb({
+  label,
+  preview,
+  onOpen,
+}: {
+  label: string;
+  preview: SectionPreview;
+  onOpen: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`Preview ${label}`}
+      className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg border border-line bg-background transition-colors hover:border-btc/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80"
+    >
+      <Image
+        src={preview.src}
+        alt=""
+        fill
+        sizes="112px"
+        className="object-cover object-top"
       />
     </button>
   );
@@ -60,6 +104,8 @@ export function AdminPanel({
   const [name, setName] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
+  const [previewKey, setPreviewKey] = useState<string | null>(null);
+  const previewDialog = useRef<HTMLDialogElement>(null);
   const tickets = useRef(new Map<string, number>());
   const emailId = useId();
   const nameId = useId();
@@ -69,6 +115,16 @@ export function AdminPanel({
     const timer = window.setTimeout(() => setNotice(null), notice.tone === "error" ? 6000 : 2000);
     return () => window.clearTimeout(timer);
   }, [notice]);
+
+  const previewFlag = flags.find((flag) => flag.feature_key === previewKey) ?? null;
+  const preview = previewFlag ? SECTION_PREVIEWS[previewFlag.feature_key] : undefined;
+
+  useEffect(() => {
+    const dialog = previewDialog.current;
+    if (!dialog) return;
+    if (preview && !dialog.open) dialog.showModal();
+    if (!preview && dialog.open) dialog.close();
+  }, [preview]);
 
   function takeTicket(id: string) {
     const ticket = (tickets.current.get(id) ?? 0) + 1;
@@ -270,36 +326,46 @@ export function AdminPanel({
         </div>
 
         <ul className="mt-5 flex flex-col gap-2">
-          {flags.map((flag) => (
-            <li
-              key={flag.feature_key}
-              className="flex items-center gap-4 rounded-xl border border-line bg-background/60 px-4 py-3"
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm font-medium text-foreground">{flag.label}</p>
-                  <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-faint">
-                    {flag.category}
-                  </span>
-                  {flag.enabled_globally ? (
-                    <span className="rounded-full bg-em/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-em">
-                      Public
+          {flags.map((flag) => {
+            const shot = SECTION_PREVIEWS[flag.feature_key];
+            return (
+              <li
+                key={flag.feature_key}
+                className="flex items-center gap-4 rounded-xl border border-line bg-background/60 px-4 py-3"
+              >
+                {shot ? (
+                  <SectionThumb
+                    label={flag.label}
+                    preview={shot}
+                    onOpen={() => setPreviewKey(flag.feature_key)}
+                  />
+                ) : null}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-medium text-foreground">{flag.label}</p>
+                    <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-faint">
+                      {flag.category}
                     </span>
-                  ) : (
-                    <span className="rounded-full bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-300">
-                      Disabled globally
-                    </span>
-                  )}
+                    {flag.enabled_globally ? (
+                      <span className="rounded-full bg-em/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-em">
+                        Public
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-300">
+                        Disabled globally
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">{flag.description}</p>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-muted">{flag.description}</p>
-              </div>
-              <Switch
-                checked={flag.enabled_globally}
-                label={`${flag.label} public`}
-                onToggle={() => void setGlobal(flag.feature_key, !flag.enabled_globally)}
-              />
-            </li>
-          ))}
+                <Switch
+                  checked={flag.enabled_globally}
+                  label={`${flag.label} public`}
+                  onToggle={() => void setGlobal(flag.feature_key, !flag.enabled_globally)}
+                />
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -451,6 +517,42 @@ export function AdminPanel({
           </ul>
         )}
       </section>
+
+      <dialog
+        ref={previewDialog}
+        aria-label={previewFlag ? `${previewFlag.label} preview` : "Section preview"}
+        className="w-[min(1040px,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-auto rounded-2xl border border-line bg-background p-3 text-foreground shadow-2xl shadow-black/50 backdrop:bg-black/75"
+        onClose={() => setPreviewKey(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) previewDialog.current?.close();
+        }}
+      >
+        {preview && previewFlag ? (
+          <div className="flex flex-col gap-3">
+            <div className="flex items-start justify-between gap-3 px-1">
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-foreground">{previewFlag.label}</p>
+                <p className="mt-0.5 text-xs text-muted">{previewFlag.description}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => previewDialog.current?.close()}
+                className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-btc/40 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc/80"
+              >
+                Close
+              </button>
+            </div>
+            <Image
+              src={preview.src}
+              alt={`${previewFlag.label} on the Desk`}
+              width={preview.width}
+              height={preview.height}
+              className="mx-auto h-auto max-h-[78vh] w-auto max-w-full rounded-xl border border-line"
+              style={{ width: "auto", height: "auto", maxWidth: "100%", maxHeight: "78vh" }}
+            />
+          </div>
+        ) : null}
+      </dialog>
 
       {notice?.tone === "error" ? (
         <div
