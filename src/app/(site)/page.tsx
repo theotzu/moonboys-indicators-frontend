@@ -5,6 +5,7 @@ import { TradingViewTicker } from "@/components/TradingViewWidget";
 import { LatestEpisodes } from "@/components/LatestEpisode";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SoftwareCatalogue } from "@/components/SoftwareCatalogue";
+import { ZeroGSyndicate } from "@/components/ZeroGSyndicate";
 
 const HERO_LINKS = [
   { label: "News", href: "#news" },
@@ -66,6 +67,7 @@ export default function HomePage() {
       </section>
 
       <LatestEpisodes />
+      <ZeroGSyndicate framed />
       <SiteFooter />
     </>
   );
