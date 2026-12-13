@@ -49,17 +49,13 @@ export const GUESTS: Person[] = [
     episodeTitle: "Cash, Gold, Bitcoin or ETFs? Free Advice Guy Breaks It Down",
   },
   {
-    name: "Rom Reactor",
-    handle: "VickzInBK",
-    photo: "/cast/rom-reactor.jpg",
-    episodeId: "cU1EKwtOX4M",
-    episodeTitle: "Bitcoin Double Top, Altcoin Season Setup & JUP/JLP Alpha",
+    name: "Nickoo7",
+    episodeId: "5yqh6216uh0",
+    episodeTitle: "Robinhood Broke a Stock?! AMC’s 50x Depeg | Moon Boys",
   },
   {
-    name: "urawizardjustin",
-    handle: "urawizardjustin",
-    photo: "/cast/urawizardjustin.jpg",
-    episodeId: "8jDMLFpu6E4",
-    episodeTitle: "Full Time Trader Shares Key Insights on How to Navigate The Bear Market",
+    name: "Peter Pisarz",
+    episodeId: "5yqh6216uh0",
+    episodeTitle: "Robinhood Broke a Stock?! AMC’s 50x Depeg | Moon Boys",
   },
 ];
