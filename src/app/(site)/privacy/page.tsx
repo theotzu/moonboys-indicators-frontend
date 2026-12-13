@@ -33,7 +33,7 @@ export default function PrivacyPage() {
           Privacy <span className="text-btc">Policy</span>
         </h1>
         <p className="mt-4 text-sm text-muted">
-          Last updated <time dateTime="2026-12-12">12 December 2026</time>
+          Last updated <time dateTime="2026-12-13">13 December 2026</time>
         </p>
         <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
           Moon Boys tools are free. You can use them without an account. This page explains what
@@ -86,6 +86,17 @@ export default function PrivacyPage() {
             <p className="text-sm leading-relaxed text-muted md:text-base">
               We do not sell, rent, or trade your data. We do not use third-party advertising
               trackers.
+            </p>
+          </section>
+
+          <section className="flex flex-col gap-3" aria-labelledby="mailing-list">
+            <h2 id="mailing-list" className={sectionTitle}>
+              Free templates
+            </h2>
+            <p className="text-sm leading-relaxed text-muted md:text-base">
+              Some free templates, including Creator Command Centre, ask for an email before the
+              link is shown. We store that address in a private mailing list so we can send new
+              free tools and templates. You can unsubscribe at any time. We do not sell the list.
             </p>
           </section>
 

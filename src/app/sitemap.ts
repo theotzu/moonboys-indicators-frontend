@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/software",
     "/podcast",
     "/icons",
+    "/creator-command-centre",
     "/privacy",
   ];
 
