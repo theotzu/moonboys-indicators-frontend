@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
   imageHeight: 1600,
 });
 
-const linkClass = "font-medium text-cyan-300 transition-colors hover:text-cyan-200";
+const linkClass = "font-medium text-btc transition-colors hover:text-btc-hover";
 
 export default function DeskPage() {
   const latest = getLatestNewsEdition();
@@ -41,10 +41,11 @@ export default function DeskPage() {
         name="Moon Boys Desk"
         src="https://moon-boys-desk.vercel.app"
         externalHref="https://moon-boys-desk.vercel.app"
+        layout="document"
       />
       <section className="mx-auto w-full max-w-3xl px-6 py-16">
-        <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">What Desk tracks</h2>
-        <div className="mt-4 space-y-4 text-sm leading-relaxed text-gray-300 md:text-base">
+        <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">What Desk tracks</h2>
+        <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted md:text-base">
           <p>
             Moon Boys Desk is free crypto macro software in the browser. It tracks global M2
             money supply, liquidity, spot Bitcoin and Ether ETF flows, options, perpetual futures,

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`} data-scroll-behavior="smooth">
-      <body className="flex min-h-full flex-col bg-[#0a0e1a] text-white">
+      <body className="flex min-h-full flex-col bg-background text-foreground">
         <AuthProvider>
           <Navbar />
           <main className="flex-1 pt-[72px]">{children}</main>

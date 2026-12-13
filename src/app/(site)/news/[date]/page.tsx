@@ -60,7 +60,7 @@ export default async function NewsEditionPage({ params }: NewsParams) {
         <p className="mb-6">
           <Link
             href="/news"
-            className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300 transition-colors hover:text-cyan-200"
+            className="text-xs font-bold uppercase tracking-[0.22em] text-btc transition-colors hover:text-btc-hover"
           >
             Moon Boys News
           </Link>
@@ -70,7 +70,7 @@ export default async function NewsEditionPage({ params }: NewsParams) {
           {older ? (
             <Link
               href={`/news/${older.date}`}
-              className="text-gray-400 transition-colors hover:text-cyan-300"
+              className="text-muted transition-colors hover:text-btc"
             >
               ← {formatNewsDateShort(older.date)}
             </Link>
@@ -80,7 +80,7 @@ export default async function NewsEditionPage({ params }: NewsParams) {
           {newer ? (
             <Link
               href={`/news/${newer.date}`}
-              className="text-gray-400 transition-colors hover:text-cyan-300"
+              className="text-muted transition-colors hover:text-btc"
             >
               {formatNewsDateShort(newer.date)} →
             </Link>
@@ -89,7 +89,7 @@ export default async function NewsEditionPage({ params }: NewsParams) {
           )}
         </nav>
         <div className="mt-10 text-center">
-          <Link href="/news" className="text-sm text-gray-500 transition-colors hover:text-gray-300">
+          <Link href="/news" className="text-sm text-faint transition-colors hover:text-muted">
             All Moon Boys News
           </Link>
         </div>

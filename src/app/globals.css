@@ -1,13 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0e1a;
-  --foreground: #ffffff;
+  --background: #07080a;
+  --foreground: #f4f4f5;
+  --surface: #0d1014;
+  --elevated: #13171d;
+  --line: #1d222b;
+  --btc: #f7931a;
+  --btc-hover: #ffaa3b;
+  --em: #10b981;
+  --em-deep: #0f7a4d;
+  --muted: #a1a1aa;
+  --faint: #71717a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-btc: var(--btc);
+  --color-btc-hover: var(--btc-hover);
+  --color-em: var(--em);
+  --color-em-deep: var(--em-deep);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
   --font-sans: var(--font-geist-sans);
 }
 

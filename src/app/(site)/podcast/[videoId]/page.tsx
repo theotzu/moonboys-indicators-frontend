@@ -68,18 +68,18 @@ export default async function PodcastEpisodePage({ params }: EpisodeParams) {
         ])}
       />
       <article className="mx-auto w-full max-w-3xl px-6 py-12">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
-          <Link href="/podcast" className="transition-colors hover:text-cyan-200">
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-btc">
+          <Link href="/podcast" className="transition-colors hover:text-btc-hover">
             Moon Boys Podcast
           </Link>
         </p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl">{episode.title}</h1>
         {episode.publishedLabel ? (
-          <p className="mt-3 text-sm text-gray-400">
+          <p className="mt-3 text-sm text-muted">
             <time dateTime={episode.published ?? undefined}>{episode.publishedLabel}</time>
           </p>
         ) : null}
-        <div className="mt-6 overflow-hidden rounded-xl border border-blue-500/25 bg-black">
+        <div className="mt-6 overflow-hidden rounded-xl border border-line bg-black">
           <iframe
             className="aspect-video w-full"
             src={`https://www.youtube.com/embed/${episode.id}`}
@@ -88,20 +88,20 @@ export default async function PodcastEpisodePage({ params }: EpisodeParams) {
             allowFullScreen
           />
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-gray-300">{description}</p>
+        <p className="mt-4 text-sm leading-relaxed text-muted">{description}</p>
         <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a
             href={episode.watchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-cyan-300 transition-colors hover:text-cyan-200"
+            className="font-medium text-btc transition-colors hover:text-btc-hover"
           >
             Watch on YouTube
           </a>
-          <Link href="/podcast" className="font-medium text-gray-400 transition-colors hover:text-cyan-300">
+          <Link href="/podcast" className="font-medium text-muted transition-colors hover:text-btc">
             All episodes
           </Link>
-          <Link href="/news" className="font-medium text-gray-400 transition-colors hover:text-cyan-300">
+          <Link href="/news" className="font-medium text-muted transition-colors hover:text-btc">
             Moon Boys News
           </Link>
         </div>

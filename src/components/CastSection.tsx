@@ -3,7 +3,7 @@ import { EpisodeThumbnail } from "@/components/EpisodeThumbnail";
 import { HOSTS, GUESTS, Person } from "@/lib/cast";
 
 /** One treatment for every @handle on hosts and notable guests. */
-const HANDLE_CLASS = "text-xs text-cyan-300";
+const HANDLE_CLASS = "text-xs text-btc";
 
 function initials(name: string) {
   return name
@@ -20,13 +20,13 @@ function PersonAvatar({ p, size = "lg" }: { p: Person; size?: "sm" | "md" | "lg"
   const sizes = size === "lg" ? "80px" : size === "md" ? "64px" : "56px";
   return (
     <div
-      className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-blue-500/30 to-cyan-500/30 border border-blue-500/30 flex items-center justify-center shrink-0`}
+      className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-btc/25 to-em/20 border border-btc/30 flex items-center justify-center shrink-0`}
     >
       {p.photo ? (
         <Image src={p.photo} alt={p.name} fill className="object-cover" sizes={sizes} />
       ) : (
         <span
-          className={`${text} font-bold bg-gradient-to-br from-blue-200 to-cyan-200 bg-clip-text text-transparent`}
+          className={`${text} font-bold bg-gradient-to-br from-btc-hover to-btc bg-clip-text text-transparent`}
         >
           {initials(p.name)}
         </span>
@@ -49,14 +49,14 @@ function HostCard({ p }: { p: Person }) {
   const href = profileHref(p);
   const subtitle = subtitleFor(p);
   const className =
-    "group flex h-full w-full flex-col items-center gap-3 rounded-xl border border-blue-500/20 bg-[#0f1729]/60 p-4 text-center transition-colors hover:border-cyan-400/50 hover:bg-[#0f1729] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300";
+    "group flex h-full w-full flex-col items-center gap-3 rounded-xl border border-line bg-surface p-4 text-center transition-colors hover:border-btc/55 hover:bg-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc";
   const body = (
     <>
       <PersonAvatar p={p} size="lg" />
       <div>
-        <p className="text-sm font-semibold text-white">{p.name}</p>
+        <p className="text-sm font-semibold text-foreground">{p.name}</p>
         {subtitle ? (
-          <p className={`mt-0.5 ${p.handle ? HANDLE_CLASS : "text-xs text-gray-400"}`}>{subtitle}</p>
+          <p className={`mt-0.5 ${p.handle ? HANDLE_CLASS : "text-xs text-muted"}`}>{subtitle}</p>
         ) : null}
       </div>
     </>
@@ -75,9 +75,9 @@ function GuestCard({ p }: { p: Person }) {
   const href = profileHref(p);
   const subtitle = subtitleFor(p);
   return (
-    <article className="flex flex-col rounded-xl border border-blue-500/25 bg-[#0f1729]/60 overflow-hidden">
+    <article className="flex flex-col rounded-xl border border-line bg-surface overflow-hidden">
       {p.episodeId ? (
-        <div className="relative aspect-video w-full bg-[#0f1729]">
+        <div className="relative aspect-video w-full bg-background">
           <iframe
             src={`https://www.youtube.com/embed/${p.episodeId}?rel=0`}
             title={`${p.name} on Moon Boys Podcast`}
@@ -88,7 +88,7 @@ function GuestCard({ p }: { p: Person }) {
           />
         </div>
       ) : (
-        <div className="relative aspect-video w-full bg-[#0f1729] flex flex-col items-center justify-center gap-2 text-blue-300/40">
+        <div className="relative aspect-video w-full bg-background flex flex-col items-center justify-center gap-2 text-faint">
           <span className="text-4xl">🎙</span>
           <span className="text-xs uppercase tracking-widest">Episode coming soon</span>
         </div>
@@ -96,22 +96,22 @@ function GuestCard({ p }: { p: Person }) {
       <div className="p-4 flex items-center gap-3">
         <PersonAvatar p={p} size="sm" />
         <div className="flex-1 min-w-0">
-          <p className="font-semibold text-white text-sm truncate">{p.name}</p>
+          <p className="font-semibold text-foreground text-sm truncate">{p.name}</p>
           {subtitle &&
             (href ? (
               <a
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${p.handle ? HANDLE_CLASS : "text-xs text-gray-400"} block truncate`}
+                className={`${p.handle ? HANDLE_CLASS : "text-xs text-muted"} block truncate`}
               >
                 {subtitle}
               </a>
             ) : (
-              <p className={`${p.handle ? HANDLE_CLASS : "text-xs text-gray-400"} truncate`}>{subtitle}</p>
+              <p className={`${p.handle ? HANDLE_CLASS : "text-xs text-muted"} truncate`}>{subtitle}</p>
             ))}
           {p.episodeTitle && (
-            <p className="text-gray-500 text-xs mt-0.5 truncate">{p.episodeTitle}</p>
+            <p className="text-faint text-xs mt-0.5 truncate">{p.episodeTitle}</p>
           )}
         </div>
       </div>
@@ -124,13 +124,13 @@ export function HostsSection() {
     <section
       id="hosts"
       aria-labelledby="hosts-heading"
-      className="mt-14 scroll-mt-24 border-t border-blue-500/10 pt-14"
+      className="mt-14 scroll-mt-24 border-t border-line pt-14"
     >
       <div className="mb-10 text-center">
         <h2 id="hosts-heading" className="mb-3 text-3xl font-bold md:text-4xl">
-          The <span className="text-blue-300">Hosts</span>
+          The <span className="text-btc">Hosts</span>
         </h2>
-        <p className="mx-auto max-w-xl text-sm text-gray-400">
+        <p className="mx-auto max-w-xl text-sm text-muted">
           The voices behind Moon Boys.
         </p>
       </div>
@@ -159,7 +159,7 @@ function episodePoster(id: string) {
 export function NotableGuestChips() {
   return (
     <div className="mt-12">
-      <p className="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-400">
+      <p className="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
         Notable guests
       </p>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -171,18 +171,18 @@ export function NotableGuestChips() {
             : `${person.name} on Moon Boys Podcast`;
           return (
             <li key={person.name} className="min-w-0">
-              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-blue-500/25 bg-[#0f1729]/60">
+              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface">
                 {watch && person.episodeId ? (
                   <a
                     href={watch}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Watch ${episodeLabel}`}
-                    className="group relative aspect-video w-full overflow-hidden border-b border-blue-500/15 bg-[#0f1729]"
+                    className="group relative aspect-video w-full overflow-hidden border-b border-line bg-background"
                   >
                     <EpisodeThumbnail videoId={person.episodeId} src={episodePoster(person.episodeId)} />
                     <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0a0e1a]/75 text-cyan-300 ring-1 ring-cyan-300/50 transition-colors group-hover:bg-blue-500 group-hover:text-white group-hover:ring-blue-300">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-background/75 text-btc ring-1 ring-btc/50 transition-colors group-hover:bg-btc group-hover:text-background group-hover:ring-btc-hover">
                         <svg
                           viewBox="0 0 24 24"
                           className="h-5 w-5 translate-x-px"
@@ -195,7 +195,7 @@ export function NotableGuestChips() {
                     </span>
                   </a>
                 ) : (
-                  <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 border-b border-blue-500/15 bg-[#0f1729] text-blue-300/40">
+                  <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 border-b border-line bg-background text-faint">
                     <span className="text-3xl" aria-hidden="true">
                       🎙
                     </span>
@@ -208,11 +208,11 @@ export function NotableGuestChips() {
                       href={profile}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-w-0 items-center gap-3.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                      className="flex min-w-0 items-center gap-3.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc"
                     >
                       <PersonAvatar p={person} size="md" />
                       <span className="min-w-0">
-                        <span className="block truncate text-sm font-semibold text-white">{person.name}</span>
+                        <span className="block truncate text-sm font-semibold text-foreground">{person.name}</span>
                         {person.handle ? (
                           <span className={`mt-0.5 block truncate ${HANDLE_CLASS}`}>{`@${person.handle}`}</span>
                         ) : null}
@@ -222,7 +222,7 @@ export function NotableGuestChips() {
                     <div className="flex min-w-0 items-center gap-3.5">
                       <PersonAvatar p={person} size="md" />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-white">{person.name}</p>
+                        <p className="truncate text-sm font-semibold text-foreground">{person.name}</p>
                         {person.handle ? (
                           <p className={`mt-0.5 truncate ${HANDLE_CLASS}`}>{`@${person.handle}`}</p>
                         ) : null}
@@ -243,13 +243,13 @@ export function GuestsSection() {
   return (
     <section
       id="guests"
-      className="px-6 py-16 max-w-6xl mx-auto w-full border-t border-blue-500/10"
+      className="px-6 py-16 max-w-6xl mx-auto w-full border-t border-line"
     >
       <div className="text-center mb-10">
         <h2 className="text-3xl md:text-4xl font-bold mb-3">
-          Notable <span className="text-cyan-300">Guests</span>
+          Notable <span className="text-btc">Guests</span>
         </h2>
-        <p className="text-gray-400 text-sm max-w-xl mx-auto">
+        <p className="text-muted text-sm max-w-xl mx-auto">
           Friends and traders who&apos;ve come on the show — watch their episodes below.
         </p>
       </div>

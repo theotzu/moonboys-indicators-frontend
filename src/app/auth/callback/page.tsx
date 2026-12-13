@@ -63,14 +63,14 @@ export default function AuthCallbackPage() {
     <div className="flex min-h-[calc(100dvh-72px)] flex-col items-center justify-center px-6 text-center">
       {error ? (
         <>
-          <h1 className="text-xl font-semibold tracking-tight text-white">Sign-in didn&apos;t complete</h1>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-gray-400" role="alert">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">Sign-in didn&apos;t complete</h1>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted" role="alert">
             {error}
           </p>
           <button
             type="button"
             onClick={() => void tryAgain()}
-            className="mt-6 inline-flex items-center rounded-full border border-cyan-400/40 px-4 py-2 text-sm font-medium text-cyan-200 transition-colors hover:bg-cyan-400/10"
+            className="mt-6 inline-flex items-center rounded-full border border-btc/50 px-4 py-2 text-sm font-medium text-btc transition-colors hover:bg-btc/10"
           >
             Try again
           </button>
@@ -78,11 +78,11 @@ export default function AuthCallbackPage() {
       ) : (
         <>
           <span
-            className="mb-5 h-8 w-8 animate-spin rounded-full border-2 border-cyan-300/25 border-t-cyan-300 motion-reduce:animate-none"
+            className="mb-5 h-8 w-8 animate-spin rounded-full border-2 border-btc/25 border-t-btc motion-reduce:animate-none"
             aria-hidden="true"
           />
-          <h1 className="text-xl font-semibold tracking-tight text-white">Signing you in</h1>
-          <p className="mt-3 text-sm text-gray-400">Returning you to Moon Boys.</p>
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">Signing you in</h1>
+          <p className="mt-3 text-sm text-muted">Returning you to Moon Boys.</p>
         </>
       )}
     </div>
