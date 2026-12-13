@@ -32,17 +32,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (!user) return;
+    if (window.location.pathname.startsWith("/auth/return")) return;
+    sessionStorage.removeItem(AUTH_RETURN_KEY);
+  }, [user]);
+
   const signInWithGoogle = useCallback(async () => {
     const supabase = getSupabaseBrowserClient();
     const path = window.location.pathname;
-    const returnTo = path.startsWith("/auth/callback")
-      ? "/desk"
-      : `${path}${window.location.search}`;
+    const params = new URLSearchParams(window.location.search);
+    params.delete("auth_error");
+    const search = params.toString();
+    const returnTo = path.startsWith("/auth/") ? "/desk" : `${path}${search ? `?${search}` : ""}`;
     sessionStorage.setItem(AUTH_RETURN_KEY, returnTo);
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(returnTo)}`,
       },
     });
     if (error) throw new Error(error.message);
