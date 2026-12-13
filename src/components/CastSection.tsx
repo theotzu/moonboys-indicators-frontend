@@ -45,17 +45,6 @@ function profileHref(p: Person) {
   return p.href ?? (p.handle ? `https://x.com/${p.handle}` : undefined);
 }
 
-function profileAriaLabel(p: Person): string | undefined {
-  if (!p.href) return undefined;
-  try {
-    const host = new URL(p.href).hostname.replace(/^www\./, "");
-    if (host === "instagram.com") return `${p.name} on Instagram`;
-  } catch {
-    return undefined;
-  }
-  return undefined;
-}
-
 function HostCard({ p }: { p: Person }) {
   const href = profileHref(p);
   const subtitle = subtitleFor(p);
@@ -173,7 +162,7 @@ export function NotableGuestChips() {
       <p className="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
         Notable guests
       </p>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {GUESTS.map((person) => {
           const profile = profileHref(person);
           const watch = person.episodeId ? episodeWatchUrl(person.episodeId) : undefined;
@@ -219,7 +208,6 @@ export function NotableGuestChips() {
                       href={profile}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={profileAriaLabel(person)}
                       className="flex min-w-0 items-center gap-3.5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc"
                     >
                       <PersonAvatar p={person} size="md" />
@@ -265,7 +253,7 @@ export function GuestsSection() {
           Friends and traders who&apos;ve come on the show — watch their episodes below.
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {GUESTS.map((g) => (
           <GuestCard key={g.name} p={g} />
         ))}

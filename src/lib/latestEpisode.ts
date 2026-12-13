@@ -53,21 +53,27 @@ interface Candidate {
   ageLabel: string | null;
 }
 
-// Homepage episode art that shows RomReactor. Checked against the thumbnails
-// themselves (hq720 / maxres), not the titles. The podcast index is unchanged.
-const ROM_THUMBNAIL_IDS = new Set([
-  "5yqh6216uh0",
-  "O14lP_RYPlQ",
-  "_wcicmF7DjY",
-  "ysR1Es2t4Fc",
-  "S_UrbR1dsIk",
-  "gBQfVg_6haU",
-  "l6IwDdPOFQE",
-  "bEh5uyno4v4",
-  "jV4p65hn9UY",
-  "WinkU9L-64s",
-  "kd2S85ATCDM",
-]);
+// Homepage Episodes row, newest first. The podcast index still uses the live feed.
+const HOME_LINEUP: Draft[] = [
+  {
+    id: "pB2zQ8JsUgM",
+    title: "Bitcoin Dominance Breaking | Altseason Incoming?",
+    published: "2026-08-02T22:30:29+00:00",
+    publishedLabel: null,
+  },
+  {
+    id: "jmoFKHzbG9w",
+    title: "Bitcoin Just Hit $65K | Here's What's Actually Happening",
+    published: "2026-07-26T23:30:02+00:00",
+    publishedLabel: null,
+  },
+  {
+    id: "3YesXDpJ-Z0",
+    title: "Bitcoin Cracks $65K Amid Iran Fallout | What Happens Next?",
+    published: "2026-07-20T04:00:34+00:00",
+    publishedLabel: null,
+  },
+];
 
 const FLOOR: Draft = {
   id: "O14lP_RYPlQ",
@@ -401,45 +407,15 @@ async function loadEpisodes(limit: number): Promise<LatestEpisodesResult> {
   };
 }
 
-function withoutRomThumbnails(episodes: Episode[]): Episode[] {
-  return episodes.filter((episode) => !ROM_THUMBNAIL_IDS.has(episode.id));
-}
-
 export async function getLatestEpisodes(): Promise<LatestEpisodesResult> {
   const primary = await loadEpisodes(HOME_CANDIDATE_LIMIT);
-  const picked = withoutRomThumbnails(primary.episodes);
-  if (picked.length >= HOME_EPISODE_LIMIT) {
-    return {
-      episodes: picked.slice(0, HOME_EPISODE_LIMIT),
-      stale: primary.stale,
-    };
-  }
-
-  const seen = new Set(primary.episodes.map((episode) => episode.id));
-  try {
-    const streams = await fromBrowse(
-      `https://www.youtube.com/@${CHANNEL_HANDLE}/streams`,
-      20,
-    );
-    if (streams) {
-      for (const episode of withoutRomThumbnails(toEpisodes(streams))) {
-        if (seen.has(episode.id)) continue;
-        seen.add(episode.id);
-        picked.push(episode);
-        if (picked.length >= HOME_EPISODE_LIMIT) break;
-      }
-    }
-  } catch (err) {
-    console.error("[latestEpisode] home thumbnail backfill failed", err);
-  }
-
-  if (picked.length > 0) {
-    return {
-      episodes: picked.slice(0, HOME_EPISODE_LIMIT),
-      stale: primary.stale,
-    };
-  }
-  return primary;
+  const byId = new Map(primary.episodes.map((episode) => [episode.id, episode]));
+  const fallbacks = new Map(toEpisodes(HOME_LINEUP).map((episode) => [episode.id, episode]));
+  const episodes = HOME_LINEUP.map(
+    (draft) => byId.get(draft.id) ?? fallbacks.get(draft.id)!,
+  );
+  const missing = HOME_LINEUP.some((draft) => !byId.has(draft.id));
+  return { episodes, stale: primary.stale && missing };
 }
 
 /** Episodes for the podcast index, episode pages, and the sitemap. */
