@@ -180,7 +180,10 @@ export function NotableGuestChips() {
                     aria-label={`Watch ${episodeLabel}`}
                     className="group relative aspect-video w-full overflow-hidden border-b border-line bg-background"
                   >
-                    <EpisodeThumbnail videoId={person.episodeId} src={episodePoster(person.episodeId)} />
+                    <EpisodeThumbnail
+                      videoId={person.episodeId}
+                      src={person.episodePoster ?? episodePoster(person.episodeId)}
+                    />
                     <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
                       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-background/75 text-btc ring-1 ring-btc/50 transition-colors group-hover:bg-btc group-hover:text-background group-hover:ring-btc-hover">
                         <svg
