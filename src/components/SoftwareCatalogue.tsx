@@ -29,7 +29,6 @@ function indicator(id: string) {
 }
 
 const line = indicator("moon-boys-line");
-const positionDesk = tool("position-desk");
 const countdown = tool("stream-countdown");
 const iconPack = tool("folder-emoji-icon-pack");
 
@@ -81,19 +80,10 @@ const MARKET: StoreProduct[] = [
   {
     id: "portfolio",
     title: "Moon Boys Portfolio",
-    description: "Crypto, stocks, and on-chain holdings in USD or CAD.",
+    description: "Holdings + leverage trades, liquidation and ROE tracking.",
     href: "/portfolio",
     external: false,
     views: PORTFOLIO_VIEWS,
-  },
-  {
-    id: positionDesk.id,
-    title: positionDesk.label,
-    description: "Spot and leverage trades marked against live prices.",
-    href: positionDesk.href,
-    external: true,
-    image: positionDesk.image,
-    imageAlt: positionDesk.imageAlt,
   },
 ];
 
@@ -161,7 +151,7 @@ function CardCopy({ product }: { product: StoreProduct }) {
           Free
         </span>
       </div>
-      <p className="line-clamp-1 text-xs leading-relaxed text-muted">{product.description}</p>
+      <p className="line-clamp-2 text-xs leading-relaxed text-muted">{product.description}</p>
     </div>
   );
 }
