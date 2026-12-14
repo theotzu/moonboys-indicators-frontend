@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { DISCORD_BRIEF_LIMIT, discordBrief } from "../src/lib/newsPresent.ts";
+import { DISCORD_BRIEF_LIMIT, discordBrief, escapeDiscordMarkdown } from "../src/lib/newsPresent.ts";
 
 /** Discord's non-Nitro message limit. A longer paste becomes message.txt. */
 const PASTE_LIMIT = 2000;
@@ -46,12 +46,12 @@ function summariesAvailable(issue) {
 function keptPrefix(issue, text) {
   let kept = 0;
   for (const item of issue.items ?? []) {
-    if (!text.includes(`**${item.headline}**`)) break;
+    if (!text.includes(`**${escapeDiscordMarkdown(item.headline)}**`)) break;
     kept += 1;
   }
   for (const item of (issue.items ?? []).slice(kept)) {
     assert.equal(
-      text.includes(`**${item.headline}**`),
+      text.includes(`**${escapeDiscordMarkdown(item.headline)}**`),
       false,
       `${item.headline} was kept out of order`,
     );
@@ -226,6 +226,98 @@ test("stories are dropped from the end when titles and links alone do not fit", 
   assert.equal(text.includes("**Story 30 stays whole**"), false);
   assert.equal(text.includes("This summary"), false);
   assert.equal(text.includes("…"), false);
+});
+
+test("escapeDiscordMarkdown escapes Discord markdown characters", () => {
+  const specials = "\\*_~`|>[]";
+  assert.equal(
+    escapeDiscordMarkdown(`hi ${specials} there`),
+    `hi ${[...specials].map((char) => `\\${char}`).join("")} there`,
+  );
+  assert.equal(escapeDiscordMarkdown("plain words"), "plain words");
+});
+
+test("handles with __, *, and ~~ are escaped and their urls are not", () => {
+  const underline = "https://x.com/Alexis__Ouellet/status/2132166554980618595";
+  const star = "https://x.com/news*desk/status/1";
+  const strike = "https://x.com/news~~desk/status/2";
+  const text = discordBrief({
+    date: "2026-12-14",
+    title: "Open_close *stars*",
+    editionLabel: "Daily_Edition",
+    items: [
+      {
+        emoji: "📉",
+        headline:
+          "Leaked financials show OpenAI trailed Q4 revenue targets, missing a business product goal by 42%",
+        source: "@Alexis__Ouellet",
+        url: underline,
+      },
+      {
+        emoji: "🪙",
+        headline: "BTC_USD *rips*",
+        source: "@news*desk",
+        url: star,
+      },
+      {
+        emoji: "📈",
+        headline: "Range stays whole",
+        body: "range_bound ~~soft~~",
+        source: "@news~~desk",
+        url: strike,
+      },
+    ],
+  });
+
+  assert.ok(text.length <= DISCORD_BRIEF_LIMIT, `${text.length} exceeds ${DISCORD_BRIEF_LIMIT}`);
+  assert.equal(
+    text.includes(
+      "📉 **Leaked financials show OpenAI trailed Q4 revenue targets, missing a business product goal by 42%** — [@Alexis\\_\\_Ouellet](<https://x.com/Alexis__Ouellet/status/2132166554980618595>)",
+    ),
+    true,
+  );
+  assert.equal(
+    text.includes("🪙 **BTC\\_USD \\*rips\\*** — [@news\\*desk](<https://x.com/news*desk/status/1>)"),
+    true,
+  );
+  assert.equal(
+    text.includes(
+      "📈 **Range stays whole** — range\\_bound \\~\\~soft\\~\\~ — [@news\\~\\~desk](<https://x.com/news~~desk/status/2>)",
+    ),
+    true,
+  );
+  assert.equal(text.includes("_Open\\_close \\*stars\\*_"), true);
+  assert.equal(text.includes("**Monday, December 14, 2026 — Daily\\_Edition**"), true);
+  for (const url of [underline, star, strike]) {
+    assert.equal(text.includes(`(<${url}>)`), true);
+    assert.equal(text.includes(`(<${url.replaceAll("_", "\\_").replaceAll("*", "\\*").replaceAll("~", "\\~")}>)`), false);
+  }
+});
+
+test("escape characters count toward the 1950 limit", () => {
+  const summary = Array.from({ length: 400 }, () => "aa_bb").join(" ");
+  const text = discordBrief({
+    date: "2026-12-14",
+    title: "Limit_check",
+    items: [
+      {
+        emoji: "📉",
+        headline: "Open_story",
+        body: summary,
+        source: "@Alexis__Ouellet",
+        url: "https://x.com/Alexis__Ouellet/status/2132166554980618595",
+      },
+    ],
+  });
+
+  assert.ok(text.length <= DISCORD_BRIEF_LIMIT, `${text.length} exceeds ${DISCORD_BRIEF_LIMIT}`);
+  assert.match(text, /aa\\_bb/);
+  assert.equal(text.includes("aa_bb"), false);
+  assert.equal(
+    text.includes("(<https://x.com/Alexis__Ouellet/status/2132166554980618595>)"),
+    true,
+  );
+  assert.equal(text.includes("(<https://x.com/Alexis\\_\\_Ouellet/"), false);
 });
 
 test("a title that cannot fit is omitted whole", () => {
