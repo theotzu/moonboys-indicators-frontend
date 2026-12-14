@@ -38,9 +38,9 @@ export default function PortfolioPage() {
         ])}
       />
       <EmbeddedTool name="Moon Boys Portfolio" src="https://moon-boys-portfolio.vercel.app" />
-      <section className="mx-auto w-full max-w-3xl px-6 py-16">
-        <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">What Portfolio tracks</h2>
-        <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted md:text-base">
+      <section className="mx-auto w-full max-w-3xl px-6 pt-12 pb-8 md:pt-16">
+        <h2 className="text-lg font-semibold tracking-tight text-muted">What Portfolio tracks</h2>
+        <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted">
           <p>
             Moon Boys Portfolio is a free tracker for crypto, stocks, and on-chain holdings, plus
             leverage trades with liquidation and ROE. Totals can be shown in USD or CAD. Positions
@@ -74,6 +74,16 @@ export default function PortfolioPage() {
             latest edition sits one click away from the holdings above.
           </p>
         </div>
+      </section>
+      <section className="mx-auto w-full max-w-3xl px-6 pb-12" aria-labelledby="portfolio-disclaimer">
+        <h2 id="portfolio-disclaimer" className="text-sm font-semibold tracking-tight text-muted">
+          Disclaimer
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          Prices come from public markets and can be delayed or wrong. Moon Boys Portfolio does not
+          send orders and is not financial advice. Holdings stay in the browser unless you choose
+          Google sign-in.
+        </p>
       </section>
       <SiteFooter />
     </>
