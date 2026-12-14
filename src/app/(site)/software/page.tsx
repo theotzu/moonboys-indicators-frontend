@@ -10,7 +10,7 @@ import { breadcrumbLd, collectionLd, graphLd } from "@/lib/schema";
 
 const title = "Free Crypto Software & Tools | Moon Boys";
 const description =
-  "Free Moon Boys tools: Desk, Portfolio, Moon Boys Line, Stream Countdown, and the Folder Emoji Icon Pack.";
+  "Free Moon Boys tools: Desk, Portfolio, Position Desk, Moon Boys Line, Stream Countdown, and the Folder Emoji Icon Pack.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -34,6 +34,7 @@ function indicator(id: string) {
   return match;
 }
 
+const positionDesk = tool("position-desk");
 const countdown = tool("stream-countdown");
 const iconPack = tool("folder-emoji-icon-pack");
 const line = indicator("moon-boys-line");
@@ -67,6 +68,14 @@ const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
         external: false,
         image: "/previews/portfolio-overview.webp",
         imageAlt: "Moon Boys Portfolio overview with holdings and allocation",
+      },
+      {
+        title: positionDesk.label,
+        description: "Spot and leverage trades marked against live prices.",
+        href: "/position-desk",
+        external: false,
+        image: positionDesk.image,
+        imageAlt: positionDesk.imageAlt,
       },
     ],
   },
@@ -129,8 +138,9 @@ export default function SoftwarePage() {
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">Software</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
           Moon Boys software is free. The show gives away a macro desk, a portfolio tracker
-          with leverage trades, a TradingView trend script, a stream countdown, and a Windows
-          folder icon pack. The web tools run in the browser. Nothing on this page is paid.
+          with leverage trades, Position Desk, a TradingView trend script, a stream countdown,
+          and a Windows folder icon pack. The web tools run in the browser. Nothing on this page
+          is paid.
         </p>
         <div className="mt-10 flex flex-col gap-10">
           {GROUPS.map((group) => (
