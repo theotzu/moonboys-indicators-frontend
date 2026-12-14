@@ -62,15 +62,15 @@ const HOME_LINEUP: Draft[] = [
     publishedLabel: null,
   },
   {
-    id: "jmoFKHzbG9w",
-    title: "Bitcoin Just Hit $65K | Here's What's Actually Happening",
-    published: "2026-07-26T23:30:02+00:00",
+    id: "N7vO3aew3kM",
+    title: "Moon Boys Podcast: ThorChain vs NEAR, Stablecoin Wars & When Banks Finally Break",
+    published: "2025-11-16T00:00:00+00:00",
     publishedLabel: null,
   },
   {
-    id: "5hUWsLBbbTw",
-    title: "RaveDAO takes over the Blockchain!  Could this be the next big thing",
-    published: "2026-04-13T00:00:00+00:00",
+    id: "hk58XfZ0I74",
+    title: "Hedged & Hungry: Zcash vs BTC, HYPE LPs, ETH Phone (Degen One), and \u201cIs Altseason Next?\u201d",
+    published: "2025-11-03T00:00:00+00:00",
     publishedLabel: null,
   },
 ];
