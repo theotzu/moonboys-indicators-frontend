@@ -17,9 +17,6 @@ export async function LatestEpisodes() {
         <h2 className="text-3xl md:text-4xl font-bold mb-3">
           Episodes
         </h2>
-        <p className="text-muted text-sm max-w-xl mx-auto">
-          The podcast archive. Recent episodes from the Moon Boys show.
-        </p>
       </div>
 
       {stale && (
