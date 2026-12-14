@@ -55,23 +55,35 @@ function isWindowSource(source: MessageEventSource | null): source is Window {
   return !!source && "closed" in source;
 }
 
-const DESK_ORIGIN = "https://moon-boys-desk.vercel.app";
-
 /** Ignore 1–4px iframe jitter. Only commit height moves of 8px or more. */
 const HEIGHT_DELTA_PX = 8;
 
-function deskFrameHeight(value: unknown): number | null {
+const HEIGHT_MESSAGE_TYPES = new Set(["moonboys-desk-height", "moonboys-embed-height"]);
+
+/**
+ * Document height of embeds that do not post one.
+ * Wide is above 900px, mid is 601–900px, narrow is 600px and under.
+ * Each figure is the measured in-flow height of that app's default view,
+ * plus room for a few more table rows, so the frame does not scroll inside.
+ */
+const EMBED_FLOORS: Record<string, { wide: number; mid?: number; narrow?: number }> = {
+  "https://moon-boys-portfolio.vercel.app": { wide: 2000, mid: 2600, narrow: 3200 },
+  "https://position-desk.vercel.app": { wide: 1040, narrow: 1600 },
+};
+
+function embedFrameHeight(value: unknown): number | null {
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
-  return Math.max(700, Math.min(20000, Math.ceil(value)));
+  return Math.max(700, Math.min(40000, Math.ceil(value)));
 }
 
 export function EmbeddedTool({
   name,
   src,
-  syncHeight = false,
+  syncHeight = true,
 }: {
   name: string;
   src: string;
+  /** Apply a document-height message from the embed. Defaults on. */
   syncHeight?: boolean;
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -113,10 +125,10 @@ export function EmbeddedTool({
     const onMessage = (event: MessageEvent) => {
       if (!isEmbedOrigin(event.origin)) return;
       const type = messageType(event.data);
-      if (type === "moonboys-desk-height" && syncHeight && event.origin === DESK_ORIGIN && event.origin === targetOrigin) {
+      if (type && HEIGHT_MESSAGE_TYPES.has(type) && syncHeight && event.origin === targetOrigin) {
         const frame = iframeRef.current?.contentWindow;
         if (!frame || event.source !== frame) return;
-        const height = deskFrameHeight((event.data as { height?: unknown }).height);
+        const height = embedFrameHeight((event.data as { height?: unknown }).height);
         if (height !== null) {
           setFrameHeight((current) => {
             if (current !== null && Math.abs(height - current) < HEIGHT_DELTA_PX) return current;
@@ -151,14 +163,11 @@ export function EmbeddedTool({
     ? "translate-y-0 opacity-100"
     : "translate-y-2 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100";
 
+  const floor = targetOrigin ? EMBED_FLOORS[targetOrigin] : undefined;
+  const measured = syncHeight && frameHeight ? frameHeight : null;
+
   return (
-    <div
-      className={
-        syncHeight
-          ? "min-h-[calc(100dvh-72px)] bg-black"
-          : "h-[calc(100dvh-72px)] bg-black"
-      }
-    >
+    <div className="bg-black">
       <h1 className="sr-only">{name}</h1>
       <iframe
         ref={iframeRef}
@@ -169,16 +178,15 @@ export function EmbeddedTool({
           setFrameReady(true);
         }}
         allow="clipboard-write; clipboard-read"
-        style={
-          syncHeight && frameHeight
-            ? { height: `${frameHeight}px`, backgroundColor: "#000000", colorScheme: "dark" }
-            : { backgroundColor: "#000000", colorScheme: "dark" }
-        }
-        className={
-          syncHeight
-            ? `embed-enter block min-h-[calc(100dvh-72px)] w-full border-0 bg-black ${frameMotion}`
-            : `embed-enter block h-full w-full border-0 bg-black ${frameMotion}`
-        }
+        style={{
+          backgroundColor: "#000000",
+          colorScheme: "dark",
+          ["--embed-min" as string]: floor ? `${floor.wide}px` : "0px",
+          ["--embed-mid" as string]: floor?.mid ? `${floor.mid}px` : undefined,
+          ["--embed-narrow" as string]: floor?.narrow ? `${floor.narrow}px` : undefined,
+          ["--embed-measured" as string]: measured ? `${measured}px` : undefined,
+        }}
+        className={`embed-enter embed-frame block w-full border-0 bg-black ${measured ? "is-measured" : ""} ${frameMotion}`}
       />
     </div>
   );

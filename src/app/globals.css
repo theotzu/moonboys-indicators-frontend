@@ -61,8 +61,34 @@ body {
   color: #ffffff;
 }
 
-/* Desk and Portfolio embeds fade up once. Height is not transitioned, so
-   live resize messages cannot fight the entrance. */
+/* Desk, Portfolio, and Position Desk. The frame is at least the viewport
+   under the 72px header. Embeds that do not post a height use --embed-min
+   (and the mid/narrow floors). A posted height replaces that floor.
+   Height is not transitioned, so live resize messages cannot fight the entrance. */
+.embed-frame {
+  min-height: max(calc(100dvh - 72px), var(--embed-min, 0px));
+  height: max(calc(100dvh - 72px), var(--embed-min, 0px));
+}
+
+@media (max-width: 900px) {
+  .embed-frame {
+    min-height: max(calc(100dvh - 72px), var(--embed-mid, var(--embed-min, 0px)));
+    height: max(calc(100dvh - 72px), var(--embed-mid, var(--embed-min, 0px)));
+  }
+}
+
+@media (max-width: 600px) {
+  .embed-frame {
+    min-height: max(calc(100dvh - 72px), var(--embed-narrow, var(--embed-mid, var(--embed-min, 0px))));
+    height: max(calc(100dvh - 72px), var(--embed-narrow, var(--embed-mid, var(--embed-min, 0px))));
+  }
+}
+
+.embed-frame.is-measured {
+  height: var(--embed-measured);
+  min-height: var(--embed-measured);
+}
+
 .embed-enter {
   /* Tailwind translates via the translate property, not transform. */
   transition-property: opacity, translate;
