@@ -174,6 +174,18 @@ function oneLine(value: string): string {
   return value.replace(/\s+/g, " ").trim();
 }
 
+/**
+ * Backslash-escape Discord markdown in visible text. The characters are
+ * backslash, asterisk, underscore, tilde, backtick, pipe, greater-than, and
+ * square brackets. URLs are not passed through here, so a handle like
+ * @Alexis__Ouellet cannot open an underline that continues into the link.
+ */
+const DISCORD_MARKDOWN_RE = /[\\*_~`|>[\]]/g;
+
+export function escapeDiscordMarkdown(value: string): string {
+  return value.replace(DISCORD_MARKDOWN_RE, (char) => `\\${char}`);
+}
+
 /** Two or three lines of summary, or the top headlines when the summary is short. */
 export function editionPreview(issue: Pick<NewsIssue, "summary" | "items">): string {
   const summary = issue.summary?.trim() ?? "";
@@ -192,9 +204,12 @@ export function storyCountLabel(count: number): string {
   return count === 1 ? "1 story" : `${count} stories`;
 }
 
-/** Masked Discord link. Angle brackets suppress the embed. */
+/**
+ * Masked Discord link. Angle brackets keep the URL out of markdown and
+ * suppress the embed. Only the label is escaped.
+ */
 function maskedDiscordLink(label: string, url: string): string {
-  const text = label.trim() || "Source";
+  const text = escapeDiscordMarkdown(label.trim() || "Source");
   return `[${text}](<${url.trim()}>)`;
 }
 
@@ -212,7 +227,7 @@ function discordCitation(item: NewsItem): string {
   const source = item.source?.trim() || item.authorHandle?.trim();
   const url = item.url?.trim();
   if (url) return maskedDiscordLink(source || "Source", url);
-  return source ?? "";
+  return source ? escapeDiscordMarkdown(source) : "";
 }
 
 /** One paste, under Discord's 2,000-character limit, with a little headroom. */
@@ -237,8 +252,8 @@ function composeDiscordStory(emoji: string, headline: string, body: string, cita
 function storyParts(item: NewsItem): DiscordStory {
   return {
     emoji: item.emoji?.trim() || TOPIC_EMOJI[newsItemTopic(item)],
-    headline: oneLine(stripLeadingEmoji(item.headline)),
-    body: item.body ? oneLine(stripLeadingEmoji(item.body)) : "",
+    headline: escapeDiscordMarkdown(oneLine(stripLeadingEmoji(item.headline))),
+    body: item.body ? escapeDiscordMarkdown(oneLine(stripLeadingEmoji(item.body))) : "",
     citation: discordCitation(item),
   };
 }
@@ -267,8 +282,8 @@ function trimSummary(value: string, max: number): string {
 function discordHeader(issue: NewsIssue): string {
   const label = editionLabelFor(issue);
   const when = formatNewsDate(issue.date);
-  const stamp = label ? `${when} — ${label}` : when;
-  const title = oneLine(stripLeadingEmoji(issue.title));
+  const stamp = label ? `${when} — ${escapeDiscordMarkdown(label)}` : when;
+  const title = escapeDiscordMarkdown(oneLine(stripLeadingEmoji(issue.title)));
   const full = `**${stamp}**\n_${title}_`;
   if (full.length <= DISCORD_BRIEF_LIMIT) return full;
   const dated = `**${stamp}**`;
@@ -292,10 +307,11 @@ function storyLine(story: DiscordStory, summaryCap: number | null): string {
  * each story on its own block. No site branding and no bullet list, so
  * Discord keeps a full blank line between stories.
  *
- * Always one message of at most DISCORD_BRIEF_LIMIT characters. Summaries
- * are shortened evenly, on word boundaries, until it fits. If titles and
- * links alone still do not fit, summaries are dropped and stories are
- * removed from the end. Titles and links are never cut.
+ * Always one message of at most DISCORD_BRIEF_LIMIT characters, including
+ * the backslashes added by escapeDiscordMarkdown. Summaries are shortened
+ * evenly, on word boundaries, until it fits. If titles and links alone
+ * still do not fit, summaries are dropped and stories are removed from the
+ * end. Titles and links are never cut.
  */
 export function discordBrief(issue: NewsIssue): string {
   const header = discordHeader(issue);
