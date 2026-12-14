@@ -89,11 +89,16 @@ function assertSingleBrief(issue, text, label) {
   };
 }
 
-test("Dec 11 and Dec 12 briefs are one message within Discord's paste limit", (t) => {
-  for (const file of ["2026-12-11.json", "2026-12-12.json"]) {
+test("every archived edition brief is one message within Discord's paste limit", (t) => {
+  const files = fs
+    .readdirSync(NEWS_DIR)
+    .filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name))
+    .sort();
+  assert.ok(files.length > 0, "data/news should contain dated editions");
+  for (const file of files) {
     const issue = loadIssue(file);
     const text = discordBrief(issue);
-    const kept = assertSingleBrief(issue, text, issue.date);
+    const kept = assertSingleBrief(issue, text, `${file} (${issue.date})`);
     t.diagnostic(
       `${issue.date}: ${text.length} characters, ${kept.stories} of ${issue.items.length} stories, ${kept.summaries} of ${kept.summariesAvailable} summaries`,
     );

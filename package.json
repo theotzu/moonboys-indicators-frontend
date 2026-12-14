@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-news.mjs && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-discord-brief.mjs"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-discord-brief.mjs scripts/check-news-sources.mjs"
   },
   "dependencies": {
     "@rainbow-me/rainbowkit": "^2.2.10",
