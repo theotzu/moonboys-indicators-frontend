@@ -7,6 +7,7 @@ import { useAuth } from "@/components/AuthProvider";
 const EMBED_ORIGINS = [
   "https://moon-boys-desk.vercel.app",
   "https://moon-boys-portfolio.vercel.app",
+  "https://position-desk.vercel.app",
 ] as const;
 
 type EmbedOrigin = (typeof EMBED_ORIGINS)[number];

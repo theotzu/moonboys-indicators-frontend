@@ -29,6 +29,7 @@ function indicator(id: string) {
 }
 
 const line = indicator("moon-boys-line");
+const positionDesk = tool("position-desk");
 const countdown = tool("stream-countdown");
 const iconPack = tool("folder-emoji-icon-pack");
 
@@ -84,6 +85,15 @@ const MARKET: StoreProduct[] = [
     href: "/portfolio",
     external: false,
     views: PORTFOLIO_VIEWS,
+  },
+  {
+    id: positionDesk.id,
+    title: positionDesk.label,
+    description: "Spot and leverage trades marked against live prices.",
+    href: "/position-desk",
+    external: false,
+    image: positionDesk.image,
+    imageAlt: positionDesk.imageAlt,
   },
 ];
 
