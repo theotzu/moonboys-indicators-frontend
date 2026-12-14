@@ -68,9 +68,9 @@ const HOME_LINEUP: Draft[] = [
     publishedLabel: null,
   },
   {
-    id: "3YesXDpJ-Z0",
-    title: "Bitcoin Cracks $65K Amid Iran Fallout | What Happens Next?",
-    published: "2026-07-20T04:00:34+00:00",
+    id: "WE_Shqt9M9k",
+    title: "Cash, Gold, Bitcoin or ETFs? Free Advice Guy Breaks It Down",
+    published: "2026-06-29T03:00:31+00:00",
     publishedLabel: null,
   },
 ];
