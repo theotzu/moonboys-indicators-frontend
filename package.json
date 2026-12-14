@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-discord-brief.mjs"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test scripts/check-discord-brief.mjs scripts/check-zero-g-address.mjs"
   },
   "dependencies": {
     "@rainbow-me/rainbowkit": "^2.2.10",
