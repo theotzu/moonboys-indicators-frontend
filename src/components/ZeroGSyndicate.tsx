@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type TransitionEvent } from "react";
 
 // Original collection art. Files live in public/nft/zero-g/ZeroG_NNNN.png.
@@ -282,14 +283,22 @@ export function ZeroGSyndicate({ framed = false }: { framed?: boolean }) {
               with an expanded drop on the way.
             </p>
           </div>
-          <a
-            href={OPENSEA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-faint transition-colors hover:text-btc-hover"
-          >
-            View on OpenSea
-          </a>
+          <div className="flex flex-col items-start gap-2">
+            <Link
+              href="/zero-g-syndicate/whitelist"
+              className="text-sm font-semibold text-btc transition-colors hover:text-btc-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc"
+            >
+              Join the free-mint whitelist
+            </Link>
+            <a
+              href={OPENSEA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-faint transition-colors hover:text-btc-hover"
+            >
+              View on OpenSea
+            </a>
+          </div>
         </div>
       </div>
     </section>

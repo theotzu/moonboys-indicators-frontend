@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/podcast",
     "/icons",
     "/privacy",
+    "/zero-g-syndicate/whitelist",
   ];
 
   const pages: MetadataRoute.Sitemap = staticPaths.map((path) => ({
