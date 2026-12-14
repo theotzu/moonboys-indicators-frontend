@@ -28,90 +28,35 @@ async function writeClipboard(text: string) {
   if (!copied) throw new Error("copy failed");
 }
 
-function buttonClass(copied: boolean) {
-  return `inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal transition-colors ${
-    copied
-      ? "border-em/60 text-em"
-      : "border-line text-muted hover:border-btc/50 hover:text-btc-hover"
-  }`;
-}
-
-function partLabel(index: number, total: number, copied: boolean) {
-  if (copied) return "Copied!";
-  if (total === 1) return "Copy for Discord";
-  return `Copy part ${index + 1}/${total}`;
-}
-
-export function CopyForDiscordButton({ text }: { text: string | readonly string[] }) {
-  const parts = (Array.isArray(text) ? text : [text]).filter((part) => part.length > 0);
-  const [copied, setCopied] = useState<ReadonlySet<number>>(() => new Set());
-  const timers = useRef(new Map<number, number>());
+export function CopyForDiscordButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | null>(null);
 
   useEffect(() => {
-    const active = timers.current;
     return () => {
-      for (const timer of active.values()) window.clearTimeout(timer);
+      if (timer.current !== null) window.clearTimeout(timer.current);
     };
   }, []);
 
-  if (parts.length === 0) return null;
-
-  function markCopied(index: number) {
-    setCopied((prev) => {
-      const next = new Set(prev);
-      next.add(index);
-      return next;
-    });
-    const existing = timers.current.get(index);
-    if (existing !== undefined) window.clearTimeout(existing);
-    timers.current.set(
-      index,
-      window.setTimeout(() => {
-        timers.current.delete(index);
-        setCopied((prev) => {
-          if (!prev.has(index)) return prev;
-          const next = new Set(prev);
-          next.delete(index);
-          return next;
-        });
-      }, 2000),
-    );
-  }
-
-  function copyPart(index: number) {
-    const part = parts[index];
-    if (!part) return;
-    void writeClipboard(part)
-      .then(() => markCopied(index))
-      .catch(() => {
-        setCopied((prev) => {
-          if (!prev.has(index)) return prev;
-          const next = new Set(prev);
-          next.delete(index);
-          return next;
-        });
-      });
-  }
-
-  const buttons = parts.map((part, index) => {
-    const isCopied = copied.has(index);
-    return (
-      <button
-        key={`${index}-${part.length}`}
-        type="button"
-        onClick={() => copyPart(index)}
-        className={buttonClass(isCopied)}
-      >
-        <span aria-live="polite">{partLabel(index, parts.length, isCopied)}</span>
-      </button>
-    );
-  });
-
-  if (parts.length === 1) return buttons[0];
-
   return (
-    <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Copy for Discord">
-      {buttons}
-    </div>
+    <button
+      type="button"
+      onClick={() => {
+        void writeClipboard(text)
+          .then(() => {
+            setCopied(true);
+            if (timer.current !== null) window.clearTimeout(timer.current);
+            timer.current = window.setTimeout(() => setCopied(false), 2000);
+          })
+          .catch(() => setCopied(false));
+      }}
+      className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal transition-colors ${
+        copied
+          ? "border-em/60 text-em"
+          : "border-line text-muted hover:border-btc/50 hover:text-btc-hover"
+      }`}
+    >
+      <span aria-live="polite">{copied ? "Copied!" : "Copy for Discord"}</span>
+    </button>
   );
 }

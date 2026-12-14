@@ -215,45 +215,26 @@ function discordCitation(item: NewsItem): string {
   return source ?? "";
 }
 
-/** Discord turns a paste longer than 2,000 characters into a file. Stay under that. */
-export const DISCORD_BRIEF_LIMIT = 1900;
+/** One paste, under Discord's 2,000-character limit, with a little headroom. */
+export const DISCORD_BRIEF_LIMIT = 1950;
 
 const STORY_GAP = "\n\n";
 
-function truncateText(value: string, max: number): string {
-  const ellipsis = "…";
-  if (max <= 0) return "";
-  if (value.length <= max) return value;
-  if (max === 1) return ellipsis;
-  let end = max - ellipsis.length;
-  const tail = value.charCodeAt(end - 1);
-  if (tail >= 0xd800 && tail <= 0xdbff) end -= 1;
-  let slice = value.slice(0, Math.max(end, 0)).replace(/\s+$/u, "");
-  const space = slice.lastIndexOf(" ");
-  if (space >= Math.ceil(end * 0.6)) {
-    slice = slice.slice(0, space).replace(/\s+$/u, "");
-  }
-  return slice.length > 0 ? `${slice}${ellipsis}` : ellipsis;
-}
+type DiscordStory = {
+  emoji: string;
+  headline: string;
+  body: string;
+  citation: string;
+};
 
-function composeDiscordStory(
-  emoji: string,
-  headline: string,
-  body: string,
-  citation: string,
-): string {
+function composeDiscordStory(emoji: string, headline: string, body: string, citation: string): string {
   let line = `${emoji} **${headline}**`;
   if (body && body !== headline) line += ` — ${body}`;
   if (citation) line += ` — ${citation}`;
   return line;
 }
 
-function storyParts(item: NewsItem): {
-  emoji: string;
-  headline: string;
-  body: string;
-  citation: string;
-} {
+function storyParts(item: NewsItem): DiscordStory {
   return {
     emoji: item.emoji?.trim() || TOPIC_EMOJI[newsItemTopic(item)],
     headline: oneLine(stripLeadingEmoji(item.headline)),
@@ -262,99 +243,89 @@ function storyParts(item: NewsItem): {
   };
 }
 
-function discordHeader(issue: NewsIssue, limit: number): string {
+function distinctSummary(story: DiscordStory): string {
+  if (!story.body || story.body === story.headline) return "";
+  return story.body;
+}
+
+/** Shorten on word boundaries. A word that does not fit is omitted, not sliced. */
+function trimSummary(value: string, max: number): string {
+  if (!value || max <= 0) return "";
+  if (value.length <= max) return value;
+  const ellipsis = "…";
+  const words = value.split(" ");
+  let chosen = "";
+  for (const word of words) {
+    if (!word) continue;
+    const next = chosen ? `${chosen} ${word}` : word;
+    if (next.length + ellipsis.length > max) break;
+    chosen = next;
+  }
+  return chosen ? `${chosen}${ellipsis}` : "";
+}
+
+function discordHeader(issue: NewsIssue): string {
   const label = editionLabelFor(issue);
   const when = formatNewsDate(issue.date);
   const stamp = label ? `${when} — ${label}` : when;
   const title = oneLine(stripLeadingEmoji(issue.title));
-  const header = `**${stamp}**\n_${title}_`;
-  if (header.length <= limit) return header;
-  const prefix = `**${stamp}**\n_`;
-  const room = limit - prefix.length - 1;
-  if (room > 1) return `${prefix}${truncateText(title, room)}_`;
-  return header.slice(0, limit);
+  const full = `**${stamp}**\n_${title}_`;
+  if (full.length <= DISCORD_BRIEF_LIMIT) return full;
+  const dated = `**${stamp}**`;
+  if (dated.length <= DISCORD_BRIEF_LIMIT) return dated;
+  return `**${when}**`;
+}
+
+function assemble(header: string, lines: string[]): string {
+  if (lines.length === 0) return header;
+  return [header, ...lines].join(STORY_GAP);
+}
+
+function storyLine(story: DiscordStory, summaryCap: number | null): string {
+  const summary = distinctSummary(story);
+  const body = summaryCap === null ? summary : trimSummary(summary, summaryCap);
+  return composeDiscordStory(story.emoji, story.headline, body, story.citation);
 }
 
 /**
- * Shorten a story that is over the limit on its own. The summary (body, or
- * the headline when there is no body) is the only text that is cut. The
- * masked link stays whole.
- */
-function fitStoryLine(item: NewsItem, limit: number): string {
-  const { emoji, headline, body, citation } = storyParts(item);
-  const full = composeDiscordStory(emoji, headline, body, citation);
-  if (full.length <= limit) return full;
-
-  const citationSuffix = citation ? ` — ${citation}` : "";
-  const hasSummary = body.length > 0 && body !== headline;
-
-  if (hasSummary) {
-    const withoutSummary = composeDiscordStory(emoji, headline, "", citation);
-    if (withoutSummary.length <= limit) {
-      const prefix = `${emoji} **${headline}** — `;
-      const room = limit - prefix.length - citationSuffix.length;
-      if (room > 1) return `${prefix}${truncateText(body, room)}${citationSuffix}`;
-      return withoutSummary;
-    }
-  }
-
-  const headPrefix = `${emoji} **`;
-  const headSuffix = `**${citationSuffix}`;
-  const room = limit - headPrefix.length - headSuffix.length;
-  if (room > 1) return `${headPrefix}${truncateText(headline, room)}${headSuffix}`;
-  return citation || full;
-}
-
-function packDiscordChunks(header: string, stories: string[], limit: number): string[] {
-  if (stories.length === 0) return [header];
-
-  const chunks: string[] = [];
-  let current = "";
-  let headerPlaced = false;
-
-  for (const story of stories) {
-    const candidate = current
-      ? `${current}${STORY_GAP}${story}`
-      : headerPlaced
-        ? story
-        : `${header}${STORY_GAP}${story}`;
-
-    if (candidate.length <= limit) {
-      current = candidate;
-      headerPlaced = true;
-      continue;
-    }
-
-    if (current) {
-      chunks.push(current);
-      current = story;
-      headerPlaced = true;
-      continue;
-    }
-
-    if (!headerPlaced) {
-      chunks.push(header);
-      headerPlaced = true;
-    }
-    current = story;
-  }
-
-  if (current) chunks.push(current);
-  return chunks;
-}
-
-/**
- * Neutral Discord messages for one edition. Bold date (and edition label),
- * italic title, then each story on its own block. No site branding and no
- * bullet list, so Discord keeps a full blank line between stories.
+ * Neutral Discord brief: bold date (and edition label), italic title, then
+ * each story on its own block. No site branding and no bullet list, so
+ * Discord keeps a full blank line between stories.
  *
- * Returns one string per paste. Each chunk is at most DISCORD_BRIEF_LIMIT
- * characters and contains whole stories only. The first chunk keeps the date
- * header. A story's summary is shortened only when that story alone is over
- * the limit.
+ * Always one message of at most DISCORD_BRIEF_LIMIT characters. Summaries
+ * are shortened evenly, on word boundaries, until it fits. If titles and
+ * links alone still do not fit, summaries are dropped and stories are
+ * removed from the end. Titles and links are never cut.
  */
-export function discordBrief(issue: NewsIssue): string[] {
-  const header = discordHeader(issue, DISCORD_BRIEF_LIMIT);
-  const stories = issue.items.map((item) => fitStoryLine(item, DISCORD_BRIEF_LIMIT));
-  return packDiscordChunks(header, stories, DISCORD_BRIEF_LIMIT);
+export function discordBrief(issue: NewsIssue): string {
+  const header = discordHeader(issue);
+  const stories = issue.items.map(storyParts);
+  const render = (count: number, summaryCap: number | null) =>
+    assemble(
+      header,
+      stories.slice(0, count).map((story) => storyLine(story, summaryCap)),
+    );
+
+  const count = stories.length;
+  const full = render(count, null);
+  if (full.length <= DISCORD_BRIEF_LIMIT) return full;
+
+  const maxBody = stories.reduce((max, story) => Math.max(max, distinctSummary(story).length), 0);
+  let bestCap = -1;
+  let low = 0;
+  let high = maxBody;
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    if (render(count, mid).length <= DISCORD_BRIEF_LIMIT) {
+      bestCap = mid;
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+  if (bestCap >= 0) return render(count, bestCap);
+
+  let kept = count;
+  while (kept > 0 && render(kept, 0).length > DISCORD_BRIEF_LIMIT) kept -= 1;
+  return render(kept, 0);
 }
