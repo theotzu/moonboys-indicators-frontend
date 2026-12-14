@@ -68,9 +68,9 @@ const HOME_LINEUP: Draft[] = [
     publishedLabel: null,
   },
   {
-    id: "WE_Shqt9M9k",
-    title: "Cash, Gold, Bitcoin or ETFs? Free Advice Guy Breaks It Down",
-    published: "2026-06-29T03:00:31+00:00",
+    id: "5hUWsLBbbTw",
+    title: "RaveDAO takes over the Blockchain!  Could this be the next big thing",
+    published: "2026-04-13T00:00:00+00:00",
     publishedLabel: null,
   },
 ];
