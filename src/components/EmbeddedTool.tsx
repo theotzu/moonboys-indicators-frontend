@@ -12,6 +12,9 @@ const EMBED_ORIGINS = [
 
 type EmbedOrigin = (typeof EMBED_ORIGINS)[number];
 
+/** Only the Desk asks the parent for the visible slice of its iframe. */
+const DESK_ORIGIN: EmbedOrigin = "https://moon-boys-desk.vercel.app";
+
 function isEmbedOrigin(origin: string): origin is EmbedOrigin {
   return (EMBED_ORIGINS as readonly string[]).includes(origin);
 }
@@ -74,6 +77,24 @@ const EMBED_FLOORS: Record<string, { wide: number; mid?: number; narrow?: number
 function embedFrameHeight(value: unknown): number | null {
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
   return Math.max(700, Math.min(40000, Math.ceil(value)));
+}
+
+/**
+ * Visible slice of the Desk iframe, in iframe coordinates.
+ * `top` is pixels from the iframe's top edge to the first pixel below the
+ * fixed navbar. `height` is how many pixels of the iframe are on screen.
+ * Matches the contract in moon-boys-desk `public/edge-follow.js`.
+ */
+function deskViewport(iframe: HTMLIFrameElement) {
+  const rect = iframe.getBoundingClientRect();
+  const nav = document.querySelector("nav");
+  const viewTop = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+  const viewBottom = window.innerHeight;
+  const visibleTop = Math.max(rect.top, viewTop);
+  const visibleBottom = Math.min(rect.bottom, viewBottom);
+  const height = Math.max(0, visibleBottom - visibleTop);
+  const top = height > 0 ? visibleTop - rect.top : 0;
+  return { type: "moonboys-desk-viewport" as const, top, height };
 }
 
 export function EmbeddedTool({
@@ -158,6 +179,56 @@ export function EmbeddedTool({
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, [loading, session, user, signInWithGoogle, signOut, syncHeight, targetOrigin]);
+
+  useEffect(() => {
+    if (targetOrigin !== DESK_ORIGIN) return;
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+
+    let frameId = 0;
+    let disposed = false;
+    const post = () => {
+      frameId = 0;
+      if (disposed) return;
+      const node = iframeRef.current;
+      const frame = node?.contentWindow;
+      if (!node || !frame) return;
+      frame.postMessage(deskViewport(node), DESK_ORIGIN);
+    };
+    const queue = () => {
+      if (frameId) return;
+      frameId = requestAnimationFrame(post);
+    };
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== DESK_ORIGIN) return;
+      if (messageType(event.data) !== "moonboys-desk-viewport-request") return;
+      if (event.source !== iframeRef.current?.contentWindow) return;
+      queue();
+    };
+
+    queue();
+    iframe.addEventListener("load", queue);
+    window.addEventListener("resize", queue);
+    // Scroll does not bubble. Capture on window covers the page and any nested scroller.
+    window.addEventListener("scroll", queue, { capture: true, passive: true });
+    window.addEventListener("message", onMessage);
+
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(queue) : null;
+    // Border box is what getBoundingClientRect reports, including the open mobile menu.
+    ro?.observe(iframe, { box: "border-box" });
+    const nav = document.querySelector("nav");
+    if (nav) ro?.observe(nav, { box: "border-box" });
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(frameId);
+      iframe.removeEventListener("load", queue);
+      window.removeEventListener("resize", queue);
+      window.removeEventListener("scroll", queue, { capture: true });
+      window.removeEventListener("message", onMessage);
+      ro?.disconnect();
+    };
+  }, [targetOrigin]);
 
   const frameMotion = frameReady
     ? "translate-y-0 opacity-100"
