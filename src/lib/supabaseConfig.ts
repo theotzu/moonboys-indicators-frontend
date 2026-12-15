@@ -9,7 +9,14 @@ export const supabaseKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
   "sb_publishable_oYTC8y_mhLdbx9ZFLWWOng_AeU-k1xc";
 
-/** Session cookie flags. `secure` is true only on HTTPS. */
+/**
+ * Session cookie flags. `secure` is true only on HTTPS.
+ *
+ * maxAge is left unset. @supabase/ssr forces Max-Age to 400 days on every
+ * write, so the cookie is persistent rather than a session cookie.
+ * Domain is unset on purpose: the cookie is host-only, and the apex host
+ * 308s to www before this app runs, so sign-in and return visits share www.
+ */
 export function supabaseCookieOptions(secure: boolean): CookieOptions {
   return {
     path: "/",

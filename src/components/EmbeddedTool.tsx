@@ -1,9 +1,11 @@
 "use client";
 
-import type { Session, User } from "@supabase/supabase-js";
-import { useEffect, useRef, useState } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { embedAuthMessage, type EmbedAuthMessage } from "@/lib/embedAuth";
 import { isEmbedOrigin, type EmbedOrigin } from "@/lib/embedOrigins";
+import { getSupabaseBrowserClient } from "@/lib/supabaseBrowser";
 
 /** Only the Desk asks the parent for the visible slice of its iframe. */
 const DESK_ORIGIN: EmbedOrigin = "https://moon-boys-desk.vercel.app";
@@ -15,26 +17,6 @@ function embedOrigin(src: string): EmbedOrigin | null {
   } catch {
     return null;
   }
-}
-
-function metadataString(value: unknown): string | undefined {
-  return typeof value === "string" && value.length > 0 ? value : undefined;
-}
-
-function sessionMessage(session: Session | null, user: User | null) {
-  if (!session || !user) return { type: "moonboys-auth-signout" as const };
-  const meta = user.user_metadata ?? {};
-  return {
-    type: "moonboys-auth-session" as const,
-    access_token: session.access_token,
-    refresh_token: session.refresh_token,
-    user: {
-      id: user.id,
-      email: user.email,
-      name: metadataString(meta.full_name) || metadataString(meta.name),
-      avatar_url: metadataString(meta.avatar_url),
-    },
-  };
 }
 
 function messageType(data: unknown): string | null {
@@ -98,38 +80,60 @@ export function EmbeddedTool({
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const pendingRef = useRef<Array<{ target: Window; origin: EmbedOrigin }>>([]);
+  const hadSessionRef = useRef(false);
+  const sessionRef = useRef<Session | null>(null);
+  const loadingRef = useRef(true);
   const [frameHeight, setFrameHeight] = useState<number | null>(null);
   const [frameReady, setFrameReady] = useState(false);
-  const { session, user, loading, signInWithGoogle, signOut } = useAuth();
+  const { session, loading, signInWithGoogle, signOut } = useAuth();
   const targetOrigin = embedOrigin(src);
 
-  function postAuth(target: Window, origin: EmbedOrigin) {
-    if (loading) {
-      pendingRef.current.push({ target, origin });
-      return;
-    }
-    target.postMessage(sessionMessage(session, user), origin);
-  }
+  useLayoutEffect(() => {
+    sessionRef.current = session;
+    loadingRef.current = loading;
+  }, [session, loading]);
 
-  function postToFrame() {
-    if (!targetOrigin) return;
-    const frame = iframeRef.current?.contentWindow;
-    if (!frame) return;
-    postAuth(frame, targetOrigin);
+  const messageForEmbed = useCallback(async (): Promise<EmbedAuthMessage | null> => {
+    const known = sessionRef.current;
+    let live = known;
+    if (known?.access_token) {
+      try {
+        const { data, error } = await getSupabaseBrowserClient().auth.getSession();
+        const current = sessionRef.current;
+        if (!current?.access_token) live = null;
+        else if (!error && data.session?.access_token) live = data.session;
+        else live = current;
+      } catch {
+        live = sessionRef.current;
+      }
+    }
+    if (live?.access_token && live.user) hadSessionRef.current = true;
+    return embedAuthMessage(live, hadSessionRef.current);
+  }, []);
+
+  function deliver(message: EmbedAuthMessage | null, targets: Array<{ target: Window; origin: EmbedOrigin }>) {
+    if (!message) return;
+    for (const item of targets) item.target.postMessage(message, item.origin);
   }
 
   useEffect(() => {
     if (loading) return;
-    const message = sessionMessage(session, user);
-    if (targetOrigin) {
-      const frame = iframeRef.current?.contentWindow;
-      if (frame) frame.postMessage(message, targetOrigin);
-    }
-    const queued = pendingRef.current.splice(0, pendingRef.current.length);
-    for (const item of queued) {
-      item.target.postMessage(message, item.origin);
-    }
-  }, [loading, session, user, targetOrigin]);
+    let cancelled = false;
+    void (async () => {
+      const message = await messageForEmbed();
+      if (cancelled) return;
+      const targets: Array<{ target: Window; origin: EmbedOrigin }> = [];
+      if (targetOrigin) {
+        const frame = iframeRef.current?.contentWindow;
+        if (frame) targets.push({ target: frame, origin: targetOrigin });
+      }
+      targets.push(...pendingRef.current.splice(0, pendingRef.current.length));
+      deliver(message, targets);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [loading, messageForEmbed, session, targetOrigin]);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
@@ -152,11 +156,16 @@ export function EmbeddedTool({
       }
       if (type === "moonboys-auth-request") {
         if (!isWindowSource(event.source)) return;
-        if (loading) {
-          pendingRef.current.push({ target: event.source, origin: event.origin });
+        const target = event.source;
+        const origin = event.origin;
+        if (loadingRef.current) {
+          pendingRef.current.push({ target, origin });
           return;
         }
-        event.source.postMessage(sessionMessage(session, user), event.origin);
+        void (async () => {
+          const message = await messageForEmbed();
+          deliver(message, [{ target, origin }]);
+        })();
         return;
       }
       if (type === "moonboys-auth-trigger-signin") {
@@ -170,7 +179,7 @@ export function EmbeddedTool({
 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [loading, session, user, signInWithGoogle, signOut, syncHeight, targetOrigin]);
+  }, [messageForEmbed, signInWithGoogle, signOut, syncHeight, targetOrigin]);
 
   useEffect(() => {
     if (targetOrigin !== DESK_ORIGIN) return;
@@ -237,8 +246,18 @@ export function EmbeddedTool({
         title={name}
         src={src}
         onLoad={() => {
-          postToFrame();
           setFrameReady(true);
+          if (!targetOrigin) return;
+          const frame = iframeRef.current?.contentWindow;
+          if (!frame) return;
+          if (loadingRef.current) {
+            pendingRef.current.push({ target: frame, origin: targetOrigin });
+            return;
+          }
+          void (async () => {
+            const message = await messageForEmbed();
+            deliver(message, [{ target: frame, origin: targetOrigin }]);
+          })();
         }}
         allow="clipboard-write; clipboard-read"
         style={{
