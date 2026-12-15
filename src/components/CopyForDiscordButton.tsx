@@ -28,6 +28,41 @@ async function writeClipboard(text: string) {
   if (!copied) throw new Error("copy failed");
 }
 
+function CopyIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="9" y="9" width="13" height="13" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 13l4 4L19 7" />
+    </svg>
+  );
+}
+
 export function CopyForDiscordButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | null>(null);
@@ -50,13 +85,16 @@ export function CopyForDiscordButton({ text }: { text: string }) {
           })
           .catch(() => setCopied(false));
       }}
-      className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal transition-colors ${
+      className={`relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-btc transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc ${
         copied
-          ? "border-em/60 text-em"
-          : "border-line text-muted hover:border-btc/50 hover:text-btc-hover"
+          ? "bg-btc text-black"
+          : "bg-black text-btc hover:bg-btc hover:text-black"
       }`}
     >
-      <span aria-live="polite">{copied ? "Copied!" : "Copy for Discord"}</span>
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Copied!" : "Copy for Discord"}
+      </span>
+      {copied ? <CheckIcon /> : <CopyIcon />}
     </button>
   );
 }
