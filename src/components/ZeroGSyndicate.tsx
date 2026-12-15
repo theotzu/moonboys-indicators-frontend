@@ -12,9 +12,6 @@ const NFT = {
     "Each character is a unique fragment of cosmic rebellion — forged in low-orbit, coded in resistance. A lo-fi, high-concept collection of pixelated avatars, blending sci-fi mysticism, underground tech, and street-level lore. No roadmap. No promises. Just drift.",
 } as const;
 
-// marketplaceUrl from the Dec 11 removal of NFTSection.
-const OPENSEA_URL = "https://opensea.io/collection/zero-g-syndicate";
-
 const SUPPLY = 84;
 const FALLBACK_ID = 1;
 const HOLD_MS = 10_000;
@@ -228,7 +225,7 @@ export function ZeroGSyndicate({ framed = false }: { framed?: boolean }) {
       className={`scroll-mt-[72px] px-6 py-16 ${framed ? "border-t border-line" : ""}`}
     >
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
-        <div className="relative aspect-square overflow-hidden rounded-2xl border border-line-strong bg-elevated transition-[border-color,box-shadow] duration-300 hover:border-[#f7931a] hover:shadow-[0_0_28px_rgba(247,147,26,0.35)] focus-within:border-[#f7931a] focus-within:shadow-[0_0_28px_rgba(247,147,26,0.35)]">
+        <div className="relative aspect-square overflow-hidden rounded-2xl border border-line-strong bg-elevated">
           <Portrait
             key={baseId}
             id={baseId}
@@ -250,13 +247,6 @@ export function ZeroGSyndicate({ framed = false }: { framed?: boolean }) {
           <span className="pointer-events-none absolute right-3 bottom-3 z-20 rounded-md border border-line bg-background/80 px-2 py-1 font-mono text-xs text-foreground backdrop-blur-sm">
             #{labelId}
           </span>
-          <a
-            href={OPENSEA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View Zero G Syndicate on OpenSea"
-            className="absolute inset-0 z-30 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc"
-          />
         </div>
 
         <div className="flex flex-col gap-5">
@@ -282,14 +272,6 @@ export function ZeroGSyndicate({ framed = false }: { framed?: boolean }) {
               with an expanded drop on the way.
             </p>
           </div>
-          <a
-            href={OPENSEA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-faint transition-colors hover:text-btc-hover"
-          >
-            View on OpenSea
-          </a>
         </div>
       </div>
     </section>
