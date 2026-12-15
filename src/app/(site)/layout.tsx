@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "../globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 import { JsonLd } from "@/components/JsonLd";
+import { MiddleClickAutoscroll } from "@/components/MiddleClickAutoscroll";
 import { Navbar } from "@/components/Navbar";
 import { siteGraphLd } from "@/lib/schema";
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata, SITE_URL } from "@/lib/seo";
@@ -49,6 +50,7 @@ export default function RootLayout({
         <AuthProvider>
           <JsonLd data={siteGraphLd()} />
           <Navbar />
+          <MiddleClickAutoscroll />
           <main className="flex-1 pt-[72px]">{children}</main>
         </AuthProvider>
       </body>

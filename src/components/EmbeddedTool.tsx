@@ -3,21 +3,10 @@
 import type { Session, User } from "@supabase/supabase-js";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
-
-const EMBED_ORIGINS = [
-  "https://moon-boys-desk.vercel.app",
-  "https://moon-boys-portfolio.vercel.app",
-  "https://position-desk.vercel.app",
-] as const;
-
-type EmbedOrigin = (typeof EMBED_ORIGINS)[number];
+import { isEmbedOrigin, type EmbedOrigin } from "@/lib/embedOrigins";
 
 /** Only the Desk asks the parent for the visible slice of its iframe. */
 const DESK_ORIGIN: EmbedOrigin = "https://moon-boys-desk.vercel.app";
-
-function isEmbedOrigin(origin: string): origin is EmbedOrigin {
-  return (EMBED_ORIGINS as readonly string[]).includes(origin);
-}
 
 function embedOrigin(src: string): EmbedOrigin | null {
   try {
@@ -146,6 +135,9 @@ export function EmbeddedTool({
     const onMessage = (event: MessageEvent) => {
       if (!isEmbedOrigin(event.origin)) return;
       const type = messageType(event.data);
+      // Height only. Middle-click autoscroll messages are handled by
+      // MiddleClickAutoscroll so a frame that cannot scroll can still move
+      // this page. Leave those types untouched here.
       if (type && HEIGHT_MESSAGE_TYPES.has(type) && syncHeight && event.origin === targetOrigin) {
         const frame = iframeRef.current?.contentWindow;
         if (!frame || event.source !== frame) return;
