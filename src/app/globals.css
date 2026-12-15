@@ -101,3 +101,11 @@ body {
     transition: none;
   }
 }
+
+/* Present only while middle-click autoscroll is running. The variable is the
+   directional cursor for the pointer's offset from the anchor. */
+html.moonboys-autoscroll,
+html.moonboys-autoscroll * {
+  cursor: var(--autoscroll-cursor, all-scroll) !important;
+  user-select: none !important;
+}
