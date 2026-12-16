@@ -1,149 +1,145 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "editionLabel": "Daily Edition",
-  "title": "Bitcoin slides to nine-day low, Nvidia halts China AI chip shipments, OpenAI launches Skydive",
-  "summary": "Moon Boys News: Bitcoin falls below $44,000 as $745M in crypto liquidations hit, Nvidia reportedly halts China shipments of export-compliant AI chips, and OpenAI launches Skydive.",
+  "title": "HYPE surges while crypto pulls back",
+  "summary": "Moon Boys News: HYPE sets new all-time highs against the majors, Coinbase launches US stock perpetual futures, and Strategy admits it over-issued STRC.",
   "items": [
     {
-      "emoji": "📉",
-      "headline": "Bitcoin falls below $44,000 to a nine-day low as $745M in crypto liquidations hit",
-      "url": "https://x.com/WatcherGuru/status/2132728133535273366",
-      "source": "@WatcherGuru",
-      "authorHandle": "@WatcherGuru",
-      "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_400x400.png",
-      "image": "https://pbs.twimg.com/media/HZj47xtWsAAKoTd.jpg"
+      "emoji": "🏦",
+      "headline": "Coinbase launches US stock perpetual futures with 57 listings, including JPMorgan, Visa and Tesla",
+      "url": "https://x.com/TheBlockCo/status/2132868317484376073",
+      "authorHandle": "@TheBlockCo",
+      "source": "@TheBlockCo",
+      "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_400x400.jpg"
     },
     {
-      "emoji": "🇨🇳",
-      "headline": "Nvidia reportedly halts China shipments of export-compliant AI chips, reversing its long-held strategy",
-      "url": "https://x.com/Reuters/status/2132712132856709349",
-      "source": "@Reuters",
-      "authorHandle": "@Reuters",
-      "avatar": "https://pbs.twimg.com/profile_images/1874154135869616128/nJDmubGJ_400x400.jpg"
-    },
-    {
-      "emoji": "🪂",
-      "headline": "OpenAI launches Skydive, a voice-controlled agent that operates your Mac, powered by GPT-6.1 Terra",
-      "url": "https://x.com/OpenAI/status/2132557293476823050",
-      "source": "@OpenAI",
-      "authorHandle": "@OpenAI",
-      "avatar": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg"
-    },
-    {
-      "emoji": "☁️",
-      "headline": "Oracle beats Q2 revenue and EPS estimates, but $638B in RPO misses forecasts",
-      "url": "https://x.com/unusual_whales/status/2132583279748636757",
-      "source": "@unusual_whales",
-      "authorHandle": "@unusual_whales",
-      "avatar": "https://pbs.twimg.com/profile_images/1714107328134516736/dLZGJPm7_400x400.png"
-    },
-    {
-      "emoji": "🍽️",
-      "headline": "Trump reportedly hosts Musk, Amodei, Pichai, Altman and Cook for dinner at Mar-a-Lago without Nvidia's Huang",
-      "url": "https://x.com/FoxNews/status/2132584367578816804",
-      "source": "@FoxNews",
-      "authorHandle": "@FoxNews",
-      "avatar": "https://pbs.twimg.com/profile_images/2120844198169468928/DnQeiYmh_400x400.jpg"
-    },
-    {
-      "emoji": "🧾",
-      "headline": "Nvidia offers Amazon up to a year to pay for chips",
-      "url": "https://x.com/FT/status/2132739190248911311",
-      "source": "@FT",
-      "authorHandle": "@FT",
-      "avatar": "https://pbs.twimg.com/profile_images/931156393108885504/EqEMtLhM_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZkC-mwXsAAQNEw.jpg"
-    },
-    {
-      "emoji": "🌐",
-      "headline": "Cloudflare signs seven-year computing deal worth more than $8.6B with unnamed US AI company",
-      "url": "https://x.com/Cloudflare/status/2132587293529489645",
-      "source": "@Cloudflare",
-      "authorHandle": "@Cloudflare",
-      "avatar": "https://pbs.twimg.com/profile_images/2110452337764413440/6WKZL9q3_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZh412AW8AASClv.jpg"
-    },
-    {
-      "emoji": "⛓️",
-      "headline": "Patrick Soon-Shiong's fintech firm wins FINRA approval for the first blockchain-based US stock trading venue",
-      "url": "https://x.com/Crypto_Briefing/status/2132729963333747179",
-      "source": "@Crypto_Briefing",
-      "authorHandle": "@Crypto_Briefing",
-      "avatar": "https://pbs.twimg.com/profile_images/2117807864051904513/2DVySvBQ_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZj6mb9W0AASSBu.jpg"
-    },
-    {
-      "emoji": "🔌",
-      "headline": "Velocity, formerly Drift, winds down its Solana perpetuals exchange, citing insufficient trading activity",
-      "url": "https://x.com/VelocityDEX/status/2132478442402902411",
-      "source": "@VelocityDEX",
-      "authorHandle": "@VelocityDEX",
-      "avatar": "https://pbs.twimg.com/profile_images/2102045552733310977/G5vyKpkb_400x400.jpg"
-    },
-    {
-      "emoji": "⚛️",
-      "headline": "Trump Media stockholders approve merger with nuclear fusion company TAE Technologies",
-      "url": "https://x.com/Techmeme/status/2132535061291696381",
-      "source": "@Techmeme",
-      "authorHandle": "@Techmeme",
-      "avatar": "https://pbs.twimg.com/profile_images/1191943129823399936/ZvfTRAlg_400x400.jpg"
-    },
-    {
-      "emoji": "🏗️",
-      "headline": "TeraWulf plans a $5.25B bond sale to help fund a Kentucky data center leased to Anthropic",
-      "url": "https://x.com/business/status/2132646844958179790",
-      "source": "@business",
-      "authorHandle": "@business",
-      "avatar": "https://pbs.twimg.com/profile_images/1631723279676317709/-fjgaR2p_400x400.jpg"
+      "emoji": "🚀",
+      "headline": "HYPE hits new all-time highs against BTC, ETH and SOL as the rest of crypto pulls back",
+      "url": "https://x.com/DegenerateNews/status/2133165969749029059",
+      "authorHandle": "@DegenerateNews",
+      "source": "@DegenerateNews",
+      "avatar": "https://pbs.twimg.com/profile_images/2125911838491541504/159EGiej_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZqHIrOXMAA6JF5.png"
     },
     {
       "emoji": "🔐",
-      "headline": "Trezor says shipping partner breach exposed data of 114,133 customers, up from 27,000 first disclosed",
-      "url": "https://x.com/Trezor/status/2132481170717774132",
-      "source": "@Trezor",
-      "authorHandle": "@Trezor",
-      "avatar": "https://pbs.twimg.com/profile_images/1876994745022529536/5FD_cxXO_400x400.jpg"
+      "headline": "Bitcoin developer Matt Corallo says a new sub-exponential attack on ECDLP is a substantial theoretical chink, but not a direct concern at 256 bits",
+      "url": "https://x.com/laurashin/status/2133163479100240035",
+      "authorHandle": "@laurashin",
+      "source": "@laurashin",
+      "avatar": "https://pbs.twimg.com/profile_images/1539462748173746176/hxR80FYT_400x400.png"
     },
     {
-      "emoji": "✈️",
-      "headline": "IndiGo cancels 269 flights as a global Microsoft outage disrupts operations",
-      "url": "https://x.com/PTI_News/status/2132482798715900335",
-      "source": "@PTI_News",
-      "authorHandle": "@PTI_News",
-      "avatar": "https://pbs.twimg.com/profile_images/1618421776794677248/EYJex5NK_400x400.jpg"
+      "emoji": "📄",
+      "headline": "SEC staff issue a no-action letter to WisdomTree for its proposed tokenized ETF",
+      "url": "https://x.com/EleanorTerrett/status/2132864614660559324",
+      "authorHandle": "@EleanorTerrett",
+      "source": "@EleanorTerrett",
+      "avatar": "https://pbs.twimg.com/profile_images/1760329013107544064/pV8mk1ev_400x400.jpg"
     },
     {
-      "emoji": "🤝",
-      "headline": "India and the US sign a long-awaited trade agreement as Modi and Trump meet at the G20",
-      "url": "https://x.com/EconomicTimes/status/2132587666957124019",
-      "source": "@EconomicTimes",
-      "authorHandle": "@EconomicTimes",
-      "avatar": "https://pbs.twimg.com/profile_images/1285571205966073857/rE3KyZFW_400x400.jpg"
+      "emoji": "🏛️",
+      "headline": "New York Fed's John Williams expects more rate hikes in 2027 to return inflation to 2%",
+      "url": "https://x.com/DeItaone/status/2132902811356835937",
+      "authorHandle": "@DeItaone",
+      "source": "@DeItaone",
+      "avatar": "https://pbs.twimg.com/profile_images/2088360110095478784/El9anzXH_400x400.jpg"
     },
     {
-      "emoji": "🏦",
-      "headline": "OCC opens waiver applications for stablecoin issuers, urging speed ahead of a January deadline",
-      "url": "https://x.com/USOCC/status/2132582957181260094",
-      "source": "@USOCC",
-      "authorHandle": "@USOCC",
-      "avatar": "https://pbs.twimg.com/profile_images/2053843399971655680/JG7mUDR0_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZh05a0WwAAYaxK.jpg"
+      "emoji": "🟠",
+      "headline": "Strategy admits \"We did over-issue STRC\" as its bitcoin purchases slow to a trickle",
+      "url": "https://x.com/CoinDesk/status/2132859507789156560",
+      "authorHandle": "@CoinDesk",
+      "source": "@CoinDesk",
+      "avatar": "https://pbs.twimg.com/profile_images/1840920544608165896/niPELF6e_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZlwa1BXcAAL3dk.jpg"
     },
     {
-      "emoji": "📚",
-      "headline": "Unsealed documents show Meta's Project Vellum bought physical books, cut off their spines and scanned them to train AI",
-      "url": "https://x.com/unusual_whales/status/2132530809592524838",
-      "source": "@unusual_whales",
-      "authorHandle": "@unusual_whales",
-      "avatar": "https://pbs.twimg.com/profile_images/1714107328134516736/dLZGJPm7_400x400.png"
+      "emoji": "📈",
+      "headline": "US November core PPI rises 0.4% month over month, double the 0.2% consensus",
+      "url": "https://x.com/WatcherGuru/status/2132830576675873050",
+      "authorHandle": "@WatcherGuru",
+      "source": "@WatcherGuru",
+      "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_400x400.png"
     },
     {
-      "emoji": "🕐",
-      "headline": "CFTC reportedly meets today to discuss tokenization and 24/7 US derivatives trading",
-      "url": "https://x.com/CFTC/status/2132551226197770727",
-      "source": "@CFTC",
-      "authorHandle": "@CFTC",
-      "avatar": "https://pbs.twimg.com/profile_images/2052385594769088513/1lTr2K4U_400x400.jpg"
+      "emoji": "🛡️",
+      "headline": "CertiK reports a record $9.6B in crypto hack losses for 2026, up 149%",
+      "url": "https://x.com/laurashin/status/2132884138684203189",
+      "authorHandle": "@laurashin",
+      "source": "@laurashin",
+      "avatar": "https://pbs.twimg.com/profile_images/1539462748173746176/hxR80FYT_400x400.png"
+    },
+    {
+      "emoji": "📉",
+      "headline": "S&P 500 closes below 6,900 for the first time since April",
+      "url": "https://x.com/fintechfrank/status/2132947350440280345",
+      "authorHandle": "@fintechfrank",
+      "source": "@fintechfrank",
+      "avatar": "https://pbs.twimg.com/profile_images/2025054120898387968/h5-Gvah1_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZnAT4vXgAAD7JE.jpg"
+    },
+    {
+      "emoji": "🤖",
+      "headline": "Anthropic stock hits an all-time high above $130, surpassing Meta with a $1.73T market cap",
+      "url": "https://x.com/Crypto_Briefing/status/2132874416585343039",
+      "authorHandle": "@Crypto_Briefing",
+      "source": "@Crypto_Briefing",
+      "avatar": "https://pbs.twimg.com/profile_images/2117807864051904513/2DVySvBQ_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZl9z-nWoAAVKTm.png"
+    },
+    {
+      "emoji": "💤",
+      "headline": "Bitcoin wallet dormant since 2011 moves all 1,000 BTC, worth $45.67M",
+      "url": "https://x.com/lookonchain/status/2132844008246566941",
+      "authorHandle": "@lookonchain",
+      "source": "@lookonchain",
+      "avatar": "https://pbs.twimg.com/profile_images/1551771778472497152/ocyqhsbm_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZliRGPa8AAEkjs.jpg"
+    },
+    {
+      "emoji": "🚨",
+      "headline": "Allstate discloses AI-driven cyberattacks forced it to take systems offline",
+      "url": "https://x.com/wallstengine/status/2132961550197768622",
+      "authorHandle": "@wallstengine",
+      "source": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZnMpbYbMAAPDVu.png"
+    },
+    {
+      "emoji": "🇨🇦",
+      "headline": "Canada's cyber spy agency tells citizens to keep emergency cash at home as AI supercharges cyberattacks",
+      "url": "https://x.com/Cointelegraph/status/2133044639481401788",
+      "authorHandle": "@Cointelegraph",
+      "source": "@Cointelegraph",
+      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZoYy5eXwAEW-4V.jpg"
+    },
+    {
+      "emoji": "🏯",
+      "headline": "Metaplanet sends 8,410 BTC, worth $384.5M, to Coinbase Prime",
+      "url": "https://x.com/TheBlockCo/status/2132928341460361351",
+      "authorHandle": "@TheBlockCo",
+      "source": "@TheBlockCo",
+      "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZmvBRRbsAAiRyH.png"
+    },
+    {
+      "emoji": "🔗",
+      "headline": "Chainlink brings real-time NYSE stock and ETF data to 70+ blockchains",
+      "url": "https://x.com/Crypto_Briefing/status/2132832455912739076",
+      "authorHandle": "@Crypto_Briefing",
+      "source": "@Crypto_Briefing",
+      "avatar": "https://pbs.twimg.com/profile_images/2117807864051904513/2DVySvBQ_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZlXwJda4AAYlNI.png"
+    },
+    {
+      "emoji": "⏩",
+      "headline": "Ethereum tests faster staking exits as roughly $2B in ETH awaits withdrawal",
+      "url": "https://x.com/CryptoSlate/status/2132924907419738198",
+      "authorHandle": "@CryptoSlate",
+      "source": "@CryptoSlate",
+      "avatar": "https://pbs.twimg.com/profile_images/918797950821720064/s_rTndi0_400x400.jpg"
     }
   ]
 }
