@@ -1,8 +1,14 @@
 "use client";
 
 import type { Session } from "@supabase/supabase-js";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import {
+  deskFrameSrc,
+  deskSectionFromHash,
+  parseDeskScrollMessage,
+  scrollTopForDeskSection,
+} from "@/lib/deskScroll";
 import { embedAuthMessage, type EmbedAuthMessage } from "@/lib/embedAuth";
 import { isEmbedOrigin, type EmbedOrigin } from "@/lib/embedOrigins";
 import { getSupabaseBrowserClient } from "@/lib/supabaseBrowser";
@@ -68,6 +74,60 @@ function deskViewport(iframe: HTMLIFrameElement) {
   return { type: "moonboys-desk-viewport" as const, top, height };
 }
 
+/** Bottom edge of the fixed site header, in viewport pixels. */
+function siteHeaderBottom() {
+  const nav = document.querySelector("nav");
+  if (!nav) return 0;
+  return Math.max(0, nav.getBoundingClientRect().bottom);
+}
+
+/**
+ * Put a Desk section just under the site header. The page's smooth scroll
+ * would land late and then fight a second message once a section finishes
+ * loading, so this jump is instant. Same approach as hash alignment.
+ */
+function scrollParentToDeskSection(iframe: HTMLIFrameElement, sectionTop: number) {
+  const iframeTop = iframe.getBoundingClientRect().top + window.scrollY;
+  const top = scrollTopForDeskSection({
+    iframeTop,
+    sectionTop,
+    headerBottom: siteHeaderBottom(),
+  });
+  const root = document.documentElement;
+  const previous = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo(0, top);
+  root.style.scrollBehavior = previous;
+  return window.scrollY;
+}
+
+/** Reflect the section on this page (`/desk#etf`) without a navigation. */
+function rememberDeskSection(id: string) {
+  const next = `${window.location.pathname}${window.location.search}#${id}`;
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (current === next) return;
+  window.history.replaceState(window.history.state, "", next);
+}
+
+function subscribeNothing() {
+  return () => {};
+}
+
+/**
+ * Section hash present when this page is opened (`/desk#etf`).
+ * Read once, after hydration, so the server HTML matches and a later
+ * replaceState from a click does not reload the iframe.
+ */
+function useDeskLandingId(enabled: boolean) {
+  const frozen = useRef<string | null | undefined>(undefined);
+  const read = useCallback(() => {
+    if (!enabled) return null;
+    if (frozen.current === undefined) frozen.current = deskSectionFromHash(window.location.hash);
+    return frozen.current;
+  }, [enabled]);
+  return useSyncExternalStore(subscribeNothing, read, () => null);
+}
+
 export function EmbeddedTool({
   name,
   src,
@@ -87,6 +147,8 @@ export function EmbeddedTool({
   const [frameReady, setFrameReady] = useState(false);
   const { session, loading, signInWithGoogle, signOut } = useAuth();
   const targetOrigin = embedOrigin(src);
+  const landingId = useDeskLandingId(targetOrigin === DESK_ORIGIN);
+  const frameSrc = deskFrameSrc(src, landingId);
 
   useLayoutEffect(() => {
     sessionRef.current = session;
@@ -200,11 +262,37 @@ export function EmbeddedTool({
       if (frameId) return;
       frameId = requestAnimationFrame(post);
     };
+    let followId = "";
+    let followTop = Number.NaN;
+    let followScroll = Number.NaN;
+
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== DESK_ORIGIN) return;
-      if (messageType(event.data) !== "moonboys-desk-viewport-request") return;
       if (event.source !== iframeRef.current?.contentWindow) return;
-      queue();
+      if (messageType(event.data) === "moonboys-desk-viewport-request") {
+        queue();
+        return;
+      }
+      const scroll = parseDeskScrollMessage(event.data);
+      if (!scroll) return;
+      const node = iframeRef.current;
+      if (!node) return;
+      // A later message for the same section corrects a layout that was still
+      // loading. Once the reader has scrolled away, leave them there. Clicking
+      // that section again posts the same offset and scrolls back.
+      const diverged =
+        Number.isFinite(followScroll) && Math.abs(window.scrollY - followScroll) > 4;
+      const sameSection = scroll.id === followId;
+      const samePlace =
+        sameSection && Number.isFinite(followTop) && Math.abs(scroll.top - followTop) < 8;
+      // A shifted offset for the section already on screen is a layout
+      // correction. Ignore it after the reader has moved. A different section,
+      // or the same offset again, is a new click.
+      if (diverged && sameSection && !samePlace) return;
+      followScroll = scrollParentToDeskSection(node, scroll.top);
+      followId = scroll.id;
+      followTop = scroll.top;
+      rememberDeskSection(scroll.id);
     };
 
     queue();
@@ -229,7 +317,7 @@ export function EmbeddedTool({
       window.removeEventListener("message", onMessage);
       ro?.disconnect();
     };
-  }, [targetOrigin]);
+  }, [frameSrc, targetOrigin]);
 
   const frameMotion = frameReady
     ? "translate-y-0 opacity-100"
@@ -244,7 +332,7 @@ export function EmbeddedTool({
       <iframe
         ref={iframeRef}
         title={name}
-        src={src}
+        src={frameSrc}
         onLoad={() => {
           setFrameReady(true);
           if (!targetOrigin) return;
