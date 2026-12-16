@@ -70,7 +70,7 @@ export default function PortfolioPage() {
             <Link href={latest ? `/news/${latest.date}` : "/news"} className={linkClass}>
               Moon Boys News
             </Link>{" "}
-            is the roundup of what changed. It is published Monday to Saturday at 9 AM CT, and the
+            is the roundup of what changed. It is published Monday to Saturday at 8:45 AM CT, and the
             latest edition sits one click away from the holdings above.
           </p>
         </div>

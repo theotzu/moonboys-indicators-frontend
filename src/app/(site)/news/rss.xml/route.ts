@@ -42,7 +42,7 @@ export function GET() {
   <channel>
     <title>Moon Boys News</title>
     <link>${SITE_URL}/news</link>
-    <description>Moon Boys News: crypto and macro roundups, Monday to Saturday at 9 AM CT.</description>
+    <description>Moon Boys News: crypto and macro roundups, Monday to Saturday at 8:45 AM CT.</description>
     <language>en-us</language>
 ${items}
   </channel>
