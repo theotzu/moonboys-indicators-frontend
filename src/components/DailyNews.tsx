@@ -54,7 +54,7 @@ export function DailyNews() {
                 Moon Boys News
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-                Crypto and macro roundups, published Monday to Saturday at 9 AM CT.
+                Crypto and macro roundups, published Monday to Saturday at 8:45 AM CT.
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-4">
@@ -80,7 +80,7 @@ export function DailyNews() {
               Moon Boys News
             </h2>
             <p className="mt-2 text-sm text-muted">
-              Crypto and macro roundups, Monday to Saturday at 9 AM CT.
+              Crypto and macro roundups, Monday to Saturday at 8:45 AM CT.
             </p>
           </div>
           <div className="flex items-center gap-4 pb-1">

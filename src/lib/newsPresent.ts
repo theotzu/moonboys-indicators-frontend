@@ -135,9 +135,9 @@ export function newsEditionTitle(issue: NewsIssue): string {
   return `Moon Boys News — ${stamp}: ${issue.title}`;
 }
 
-/** 9:00 AM America/Chicago on the briefing date. */
+/** 8:45 AM America/Chicago on the briefing date. */
 export function newsPublishedDate(date: string): Date {
-  const standard = new Date(`${date}T15:00:00Z`);
+  const standard = new Date(`${date}T14:45:00Z`);
   const hour = Number(
     new Intl.DateTimeFormat("en-US", {
       timeZone: "America/Chicago",
@@ -145,8 +145,8 @@ export function newsPublishedDate(date: string): Date {
       hourCycle: "h23",
     }).format(standard),
   );
-  const utcHour = hour === 9 ? "15" : "14";
-  return new Date(`${date}T${utcHour}:00:00Z`);
+  const utcHour = hour === 8 ? "14" : "13";
+  return new Date(`${date}T${utcHour}:45:00Z`);
 }
 
 export function stripLeadingEmoji(value: string): string {

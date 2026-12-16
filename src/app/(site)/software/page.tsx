@@ -196,7 +196,7 @@ export default function SoftwarePage() {
           ))}
         </div>
         <p className="mt-10 text-sm text-muted">
-          Market roundups publish Monday to Saturday at 9 AM CT on{" "}
+          Market roundups publish Monday to Saturday at 8:45 AM CT on{" "}
           <Link href="/news" className="font-medium text-btc transition-colors hover:text-btc-hover">
             Moon Boys News
           </Link>

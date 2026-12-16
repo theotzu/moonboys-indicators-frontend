@@ -11,7 +11,7 @@ export const DEFAULT_OG_ALT =
 
 export const HOME_TITLE = "Moon Boys — Free Crypto Software, Moon Boys News & Podcast";
 export const HOME_DESCRIPTION =
-  "Moon Boys News covers crypto and macro Monday to Saturday at 9 AM CT, with free Desk and Portfolio software, and the Moon Boys Podcast.";
+  "Moon Boys News covers crypto and macro Monday to Saturday at 8:45 AM CT, with free Desk and Portfolio software, and the Moon Boys Podcast.";
 
 export const RSS_TITLE = "Moon Boys News";
 export const RSS_PATH = "/news/rss.xml";

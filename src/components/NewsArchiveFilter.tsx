@@ -170,7 +170,7 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
           <p className="mx-auto max-w-md text-sm leading-relaxed text-muted">
             {filtersActive
               ? "No stories match these filters."
-              : "Moon Boys News publishes Monday to Saturday at 9 AM CT. Check back shortly for the next briefing."}
+              : "Moon Boys News publishes Monday to Saturday at 8:45 AM CT. Check back shortly for the next briefing."}
           </p>
           {filtersActive ? (
             <button

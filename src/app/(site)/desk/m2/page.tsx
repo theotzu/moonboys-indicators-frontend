@@ -84,7 +84,7 @@ export default function DeskM2Page() {
             <Link href="/news" className={linkClass}>
               Moon Boys News
             </Link>{" "}
-            for the Monday to Saturday roundup at 9 AM CT.
+            for the Monday to Saturday roundup at 8:45 AM CT.
           </p>
         </div>
       </article>

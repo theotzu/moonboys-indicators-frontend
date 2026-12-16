@@ -9,7 +9,7 @@ import { breadcrumbLd, graphLd, newsArticleLd } from "@/lib/schema";
 
 const title = "Moon Boys News — Crypto & Macro Roundups";
 const description =
-  "Moon Boys News: crypto and macro roundups, published Monday to Saturday at 9 AM CT.";
+  "Moon Boys News: crypto and macro roundups, published Monday to Saturday at 8:45 AM CT.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -38,13 +38,13 @@ export default function NewsPage() {
         <div className="mb-10 flex items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-btc">
-              Monday to Saturday · 9 AM CT
+              Monday to Saturday · 8:45 AM CT
             </p>
             <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
               Moon Boys <span className="text-btc">News</span>
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">
-              Crypto and macro roundups, published Monday to Saturday at 9 AM CT.
+              Crypto and macro roundups, published Monday to Saturday at 8:45 AM CT.
             </p>
           </div>
           <a
@@ -60,7 +60,7 @@ export default function NewsPage() {
         ) : (
           <div className="rounded-xl border border-line bg-surface px-6 py-12 text-center">
             <p className="mx-auto max-w-md text-sm leading-relaxed text-muted">
-              Moon Boys News publishes Monday to Saturday at 9 AM CT. Check back shortly for
+              Moon Boys News publishes Monday to Saturday at 8:45 AM CT. Check back shortly for
               the next briefing.
             </p>
           </div>
