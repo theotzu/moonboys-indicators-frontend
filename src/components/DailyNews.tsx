@@ -12,6 +12,9 @@ import {
   stripLeadingEmoji,
 } from "@/lib/newsPresent";
 
+/** Homepage shows the current brief plus at most this many earlier editions. */
+const MAX_HOMEPAGE_PREVIOUS_EDITIONS = 3;
+
 function RssLink({ className = "" }: { className?: string }) {
   return (
     <a
@@ -37,7 +40,7 @@ function AllEditionsLink({ className = "" }: { className?: string }) {
 export function DailyNews() {
   const editions = listNewsEditions();
   const latestIssue = editions[0];
-  const previous = editions.slice(1);
+  const previous = editions.slice(1, 1 + MAX_HOMEPAGE_PREVIOUS_EDITIONS);
 
   if (!latestIssue) {
     return (
