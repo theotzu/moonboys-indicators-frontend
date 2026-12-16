@@ -1,145 +1,146 @@
 {
   "date": "2026-12-16",
   "editionLabel": "Daily Edition",
-  "title": "HYPE surges while crypto pulls back",
-  "summary": "Moon Boys News: HYPE sets new all-time highs against the majors, Coinbase launches US stock perpetual futures, and Strategy admits it over-issued STRC.",
+  "title": "HYPE surges to new highs, Coinbase launches US stock perps, Strategy admits it over-issued STRC",
+  "summary": "Moon Boys News: HYPE hits new all-time highs against the majors, Coinbase launches US stock perpetual futures, and Strategy admits it over-issued STRC as bitcoin sits near $44K.",
   "items": [
     {
-      "emoji": "🏦",
-      "headline": "Coinbase launches US stock perpetual futures with 57 listings, including JPMorgan, Visa and Tesla",
-      "url": "https://x.com/TheBlockCo/status/2132868317484376073",
-      "authorHandle": "@TheBlockCo",
-      "source": "@TheBlockCo",
-      "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_400x400.jpg"
+      "emoji": "💹",
+      "headline": "Coinbase launches US stock perpetual futures with 57 listings including JPMorgan, Visa and Tesla",
+      "url": "https://x.com/OldmanScalping/status/2132907295227179385",
+      "source": "@OldmanScalping",
+      "authorHandle": "@OldmanScalping",
+      "avatar": "https://pbs.twimg.com/profile_images/2080630775184314368/uujzgCuJ_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZmbxnqaQAE02iK.jpg"
     },
     {
       "emoji": "🚀",
-      "headline": "HYPE hits new all-time highs against BTC, ETH and SOL as the rest of crypto pulls back",
+      "headline": "HYPE hits all-time highs against BTC, ETH and SOL",
       "url": "https://x.com/DegenerateNews/status/2133165969749029059",
-      "authorHandle": "@DegenerateNews",
       "source": "@DegenerateNews",
+      "authorHandle": "@DegenerateNews",
       "avatar": "https://pbs.twimg.com/profile_images/2125911838491541504/159EGiej_400x400.jpg",
       "image": "https://pbs.twimg.com/media/HZqHIrOXMAA6JF5.png"
     },
     {
       "emoji": "🔐",
-      "headline": "Bitcoin developer Matt Corallo says a new sub-exponential attack on ECDLP is a substantial theoretical chink, but not a direct concern at 256 bits",
-      "url": "https://x.com/laurashin/status/2133163479100240035",
-      "authorHandle": "@laurashin",
-      "source": "@laurashin",
-      "avatar": "https://pbs.twimg.com/profile_images/1539462748173746176/hxR80FYT_400x400.png"
-    },
-    {
-      "emoji": "📄",
-      "headline": "SEC staff issue a no-action letter to WisdomTree for its proposed tokenized ETF",
-      "url": "https://x.com/EleanorTerrett/status/2132864614660559324",
-      "authorHandle": "@EleanorTerrett",
-      "source": "@EleanorTerrett",
-      "avatar": "https://pbs.twimg.com/profile_images/1760329013107544064/pV8mk1ev_400x400.jpg"
+      "headline": "Matt Corallo comments on new proof claiming first sub-exponential attack on ECDLP, says Bitcoin is safe",
+      "url": "https://x.com/TheBlueMatt/status/2133011040644571405",
+      "source": "@TheBlueMatt",
+      "authorHandle": "@TheBlueMatt",
+      "avatar": "https://pbs.twimg.com/profile_images/697361498587451394/_rX0-O0W_400x400.png"
     },
     {
       "emoji": "🏛️",
+      "headline": "SEC staff issue no-action letter to WisdomTree for its proposed tokenized ETF",
+      "url": "https://x.com/CoinWireDaily/status/2133171867510788471",
+      "source": "@CoinWireDaily",
+      "authorHandle": "@CoinWireDaily",
+      "avatar": "https://pbs.twimg.com/profile_images/2122701765560922113/My85X82n_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZqMbF4XcAANVvk.png"
+    },
+    {
+      "emoji": "🏦",
       "headline": "New York Fed's John Williams expects more rate hikes in 2027 to return inflation to 2%",
       "url": "https://x.com/DeItaone/status/2132902811356835937",
-      "authorHandle": "@DeItaone",
       "source": "@DeItaone",
+      "authorHandle": "@DeItaone",
       "avatar": "https://pbs.twimg.com/profile_images/2088360110095478784/El9anzXH_400x400.jpg"
     },
     {
-      "emoji": "🟠",
-      "headline": "Strategy admits \"We did over-issue STRC\" as its bitcoin purchases slow to a trickle",
-      "url": "https://x.com/CoinDesk/status/2132859507789156560",
-      "authorHandle": "@CoinDesk",
-      "source": "@CoinDesk",
-      "avatar": "https://pbs.twimg.com/profile_images/1840920544608165896/niPELF6e_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZlwa1BXcAAL3dk.jpg"
+      "emoji": "⚠️",
+      "headline": "Strategy admits \"We did over-issue STRC\" as bitcoin purchases slow to a trickle",
+      "url": "https://x.com/coinbureau/status/2132941814516912493",
+      "source": "@coinbureau",
+      "authorHandle": "@coinbureau",
+      "avatar": "https://pbs.twimg.com/profile_images/2079205918093508608/-xApH7AJ_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZm62rWa0AAewLN.jpg"
     },
     {
-      "emoji": "📈",
-      "headline": "US November core PPI rises 0.4% month over month, double the 0.2% consensus",
-      "url": "https://x.com/WatcherGuru/status/2132830576675873050",
-      "authorHandle": "@WatcherGuru",
-      "source": "@WatcherGuru",
-      "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_400x400.png"
+      "emoji": "🔥",
+      "headline": "US November core PPI rises 0.4% MoM, double the 0.2% consensus",
+      "url": "https://x.com/zerohedge/status/2132834169596051725",
+      "source": "@zerohedge",
+      "authorHandle": "@zerohedge",
+      "avatar": "https://pbs.twimg.com/profile_images/72647502/tyler_400x400.jpg"
     },
     {
       "emoji": "🛡️",
-      "headline": "CertiK reports a record $9.6B in crypto hack losses for 2026, up 149%",
-      "url": "https://x.com/laurashin/status/2132884138684203189",
-      "authorHandle": "@laurashin",
-      "source": "@laurashin",
-      "avatar": "https://pbs.twimg.com/profile_images/1539462748173746176/hxR80FYT_400x400.png"
+      "headline": "CertiK reports $9.6B in crypto hack losses for 2026, up 149%",
+      "url": "https://x.com/Promirexy/status/2133070157647868293",
+      "source": "@Promirexy",
+      "authorHandle": "@Promirexy",
+      "avatar": "https://pbs.twimg.com/profile_images/1921133495218249728/DwBEgmFp_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZov_LQWgAADYWn.jpg"
     },
     {
       "emoji": "📉",
       "headline": "S&P 500 closes below 6,900 for the first time since April",
       "url": "https://x.com/fintechfrank/status/2132947350440280345",
-      "authorHandle": "@fintechfrank",
       "source": "@fintechfrank",
+      "authorHandle": "@fintechfrank",
       "avatar": "https://pbs.twimg.com/profile_images/2025054120898387968/h5-Gvah1_400x400.jpg",
       "image": "https://pbs.twimg.com/media/HZnAT4vXgAAD7JE.jpg"
     },
     {
       "emoji": "🤖",
-      "headline": "Anthropic stock hits an all-time high above $130, surpassing Meta with a $1.73T market cap",
+      "headline": "Anthropic stock hits all-time high above $130, surpassing Meta with a $1.73T market cap",
       "url": "https://x.com/Crypto_Briefing/status/2132874416585343039",
-      "authorHandle": "@Crypto_Briefing",
       "source": "@Crypto_Briefing",
+      "authorHandle": "@Crypto_Briefing",
       "avatar": "https://pbs.twimg.com/profile_images/2117807864051904513/2DVySvBQ_400x400.jpg",
       "image": "https://pbs.twimg.com/media/HZl9z-nWoAAVKTm.png"
     },
     {
-      "emoji": "💤",
-      "headline": "Bitcoin wallet dormant since 2011 moves all 1,000 BTC, worth $45.67M",
-      "url": "https://x.com/lookonchain/status/2132844008246566941",
-      "authorHandle": "@lookonchain",
-      "source": "@lookonchain",
-      "avatar": "https://pbs.twimg.com/profile_images/1551771778472497152/ocyqhsbm_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZliRGPa8AAEkjs.jpg"
+      "emoji": "🐋",
+      "headline": "Bitcoin wallet dormant since 2011 moves all 1,000 BTC worth $45.67M",
+      "url": "https://x.com/WatcherGuru/status/2132859764975468679",
+      "source": "@WatcherGuru",
+      "authorHandle": "@WatcherGuru",
+      "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_400x400.png"
     },
     {
       "emoji": "🚨",
       "headline": "Allstate discloses AI-driven cyberattacks forced it to take systems offline",
-      "url": "https://x.com/wallstengine/status/2132961550197768622",
-      "authorHandle": "@wallstengine",
-      "source": "@wallstengine",
-      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZnMpbYbMAAPDVu.png"
+      "url": "https://x.com/Reuters/status/2133039461537636612",
+      "source": "@Reuters",
+      "authorHandle": "@Reuters",
+      "avatar": "https://pbs.twimg.com/profile_images/1874154135869616128/nJDmubGJ_400x400.jpg"
     },
     {
       "emoji": "🇨🇦",
       "headline": "Canada's cyber spy agency tells citizens to keep emergency cash at home as AI supercharges cyberattacks",
-      "url": "https://x.com/Cointelegraph/status/2133044639481401788",
-      "authorHandle": "@Cointelegraph",
-      "source": "@Cointelegraph",
-      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZoYy5eXwAEW-4V.jpg"
+      "url": "https://x.com/RestrainedDepth/status/2132988693077999848",
+      "source": "@RestrainedDepth",
+      "authorHandle": "@RestrainedDepth",
+      "avatar": "https://pbs.twimg.com/profile_images/2098172799231877120/kdEJDE-l_400x400.jpg"
     },
     {
       "emoji": "🏯",
-      "headline": "Metaplanet sends 8,410 BTC, worth $384.5M, to Coinbase Prime",
-      "url": "https://x.com/TheBlockCo/status/2132928341460361351",
-      "authorHandle": "@TheBlockCo",
-      "source": "@TheBlockCo",
-      "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZmvBRRbsAAiRyH.png"
+      "headline": "Metaplanet sends 8,410 BTC worth $384.5M to Coinbase Prime",
+      "url": "https://x.com/MookieNFT/status/2133172245505650858",
+      "source": "@MookieNFT",
+      "authorHandle": "@MookieNFT",
+      "avatar": "https://pbs.twimg.com/profile_images/2104969886388695040/RYEDjSpP_400x400.jpg",
+      "image": "https://pbs.twimg.com/amplify_video_thumb/2133172012608544768/img/JI1Qga-DDZM-u2eW.jpg"
     },
     {
       "emoji": "🔗",
       "headline": "Chainlink brings real-time NYSE stock and ETF data to 70+ blockchains",
-      "url": "https://x.com/Crypto_Briefing/status/2132832455912739076",
-      "authorHandle": "@Crypto_Briefing",
-      "source": "@Crypto_Briefing",
-      "avatar": "https://pbs.twimg.com/profile_images/2117807864051904513/2DVySvBQ_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZlXwJda4AAYlNI.png"
+      "url": "https://x.com/chainlink/status/2132835915202539593",
+      "source": "@chainlink",
+      "authorHandle": "@chainlink",
+      "avatar": "https://pbs.twimg.com/profile_images/1800426318099595264/N7yf_kOD_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZla5onXwAAiliG.jpg"
     },
     {
-      "emoji": "⏩",
+      "emoji": "⛓️",
       "headline": "Ethereum tests faster staking exits as roughly $2B in ETH awaits withdrawal",
-      "url": "https://x.com/CryptoSlate/status/2132924907419738198",
-      "authorHandle": "@CryptoSlate",
-      "source": "@CryptoSlate",
-      "avatar": "https://pbs.twimg.com/profile_images/918797950821720064/s_rTndi0_400x400.jpg"
+      "url": "https://x.com/CryptoNewsXBT/status/2132927789107978544",
+      "source": "@CryptoNewsXBT",
+      "authorHandle": "@CryptoNewsXBT",
+      "avatar": "https://pbs.twimg.com/profile_images/1799083095481864192/KNFvgsEx_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZmuhXcXIAARI7v.jpg"
     }
   ]
 }
