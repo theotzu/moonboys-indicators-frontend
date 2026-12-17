@@ -2,10 +2,15 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { DISCORD_BRIEF_LIMIT, discordBrief, escapeDiscordMarkdown } from "../src/lib/newsPresent.ts";
+import {
+  DISCORD_BRIEF_LIMIT,
+  discordBrief,
+  discordBriefParts,
+  escapeDiscordMarkdown,
+} from "../src/lib/newsPresent.ts";
 
-/** Discord's non-Nitro message limit. A longer paste becomes message.txt. */
-const PASTE_LIMIT = 2000;
+/** Discord Nitro's message limit. A longer post is split into parts. */
+const PASTE_LIMIT = 4000;
 const NEWS_DIR = path.join(process.cwd(), "data", "news");
 const LINK_RE = /\[[^\]]*\]\(<https?:\/\/[^>\s]+>\)/g;
 
@@ -89,7 +94,7 @@ function assertSingleBrief(issue, text, label) {
   };
 }
 
-test("every archived edition brief is one message within Discord's paste limit", (t) => {
+test("every archived edition copies in full, and splits only past 4,000 characters", (t) => {
   const files = fs
     .readdirSync(NEWS_DIR)
     .filter((name) => /^\d{4}-\d{2}-\d{2}\.json$/.test(name))
@@ -98,11 +103,59 @@ test("every archived edition brief is one message within Discord's paste limit",
   for (const file of files) {
     const issue = loadIssue(file);
     const text = discordBrief(issue);
-    const kept = assertSingleBrief(issue, text, `${file} (${issue.date})`);
-    t.diagnostic(
-      `${issue.date}: ${text.length} characters, ${kept.stories} of ${issue.items.length} stories, ${kept.summaries} of ${kept.summariesAvailable} summaries`,
+    const parts = discordBriefParts(issue);
+    const label = `${file} (${issue.date})`;
+    assert.equal(
+      keptPrefix(issue, text),
+      issue.items.length,
+      `${label} dropped a story from the full post`,
+    );
+
+    if (text.length <= PASTE_LIMIT) {
+      const kept = assertSingleBrief(issue, text, label);
+      assert.deepEqual(parts, [text], `${label} should be one unsplit block`);
+      t.diagnostic(
+        `${issue.date}: ${text.length} characters, one block, ${kept.stories} stories, ${kept.summaries} of ${kept.summariesAvailable} summaries`,
+      );
+      continue;
+    }
+
+    assert.ok(parts.length > 1, `${label} should split after ${PASTE_LIMIT} characters`);
+    for (const part of parts) {
+      assert.ok(
+        part.length <= DISCORD_BRIEF_LIMIT,
+        `${label} part is ${part.length} characters (limit ${DISCORD_BRIEF_LIMIT})`,
+      );
+    }
+    assert.equal(parts.join("\n\n"), text, `${label} parts should rebuild the full post`);
+    t.diagnostic(`${issue.date}: ${text.length} characters in ${parts.length} parts`);
+  }
+});
+
+test("2026-12-17 copies as one unsplit block, including the stories after item 11", () => {
+  const issue = loadIssue("2026-12-17.json");
+  const text = discordBrief(issue);
+  const parts = discordBriefParts(issue);
+  assert.equal(parts.length, 1);
+  assert.deepEqual(parts, [text]);
+  assert.ok(
+    text.length > 2000,
+    `the full post is ${text.length} characters, which the old 2,000 limit would have split`,
+  );
+  assert.ok(text.length <= PASTE_LIMIT, `${text.length} exceeds ${PASTE_LIMIT}`);
+  assert.ok(issue.items.length > 11, "the edition should have a story after item 11");
+
+  const item11 = issue.items[10].headline;
+  const item12 = issue.items[11].headline;
+  const last = issue.items.at(-1).headline;
+  for (const headline of [item11, item12, last]) {
+    assert.equal(
+      text.includes(`**${escapeDiscordMarkdown(headline)}**`),
+      true,
+      `missing ${headline}`,
     );
   }
+  assert.equal(text.split("**Thursday, December 17, 2026").length - 1, 1);
 });
 
 test("a short edition stays one message with the current formatting", () => {
@@ -140,8 +193,8 @@ test("a short edition stays one message with the current formatting", () => {
   );
 });
 
-test("summaries are trimmed evenly on word boundaries and links stay whole", () => {
-  const summary = Array.from({ length: 220 }, () => "amber").join(" ");
+test("stories that fit on their own stay whole when the post splits past 4,000 characters", () => {
+  const summary = Array.from({ length: 500 }, () => "amber").join(" ");
   const issue = {
     date: "2026-12-11",
     title: "Trim check",
@@ -166,66 +219,112 @@ test("summaries are trimmed evenly on word boundaries and links stay whole", () 
     ],
   };
   const text = discordBrief(issue);
-  const kept = assertSingleBrief(issue, text, "trim");
-  assert.equal(kept.stories, 2);
-  assert.equal(kept.summaries, 2);
-
-  const [first, second] = storyBlocks(text).map(summaryOf);
-  assert.equal(first, second);
-  assert.match(first, /…$/);
-  assert.match(first, /[a-z]…$/);
-  assert.equal(summary.startsWith(first.slice(0, -1)), true);
-  assert.equal(text.includes(summary), false);
+  const parts = discordBriefParts(issue);
+  assert.ok(text.length > PASTE_LIMIT, `${text.length} should need more than one part`);
+  assert.ok(parts.length > 1);
+  assert.equal(parts.join("\n\n"), text);
+  for (const part of parts) {
+    assert.ok(part.length <= DISCORD_BRIEF_LIMIT, `${part.length} exceeds ${DISCORD_BRIEF_LIMIT}`);
+  }
+  assert.equal(text.includes(summary), true);
+  assert.equal(text.includes("…"), false);
   assert.match(text, /\[One\]\(<https:\/\/example\.com\/one>\)/);
   assert.match(
     text,
     /\[Two\]\(<https:\/\/example\.com\/very-long-story>\) · \[Also\]\(<https:\/\/example\.com\/second-link>\)/,
   );
+  assert.equal(text.includes("**First story**"), true);
+  assert.equal(text.includes("**Second story**"), true);
 });
 
-test("a summary with no word boundary is dropped instead of cut", () => {
-  const text = discordBrief({
+test("a summary with no word boundary is dropped from its part instead of cut", () => {
+  const body = "A".repeat(4000);
+  const issue = {
     date: "2026-12-11",
     title: "Solid word",
     items: [
       {
         emoji: "🪙",
         headline: "First story",
-        body: "A".repeat(4000),
+        body,
         source: "One",
         url: "https://example.com/one",
       },
     ],
-  });
-  assert.ok(text.length <= DISCORD_BRIEF_LIMIT);
+  };
+  const text = discordBrief(issue);
+  const parts = discordBriefParts(issue);
+  assert.ok(text.length > DISCORD_BRIEF_LIMIT);
+  assert.equal(text.includes(body), true);
   assert.match(text, /\*\*First story\*\*/);
   assert.match(text, /\[One\]\(<https:\/\/example\.com\/one>\)/);
-  assert.equal(text.includes("AAA"), false);
-  assert.equal(text.includes("…"), false);
+  assert.ok(parts.length >= 1);
+  for (const part of parts) {
+    assert.ok(part.length <= DISCORD_BRIEF_LIMIT, `${part.length} exceeds ${DISCORD_BRIEF_LIMIT}`);
+    assert.equal(part.includes("AAA"), false);
+    assert.equal(part.includes("…"), false);
+  }
+  const pasted = parts.join("\n\n");
+  assert.match(pasted, /\*\*First story\*\*/);
+  assert.match(pasted, /\[One\]\(<https:\/\/example\.com\/one>\)/);
 });
 
-test("stories are dropped from the end when titles and links alone do not fit", () => {
+test("a long summary is shortened on a word boundary inside its part only", () => {
+  const summary = Array.from({ length: 900 }, () => "amber").join(" ");
+  const issue = {
+    date: "2026-12-11",
+    title: "Word boundary",
+    items: [
+      {
+        emoji: "🪙",
+        headline: "First story",
+        body: summary,
+        source: "One",
+        url: "https://example.com/one",
+      },
+    ],
+  };
+  const text = discordBrief(issue);
+  const parts = discordBriefParts(issue);
+  assert.equal(text.includes(summary), true);
+  assert.ok(text.length > DISCORD_BRIEF_LIMIT);
+  const storyPart = parts.find((part) => part.includes("**First story**"));
+  assert.ok(storyPart);
+  assert.ok(storyPart.length <= DISCORD_BRIEF_LIMIT);
+  assert.equal(storyPart.includes(summary), false);
+  const summaryText = summaryOf(storyPart.slice(storyPart.indexOf("🪙")));
+  assert.match(summaryText, /amber…$/);
+  assert.equal(summary.startsWith(summaryText.slice(0, -1)), true);
+  assert.match(storyPart, /\[One\]\(<https:\/\/example\.com\/one>\)/);
+});
+
+test("every story stays in the full post when the post splits past 4,000 characters", () => {
   const items = Array.from({ length: 30 }, (_, index) => ({
     emoji: "🪙",
     headline: `Story ${String(index + 1).padStart(2, "0")} stays whole`,
-    body: "This summary is removed before any story is dropped from the brief.",
+    body: "This summary stays in the full post and in whichever part can hold the story.",
     source: "Desk",
     url: `https://example.com/${"a".repeat(40)}/${index}`,
   }));
-  const text = discordBrief({
+  const issue = {
     date: "2026-12-12",
     editionLabel: "Weekend Update",
     title: "Overflow",
     items,
-  });
-  const kept = assertSingleBrief({ items }, text, "overflow");
-  assert.ok(kept.stories > 0);
-  assert.ok(kept.stories < items.length);
-  assert.equal(kept.summaries, 0);
+  };
+  const text = discordBrief(issue);
+  const parts = discordBriefParts(issue);
+  assert.ok(text.length > PASTE_LIMIT);
+  assert.ok(parts.length > 1);
+  assert.equal(parts.join("\n\n"), text);
+  assert.equal(keptPrefix(issue, text), items.length);
   assert.match(text, /\*\*Story 01 stays whole\*\*/);
-  assert.equal(text.includes("**Story 30 stays whole**"), false);
-  assert.equal(text.includes("This summary"), false);
+  assert.match(text, /\*\*Story 30 stays whole\*\*/);
+  assert.equal(text.includes("This summary stays"), true);
   assert.equal(text.includes("…"), false);
+  for (const part of parts) {
+    assert.ok(part.length <= DISCORD_BRIEF_LIMIT, `${part.length} exceeds ${DISCORD_BRIEF_LIMIT}`);
+  }
 });
 
 test("escapeDiscordMarkdown escapes Discord markdown characters", () => {
@@ -294,9 +393,9 @@ test("handles with __, *, and ~~ are escaped and their urls are not", () => {
   }
 });
 
-test("escape characters count toward the 1950 limit", () => {
-  const summary = Array.from({ length: 400 }, () => "aa_bb").join(" ");
-  const text = discordBrief({
+test("escape characters count toward the 4,000 limit", () => {
+  const summary = Array.from({ length: 700 }, () => "aa_bb").join(" ");
+  const issue = {
     date: "2026-12-14",
     title: "Limit_check",
     items: [
@@ -308,9 +407,11 @@ test("escape characters count toward the 1950 limit", () => {
         url: "https://x.com/Alexis__Ouellet/status/2132166554980618595",
       },
     ],
-  });
+  };
+  const text = discordBrief(issue);
+  const parts = discordBriefParts(issue);
 
-  assert.ok(text.length <= DISCORD_BRIEF_LIMIT, `${text.length} exceeds ${DISCORD_BRIEF_LIMIT}`);
+  assert.ok(text.length > DISCORD_BRIEF_LIMIT, `${text.length} should count escaped characters`);
   assert.match(text, /aa\\_bb/);
   assert.equal(text.includes("aa_bb"), false);
   assert.equal(
@@ -318,11 +419,15 @@ test("escape characters count toward the 1950 limit", () => {
     true,
   );
   assert.equal(text.includes("(<https://x.com/Alexis\\_\\_Ouellet/"), false);
+  for (const part of parts) {
+    assert.ok(part.length <= DISCORD_BRIEF_LIMIT, `${part.length} exceeds ${DISCORD_BRIEF_LIMIT}`);
+    assert.equal(part.includes("aa_bb"), false);
+  }
 });
 
-test("a title that cannot fit is omitted whole", () => {
-  const headline = "Uncuttitle".repeat(300);
-  const text = discordBrief({
+test("a title that cannot fit is kept in the full post and omitted whole from the parts", () => {
+  const headline = "Uncuttitle".repeat(450);
+  const issue = {
     date: "2026-12-11",
     title: "Too big",
     items: [
@@ -333,9 +438,17 @@ test("a title that cannot fit is omitted whole", () => {
         url: "https://example.com/one",
       },
     ],
-  });
-  assert.ok(text.length <= DISCORD_BRIEF_LIMIT);
-  assert.equal(text.includes("Uncuttitle"), false);
+  };
+  const text = discordBrief(issue);
+  const parts = discordBriefParts(issue);
+  assert.ok(text.length > DISCORD_BRIEF_LIMIT);
+  assert.equal(text.includes(headline), true);
   assert.equal(text.includes("…"), false);
   assert.match(text, /^\*\*Friday, December 11, 2026\*\*/);
+  for (const part of parts) {
+    assert.ok(part.length <= DISCORD_BRIEF_LIMIT);
+    assert.equal(part.includes("Uncuttitle"), false);
+    assert.equal(part.includes("…"), false);
+  }
+  assert.match(parts[0], /^\*\*Friday, December 11, 2026\*\*/);
 });

@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { CopyForDiscordButton } from "@/components/CopyForDiscordButton";
+import { DiscordCopyControls } from "@/components/CopyForDiscordButton";
 import { EditionLabel, NewsItemCard } from "@/components/NewsIssue";
 import { listNewsEditions } from "@/lib/news";
 import {
-  discordBrief,
   editionLabelFor,
   editionPreview,
   formatNewsDate,
@@ -106,7 +105,7 @@ export function DailyNews() {
                 <time dateTime={latestIssue.date}>{formatNewsDate(latestIssue.date)}</time>
               </Link>
               <EditionLabel label={editionLabelFor(latestIssue)} />
-              <CopyForDiscordButton text={discordBrief(latestIssue)} />
+              <DiscordCopyControls issue={latestIssue} />
             </div>
             <h3 className="mt-4 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
               {stripLeadingEmoji(latestIssue.title)}

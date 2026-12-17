@@ -230,8 +230,8 @@ function discordCitation(item: NewsItem): string {
   return source ? escapeDiscordMarkdown(source) : "";
 }
 
-/** One paste, under Discord's 2,000-character limit, with a little headroom. */
-export const DISCORD_BRIEF_LIMIT = 1950;
+/** Discord Nitro allows 4,000 characters in one message. Longer posts are split into parts. */
+export const DISCORD_BRIEF_LIMIT = 4000;
 
 const STORY_GAP = "\n\n";
 
@@ -303,45 +303,114 @@ function storyLine(story: DiscordStory, summaryCap: number | null): string {
 }
 
 /**
- * Neutral Discord brief: bold date (and edition label), italic title, then
- * each story on its own block. No site branding and no bullet list, so
- * Discord keeps a full blank line between stories.
- *
- * Always one message of at most DISCORD_BRIEF_LIMIT characters, including
- * the backslashes added by escapeDiscordMarkdown. Summaries are shortened
- * evenly, on word boundaries, until it fits. If titles and links alone
- * still do not fit, summaries are dropped and stories are removed from the
- * end. Titles and links are never cut.
+ * Shorten one story until it fits in `budget` characters. Summaries shrink
+ * on word boundaries, then drop. Titles and links are never cut. Returns
+ * null when the title and links alone still do not fit.
  */
-export function discordBrief(issue: NewsIssue): string {
-  const header = discordHeader(issue);
-  const stories = issue.items.map(storyParts);
-  const render = (count: number, summaryCap: number | null) =>
-    assemble(
-      header,
-      stories.slice(0, count).map((story) => storyLine(story, summaryCap)),
-    );
+function fitStoryLine(story: DiscordStory, budget: number): string | null {
+  const full = storyLine(story, null);
+  if (full.length <= budget) return full;
 
-  const count = stories.length;
-  const full = render(count, null);
-  if (full.length <= DISCORD_BRIEF_LIMIT) return full;
-
-  const maxBody = stories.reduce((max, story) => Math.max(max, distinctSummary(story).length), 0);
-  let bestCap = -1;
+  const summary = distinctSummary(story);
+  let best: string | null = null;
   let low = 0;
-  let high = maxBody;
+  let high = summary.length;
   while (low <= high) {
     const mid = Math.floor((low + high) / 2);
-    if (render(count, mid).length <= DISCORD_BRIEF_LIMIT) {
-      bestCap = mid;
+    const line = storyLine(story, mid);
+    if (line.length <= budget) {
+      best = line;
       low = mid + 1;
     } else {
       high = mid - 1;
     }
   }
-  if (bestCap >= 0) return render(count, bestCap);
+  if (best) return best;
 
-  let kept = count;
-  while (kept > 0 && render(kept, 0).length > DISCORD_BRIEF_LIMIT) kept -= 1;
-  return render(kept, 0);
+  const bare = storyLine(story, 0);
+  return bare.length <= budget ? bare : null;
+}
+
+function renderBlocks(header: string | null, lines: string[]): string {
+  const blocks = header ? [header, ...lines] : lines;
+  if (blocks.length === 0) return "";
+  return blocks.join(STORY_GAP);
+}
+
+/**
+ * Neutral Discord brief: bold date (and edition label), italic title, then
+ * each story on its own block. No site branding and no bullet list, so
+ * Discord keeps a full blank line between stories.
+ *
+ * This is the whole post, including every story and the full summary.
+ * It may be longer than DISCORD_BRIEF_LIMIT. Escape characters from
+ * escapeDiscordMarkdown count toward that length. discordBriefParts splits
+ * a longer post into pasteable messages.
+ */
+export function discordBrief(issue: NewsIssue): string {
+  const header = discordHeader(issue);
+  const lines = issue.items.map((item) => storyLine(storyParts(item), null));
+  return assemble(header, lines);
+}
+
+/**
+ * Pasteable Discord messages for one edition. One entry when the whole
+ * post fits in DISCORD_BRIEF_LIMIT characters. Otherwise the post is split
+ * on the blank line between stories, and each part is at most that limit.
+ *
+ * Joining the parts with a blank line rebuilds the whole post when every
+ * story fits in a message on its own. A story that is longer than the
+ * limit is shortened inside its part only: summaries shrink on word
+ * boundaries, and a title that still does not fit is left out of the parts.
+ * The main copy control uses discordBrief, so that story stays in the full post.
+ */
+export function discordBriefParts(issue: NewsIssue): string[] {
+  const header = discordHeader(issue);
+  const stories = issue.items.map(storyParts);
+  const lines = stories.map((story) => storyLine(story, null));
+  const full = renderBlocks(header, lines);
+  if (full.length <= DISCORD_BRIEF_LIMIT) return [full];
+
+  const parts: string[] = [];
+  let headerPending = true;
+  let linesInPart: string[] = [];
+
+  const closePart = () => {
+    const text = renderBlocks(headerPending ? header : null, linesInPart);
+    headerPending = false;
+    linesInPart = [];
+    if (text.length > 0) parts.push(text);
+  };
+
+  for (let index = 0; index < stories.length; index += 1) {
+    const line = lines[index];
+    const story = stories[index];
+    const withLine = renderBlocks(headerPending ? header : null, [...linesInPart, line]);
+    if (withLine.length <= DISCORD_BRIEF_LIMIT) {
+      linesInPart.push(line);
+      continue;
+    }
+
+    const fitted = line.length > DISCORD_BRIEF_LIMIT ? fitStoryLine(story, DISCORD_BRIEF_LIMIT) : null;
+    if (fitted) {
+      const withFitted = renderBlocks(headerPending ? header : null, [...linesInPart, fitted]);
+      if (withFitted.length <= DISCORD_BRIEF_LIMIT) {
+        linesInPart.push(fitted);
+        continue;
+      }
+    }
+
+    if (linesInPart.length > 0 || headerPending) closePart();
+
+    if (line.length <= DISCORD_BRIEF_LIMIT) {
+      linesInPart = [line];
+      continue;
+    }
+
+    const alone = fitted ?? fitStoryLine(story, DISCORD_BRIEF_LIMIT);
+    if (alone && alone.length <= DISCORD_BRIEF_LIMIT) linesInPart = [alone];
+  }
+
+  if (linesInPart.length > 0 || (headerPending && parts.length === 0)) closePart();
+  return parts.length > 0 ? parts : [full];
 }
