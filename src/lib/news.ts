@@ -13,6 +13,7 @@ export {
   NEWS_TOPICS,
   TOPIC_EMOJI,
   discordBrief,
+  discordBriefParts,
   editionLabelFor,
   editionPreview,
   formatNewsDate,

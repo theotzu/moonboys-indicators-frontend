@@ -2,11 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { CopyForDiscordButton } from "@/components/CopyForDiscordButton";
+import { DiscordCopyControls } from "@/components/CopyForDiscordButton";
 import { EditionLabel, NewsIssueView } from "@/components/NewsIssue";
 import {
   NEWS_TOPICS,
-  discordBrief,
   editionLabelFor,
   formatNewsDate,
   newsItemTopic,
@@ -152,7 +151,7 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
                   <EditionLabel label={editionLabelFor(issue)} />
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <CopyForDiscordButton text={discordBrief(issue)} />
+                  <DiscordCopyControls issue={issue} />
                   <Link
                     href={`/news/${issue.date}`}
                     className="text-xs font-medium text-faint transition-colors hover:text-btc"

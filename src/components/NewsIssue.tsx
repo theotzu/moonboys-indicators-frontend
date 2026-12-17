@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { CopyForDiscordButton } from "@/components/CopyForDiscordButton";
+import { DiscordCopyControls } from "@/components/CopyForDiscordButton";
 import { TweetImage } from "@/components/TweetImage";
 import { relatedToolFor } from "@/lib/relatedTool";
 import {
-  discordBrief,
   editionLabelFor,
   formatNewsDate,
   newsItemTopic,
@@ -170,7 +169,7 @@ export function NewsIssueView({
             <time dateTime={issue.date}>{formatNewsDate(issue.date)}</time>
             <EditionLabel label={label} />
           </p>
-          <CopyForDiscordButton text={discordBrief(issue)} />
+          <DiscordCopyControls issue={issue} />
         </div>
       ) : null}
       <Title className={`${showDate ? "mt-2" : ""} text-2xl font-bold tracking-tight text-foreground md:text-3xl`}>
