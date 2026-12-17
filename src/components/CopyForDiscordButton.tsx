@@ -4,6 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   discordBrief,
   discordBriefParts,
+  editionShareUrl,
+  formatNewsDateShort,
+  stripLeadingEmoji,
   substackHtml,
   substackPlain,
   type NewsIssue,
@@ -124,6 +127,27 @@ function DiscordIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+function ShareIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <path d="M8.6 13.5 15.4 17.5" />
+      <path d="M15.4 6.5 8.6 10.5" />
+    </svg>
+  );
+}
+
 function SubstackIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -189,6 +213,62 @@ export function CopyForSubstackButton({ issue }: { issue: NewsIssue }) {
   );
 }
 
+function ShareEditionButton({ issue }: { issue: NewsIssue }) {
+  const [feedback, setFeedback] = useState<"copied" | "shared" | null>(null);
+  const timer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+    };
+  }, []);
+
+  function flash(next: "copied" | "shared") {
+    setFeedback(next);
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setFeedback(null), 2000);
+  }
+
+  function share() {
+    const url = editionShareUrl(issue);
+    const title = `Moon Boys News — ${formatNewsDateShort(issue.date)}`;
+    const text = stripLeadingEmoji(issue.title).replace(/\s+/g, " ").trim();
+
+    const finish = async () => {
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title, text, url });
+          flash("shared");
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+        }
+      }
+      await writeClipboard(url);
+      flash("copied");
+    };
+
+    void finish().catch(() => setFeedback(null));
+  }
+
+  const live = feedback === "copied" ? "Link copied" : feedback === "shared" ? "Shared" : "Share edition";
+
+  return (
+    <button
+      type="button"
+      onClick={share}
+      aria-label="Share edition"
+      title="Share edition"
+      className={`relative inline-flex size-8 shrink-0 items-center justify-center rounded-full ${controlClass(feedback !== null)}`}
+    >
+      <span className="sr-only" aria-live="polite">
+        {live}
+      </span>
+      {feedback ? <CheckIcon /> : <ShareIcon />}
+    </button>
+  );
+}
+
 function CopyDiscordPartButton({ text, part }: { text: string; part: number }) {
   const { copied, copy } = useCopyAction(text);
   const label = copied ? "Copied" : `Copy Part ${part}`;
@@ -210,10 +290,11 @@ function CopyDiscordPartButton({ text, part }: { text: string; part: number }) {
 }
 
 /**
- * Discord and Substack copy controls for one edition. The Discord button
+ * Discord, Substack, and share controls for one edition. The Discord button
  * copies the whole plain-text post. Part buttons appear only when that post
  * is longer than Discord's 4,000-character limit. The Substack button copies
- * rich HTML and has its own copied state.
+ * rich HTML. Share uses the system share sheet, or copies the edition link.
+ * Each control keeps its own feedback state.
  */
 export function DiscordCopyControls({ issue }: { issue: NewsIssue }) {
   const text = discordBrief(issue);
@@ -224,6 +305,7 @@ export function DiscordCopyControls({ issue }: { issue: NewsIssue }) {
     <div className="inline-flex min-w-0 max-w-full flex-wrap items-center gap-1.5">
       <CopyForDiscordButton text={text} />
       <CopyForSubstackButton issue={issue} />
+      <ShareEditionButton issue={issue} />
       {split ? (
         <div
           role="group"

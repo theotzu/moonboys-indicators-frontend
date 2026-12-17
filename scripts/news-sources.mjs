@@ -170,8 +170,59 @@ export function itemLinkUrls(item) {
   return urls;
 }
 
-export function validateIssue(issue, label = "edition") {
+function validateSubstackArticle(issue, label) {
+  const article = issue?.substackArticle;
+  if (article == null) return [];
   const errors = [];
+  if (!article || typeof article !== "object" || Array.isArray(article)) {
+    errors.push(`${label}: substackArticle must be an object`);
+    return errors;
+  }
+  if (
+    !Array.isArray(article.intro) ||
+    article.intro.some((paragraph) => typeof paragraph !== "string" || paragraph.trim().length === 0)
+  ) {
+    errors.push(`${label}: substackArticle.intro must be an array of strings`);
+  }
+  if (!Array.isArray(article.sections) || article.sections.length === 0) {
+    errors.push(`${label}: substackArticle.sections must be a non-empty array`);
+  } else {
+    article.sections.forEach((section, index) => {
+      if (typeof section?.heading !== "string" || section.heading.trim().length === 0) {
+        errors.push(`${label}: substackArticle.sections[${index}].heading must be a string`);
+      }
+      const paragraphs = section?.paragraphs;
+      if (
+        !Array.isArray(paragraphs) ||
+        paragraphs.length === 0 ||
+        paragraphs.some((paragraph) => typeof paragraph !== "string" || paragraph.trim().length === 0)
+      ) {
+        errors.push(`${label}: substackArticle.sections[${index}].paragraphs must be a non-empty array of strings`);
+      }
+    });
+  }
+  if (article.quickHits != null) {
+    if (!Array.isArray(article.quickHits)) {
+      errors.push(`${label}: substackArticle.quickHits must be an array`);
+    } else {
+      article.quickHits.forEach((hit, index) => {
+        if (typeof hit?.text !== "string" || hit.text.trim().length === 0) {
+          errors.push(`${label}: substackArticle.quickHits[${index}].text must be a string`);
+        }
+        if (hit?.url != null && typeof hit.url !== "string") {
+          errors.push(`${label}: substackArticle.quickHits[${index}].url must be a string`);
+        }
+        if (hit?.label != null && typeof hit.label !== "string") {
+          errors.push(`${label}: substackArticle.quickHits[${index}].label must be a string`);
+        }
+      });
+    }
+  }
+  return errors;
+}
+
+export function validateIssue(issue, label = "edition") {
+  const errors = [...validateSubstackArticle(issue, label)];
   const owners = new Map();
   const items = Array.isArray(issue?.items) ? issue.items : [];
 

@@ -1,6 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { NewsIssue, NewsItem } from "./newsPresent";
+import {
+  editionThumbnailPath,
+  type NewsIssue,
+  type NewsItem,
+  type SubstackArticle,
+  type SubstackQuickHit,
+  type SubstackSection,
+} from "./newsPresent";
 
 export type {
   NewsIssue,
@@ -17,7 +24,12 @@ export {
   substackHtml,
   substackPlain,
   editionLabelFor,
+  editionPosterBadge,
+  editionThumbnailAlt,
+  editionThumbnailPath,
+  editionThumbnailUrl,
   editionPreview,
+  editionShareUrl,
   formatNewsDate,
   formatNewsDateShort,
   isSaturdayEdition,
@@ -67,6 +79,47 @@ function parseRelatedTool(value: unknown): NewsItem["relatedTool"] {
     return { href, label };
   }
   return undefined;
+}
+
+function parseStringList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    const text = optionalString(entry);
+    return text ? [text] : [];
+  });
+}
+
+function parseSubstackArticle(value: unknown): SubstackArticle | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const record = value as Record<string, unknown>;
+  const intro = parseStringList(record.intro);
+  const sections: SubstackSection[] = Array.isArray(record.sections)
+    ? record.sections.flatMap((section) => {
+        if (!section || typeof section !== "object") return [];
+        const row = section as Record<string, unknown>;
+        const heading = optionalString(row.heading);
+        const paragraphs = parseStringList(row.paragraphs);
+        if (!heading || paragraphs.length === 0) return [];
+        return [{ heading, paragraphs }];
+      })
+    : [];
+  const quickHits: SubstackQuickHit[] = Array.isArray(record.quickHits)
+    ? record.quickHits.flatMap((hit) => {
+        if (!hit || typeof hit !== "object") return [];
+        const row = hit as Record<string, unknown>;
+        const text = optionalString(row.text);
+        if (!text) return [];
+        const url = optionalString(row.url);
+        const label = optionalString(row.label);
+        return [{ text, ...(url ? { url } : {}), ...(label ? { label } : {}) }];
+      })
+    : [];
+  if (intro.length === 0 && sections.length === 0) return undefined;
+  return {
+    intro,
+    sections,
+    ...(quickHits.length > 0 ? { quickHits } : {}),
+  };
 }
 
 function parseIssue(data: unknown, file: string): NewsIssue {
@@ -127,8 +180,58 @@ function parseIssue(data: unknown, file: string): NewsIssue {
     title,
     summary: optionalString(record.summary),
     editionLabel: optionalString(record.editionLabel),
+    thumbnail: optionalString(record.thumbnail),
+    substackArticle: parseSubstackArticle(record.substackArticle),
     items,
   };
+}
+
+/** Pixel size of a static cover, or the generated 1200×630 PNG. */
+export function editionThumbnailDimensions(
+  issue: Pick<NewsIssue, "date" | "thumbnail">,
+): { width: number; height: number } {
+  const thumbnailPath = editionThumbnailPath(issue);
+  return measurePublicImage(thumbnailPath) ?? { width: 1200, height: 630 };
+}
+
+function measurePublicImage(publicPath: string): { width: number; height: number } | undefined {
+  if (!publicPath.startsWith("/news-thumbnails/")) return undefined;
+  const filename = publicPath.slice("/news-thumbnails/".length);
+  if (!/^[\w.-]+$/.test(filename)) return undefined;
+  const file = path.join(process.cwd(), "public", "news-thumbnails", filename);
+  let bytes: Buffer;
+  try {
+    bytes = fs.readFileSync(file);
+  } catch {
+    return undefined;
+  }
+  if (bytes.length >= 24 && bytes[0] === 0x89 && bytes.toString("ascii", 1, 4) === "PNG") {
+    return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+  }
+  let index = 2;
+  while (index + 9 < bytes.length) {
+    if (bytes[index] !== 0xff) break;
+    const marker = bytes[index + 1];
+    if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+      return { width: bytes.readUInt16BE(index + 7), height: bytes.readUInt16BE(index + 5) };
+    }
+    if (marker === 0xd8 || marker === 0xd9) {
+      index += 2;
+      continue;
+    }
+    const length = bytes.readUInt16BE(index + 2);
+    if (length < 2) break;
+    index += 2 + length;
+  }
+  return undefined;
+}
+
+/** Remember a static cover so client code does not have to read the disk. */
+function withResolvedThumbnail(issue: NewsIssue): NewsIssue {
+  const resolved = editionThumbnailPath(issue);
+  if (!resolved.startsWith("/news-thumbnails/")) return issue;
+  if (issue.thumbnail === resolved) return issue;
+  return { ...issue, thumbnail: resolved };
 }
 
 function jsonFiles(): string[] {
@@ -144,7 +247,7 @@ function readIssueFile(file: string): NewsIssue {
   } catch {
     throw new Error(`data/news/${file} is not valid JSON`);
   }
-  return parseIssue(data, file);
+  return withResolvedThumbnail(parseIssue(data, file));
 }
 
 /**

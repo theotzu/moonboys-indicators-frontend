@@ -6,6 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   adjacentNewsEditions,
+  editionThumbnailAlt,
+  editionThumbnailDimensions,
+  editionThumbnailUrl,
   formatNewsDateShort,
   getNewsEdition,
   listNewsDates,
@@ -34,6 +37,10 @@ export async function generateMetadata({ params }: NewsParams): Promise<Metadata
     path: `/news/${edition.date}`,
     type: "article",
     publishedTime: newsPublishedDate(edition.date).toISOString(),
+    image: editionThumbnailUrl(edition),
+    imageAlt: editionThumbnailAlt(edition),
+    imageWidth: editionThumbnailDimensions(edition).width,
+    imageHeight: editionThumbnailDimensions(edition).height,
   });
 }
 

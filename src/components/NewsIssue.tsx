@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DiscordCopyControls } from "@/components/CopyForDiscordButton";
+import { EditionThumbnail } from "@/components/EditionThumbnail";
 import { TweetImage } from "@/components/TweetImage";
 import { relatedToolFor } from "@/lib/relatedTool";
 import {
@@ -152,43 +153,52 @@ export function NewsIssueView({
   issue,
   heading = "h2",
   showDate = true,
+  thumbnailPriority = false,
 }: {
   issue: NewsIssue;
   heading?: "h1" | "h2" | "h3";
   showDate?: boolean;
+  thumbnailPriority?: boolean;
 }) {
   const Title = heading;
   const label = editionLabelFor(issue);
   const title = stripLeadingEmoji(issue.title);
 
   return (
-    <article className="rounded-xl border border-line bg-surface p-5 sm:p-7">
-      {showDate ? (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-btc">
-            <time dateTime={issue.date}>{formatNewsDate(issue.date)}</time>
-            <EditionLabel label={label} />
-          </p>
-          <DiscordCopyControls issue={issue} />
-        </div>
-      ) : null}
-      <Title className={`${showDate ? "mt-2" : ""} text-2xl font-bold tracking-tight text-foreground md:text-3xl`}>
-        {title}
-      </Title>
-      {issue.summary ? (
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{issue.summary}</p>
-      ) : null}
-      {issue.items.length > 0 ? (
-        <ul className="mt-6">
-          {issue.items.map((item, index) => (
-            <NewsItemCard
-              key={`${item.headline}-${index}`}
-              item={item}
-              titleAs={heading === "h3" ? "h4" : "h3"}
-            />
-          ))}
-        </ul>
-      ) : null}
+    <article className="overflow-hidden rounded-xl border border-line bg-surface">
+      <EditionThumbnail
+        issue={issue}
+        priority={thumbnailPriority || heading === "h1"}
+        href={showDate ? undefined : `/news/${issue.date}`}
+      />
+      <div className="p-5 sm:p-7">
+        {showDate ? (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="flex min-w-0 flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-btc">
+              <time dateTime={issue.date}>{formatNewsDate(issue.date)}</time>
+              <EditionLabel label={label} />
+            </p>
+            <DiscordCopyControls issue={issue} />
+          </div>
+        ) : null}
+        <Title className={`${showDate ? "mt-2" : ""} text-2xl font-bold tracking-tight text-foreground md:text-3xl`}>
+          {title}
+        </Title>
+        {issue.summary ? (
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{issue.summary}</p>
+        ) : null}
+        {issue.items.length > 0 ? (
+          <ul className="mt-6">
+            {issue.items.map((item, index) => (
+              <NewsItemCard
+                key={`${item.headline}-${index}`}
+                item={item}
+                titleAs={heading === "h3" ? "h4" : "h3"}
+              />
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </article>
   );
 }

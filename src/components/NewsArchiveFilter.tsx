@@ -138,10 +138,10 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
 
       {visible.length > 0 ? (
         <div className="flex flex-col gap-16">
-          {visible.map(({ issue, items }) => (
+          {visible.map(({ issue, items }, index) => (
             <section key={issue.date} aria-labelledby={`news-${issue.date}`} className="scroll-mt-24">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-3">
+              <div className="mb-4 flex max-w-full flex-wrap items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-3">
                   <h2
                     id={`news-${issue.date}`}
                     className="text-xl font-bold tracking-tight text-foreground md:text-2xl"
@@ -150,7 +150,7 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
                   </h2>
                   <EditionLabel label={editionLabelFor(issue)} />
                 </div>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
                   <DiscordCopyControls issue={issue} />
                   <Link
                     href={`/news/${issue.date}`}
@@ -160,7 +160,12 @@ export function NewsArchiveFilter({ editions }: { editions: NewsIssue[] }) {
                   </Link>
                 </div>
               </div>
-              <NewsIssueView issue={{ ...issue, items }} heading="h3" showDate={false} />
+              <NewsIssueView
+                issue={{ ...issue, items }}
+                heading="h3"
+                showDate={false}
+                thumbnailPriority={index === 0}
+              />
             </section>
           ))}
         </div>
