@@ -174,5 +174,81 @@
       "avatar": "https://pbs.twimg.com/profile_images/2042749771337564160/AgOFPEL3_400x400.jpg",
       "image": "https://pbs.twimg.com/amplify_video_thumb/2133229169509081088/img/crUG7E1rnkxoMcRa.jpg"
     }
-  ]
+  ],
+  "substackArticle": {
+    "intro": [
+      "The financial system and the crypto stack met in the open on Thursday. [X Money](https://x.com/XMoney/status/2133286787787399534) is now officially available to all users in the United States, and [SEC staff](https://x.com/DegenerateNews/status/2133313253250113639) said permissionless crypto lending pools do not involve securities offerings.",
+      "The same day, [Coinbase](https://x.com/coinbase/status/2133199581353828447) launched tokens on Base backed by 11 BlackRock iShares ETFs, including IBIT. A payments product, a staff view on lending, and tokenized fund exposure all landed together."
+    ],
+    "sections": [
+      {
+        "heading": "New rails for money and funds",
+        "paragraphs": [
+          "[X Money](https://x.com/XMoney/status/2133286787787399534) is officially live for all users in the United States. That is the day's consumer headline.",
+          "[SEC staff said](https://x.com/DegenerateNews/status/2133313253250113639) permissionless crypto lending pools do not involve securities offerings. On the product side, [Coinbase launched tokens on Base](https://x.com/coinbase/status/2133199581353828447) backed by 11 BlackRock iShares ETFs, including IBIT, and [Robinhood applied to the OCC](https://x.com/EleanorTerrett/status/2133229756179009579) for a national trust bank charter for crypto custody."
+        ]
+      },
+      {
+        "heading": "Bitcoin on the move",
+        "paragraphs": [
+          "Wallets labelled Strategy [moved 26,967 BTC](https://x.com/lookonchain/status/2133181230552387630), worth about $1.18 billion, to new addresses. On the same tape, [USDT briefly flipped ETH](https://x.com/coinbureau/status/2133179679595241780) as crypto's second-largest token by market cap.",
+          "In the Netherlands, the Dutch Senate [approved a tax of up to 38.5%](https://x.com/LarkDavis/status/2133208064689901874) on unrealized bitcoin and crypto gains."
+        ]
+      },
+      {
+        "heading": "The security file",
+        "paragraphs": [
+          "Justin Drake said the Ethereum Foundation found an unpublished elliptic curve attack [\"much more devastating\"](https://x.com/CoinDesk/status/2133508801290506701) than disclosed ones.",
+          "Zcash's first post-quantum upgrade, NU8, [is set to activate on mainnet on December 17](https://x.com/ZcashFoundation/status/2133504797332382124). Hackers using the AI tool Artex [breached the Justice Department's emergency alert system](https://x.com/KobeissiLetter/status/2133246790933606487) through a Microsoft IIS flaw, and [Google announced Gemini Titanium](https://x.com/Google/status/2133231118652473750), its most advanced dedicated frontier cybersecurity AI model."
+        ]
+      }
+    ],
+    "quickHits": [
+      {
+        "text": "US retail sales held flat in November, while the control group rose 0.7% and beat expectations.",
+        "url": "https://x.com/DeItaone/status/2133193107583709451",
+        "label": "@DeItaone"
+      },
+      {
+        "text": "TSMC picked Brazos County, Texas, for a $22.6 billion semiconductor campus backed by more than $260 million in state grants.",
+        "url": "https://x.com/business/status/2133036929843114136",
+        "label": "@business"
+      },
+      {
+        "text": "SpaceX is developing its own AI chip with Broadcom, Reuters reported.",
+        "url": "https://x.com/Reuters/status/2133308690346479943",
+        "label": "@Reuters"
+      },
+      {
+        "text": "Goldman Sachs and Apollo are weighing a $17 billion chip debt deal for Anthropic.",
+        "url": "https://x.com/KobeissiLetter/status/2133240689022386187",
+        "label": "@KobeissiLetter"
+      },
+      {
+        "text": "OpenAI is seeking to expand its $5.2 billion credit line as some banks push back.",
+        "url": "https://x.com/DeItaone/status/2133220636075884973",
+        "label": "@DeItaone"
+      },
+      {
+        "text": "Databricks is raising $4 billion at a $236 billion valuation, led by TPG, Clearlake, JPMorgan and T. Rowe Price.",
+        "url": "https://x.com/databricks/status/2133193568877420882",
+        "label": "@databricks"
+      },
+      {
+        "text": "A UK war game simulated a rogue AI model seizing data-centre compute and knocking hospital and banking systems offline.",
+        "url": "https://x.com/business/status/2133404363888402750",
+        "label": "@business"
+      },
+      {
+        "text": "Police recovered $200 million in stolen Nvidia chips from two tractor-trailers in California and arrested two men.",
+        "url": "https://x.com/AP/status/2133201915475275782",
+        "label": "@AP"
+      },
+      {
+        "text": "Jensen Huang reportedly admitted, in classified testimony, to relationships with more foreign nationals than previously acknowledged.",
+        "url": "https://x.com/unusual_whales/status/2132994100190458140",
+        "label": "@unusual_whales"
+      }
+    ]
+  }
 }

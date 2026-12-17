@@ -5,6 +5,7 @@ import { NewsArchiveFilter } from "@/components/NewsArchiveFilter";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
   editionThumbnailAlt,
+  editionThumbnailDimensions,
   editionThumbnailUrl,
   getLatestNewsEdition,
   listNewsEditions,
@@ -26,8 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? {
           image: editionThumbnailUrl(latest),
           imageAlt: editionThumbnailAlt(latest),
-          imageWidth: 1200,
-          imageHeight: 630,
+          imageWidth: editionThumbnailDimensions(latest).width,
+          imageHeight: editionThumbnailDimensions(latest).height,
         }
       : {}),
   });

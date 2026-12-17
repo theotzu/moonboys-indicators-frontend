@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import {
   adjacentNewsEditions,
   editionThumbnailAlt,
+  editionThumbnailDimensions,
   editionThumbnailUrl,
   formatNewsDateShort,
   getNewsEdition,
@@ -38,8 +39,8 @@ export async function generateMetadata({ params }: NewsParams): Promise<Metadata
     publishedTime: newsPublishedDate(edition.date).toISOString(),
     image: editionThumbnailUrl(edition),
     imageAlt: editionThumbnailAlt(edition),
-    imageWidth: 1200,
-    imageHeight: 630,
+    imageWidth: editionThumbnailDimensions(edition).width,
+    imageHeight: editionThumbnailDimensions(edition).height,
   });
 }
 

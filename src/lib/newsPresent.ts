@@ -26,6 +26,24 @@ export type NewsItem = {
   };
 };
 
+export type SubstackQuickHit = {
+  text: string;
+  url?: string;
+  label?: string;
+};
+
+export type SubstackSection = {
+  heading: string;
+  paragraphs: string[];
+};
+
+/** Editorial body for the Substack paste. Inline links use `[text](https://x.com/...)`. */
+export type SubstackArticle = {
+  intro: string[];
+  sections: SubstackSection[];
+  quickHits?: SubstackQuickHit[];
+};
+
 export type NewsIssue = {
   date: string;
   title: string;
@@ -37,6 +55,8 @@ export type NewsIssue = {
    * or an absolute http(s) URL. When absent, a file on disk for this date wins.
    */
   thumbnail?: string;
+  /** Written article for Substack. Older editions fall back to a topic brief. */
+  substackArticle?: SubstackArticle;
   items: NewsItem[];
 };
 
@@ -633,34 +653,133 @@ function substackFooterPlain(): string[] {
   ];
 }
 
-/**
- * Plain-text fallback for the Substack clipboard item. Same edition as
- * substackHtml, without markup.
- */
-export function substackPlain(issue: NewsIssue): string {
+const INLINE_LINK_RE = /\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g;
+
+type InlinePart = { kind: "text"; text: string } | { kind: "link"; label: string; href: string };
+
+/** Markdown links survive only when they are original X posts. Other URLs become plain words. */
+function inlineParts(value: string): InlinePart[] {
+  const parts: InlinePart[] = [];
+  let cursor = 0;
+  for (const match of value.matchAll(INLINE_LINK_RE)) {
+    const index = match.index ?? 0;
+    if (index > cursor) parts.push({ kind: "text", text: value.slice(cursor, index) });
+    const href = originalPostUrl(match[2]);
+    if (href) parts.push({ kind: "link", label: match[1], href });
+    else parts.push({ kind: "text", text: match[1] });
+    cursor = index + match[0].length;
+  }
+  if (cursor < value.length) parts.push({ kind: "text", text: value.slice(cursor) });
+  return parts;
+}
+
+function inlineHtml(value: string): string {
+  return inlineParts(value)
+    .map((part) =>
+      part.kind === "text"
+        ? escapeHtml(part.text)
+        : `<a href="${escapeHtml(part.href)}" style="color:${BITCOIN_ORANGE};text-decoration:underline;">${escapeHtml(part.label)}</a>`,
+    )
+    .join("");
+}
+
+function inlinePlain(value: string): string {
+  return inlineParts(value)
+    .map((part) => (part.kind === "text" ? part.text : `${part.label} (${part.href})`))
+    .join("");
+}
+
+function linkHtml(label: string, href: string): string {
+  return `<a href="${escapeHtml(href)}" style="color:${BITCOIN_ORANGE};text-decoration:underline;">${escapeHtml(label)}</a>`;
+}
+
+function quickHitLink(hit: SubstackQuickHit): { label: string; href: string } | undefined {
+  const href = originalPostUrl(hit.url);
+  if (!href) return undefined;
+  if (inlineParts(hit.text).some((part) => part.kind === "link" && part.href === href)) return undefined;
+  const label = oneLine(hit.label ?? "") || postLabel(undefined, href);
+  return { label, href };
+}
+
+function groupedStories(issue: NewsIssue): { topic: NewsTopic; items: NewsItem[] }[] {
+  const groups: { topic: NewsTopic; items: NewsItem[] }[] = [];
+  for (const item of issue.items) {
+    const topic = newsItemTopic(item);
+    const group = groups.find((entry) => entry.topic === topic);
+    if (group) group.items.push(item);
+    else groups.push({ topic, items: [item] });
+  }
+  return groups;
+}
+
+function storyPlainLines(item: NewsItem): string[] {
+  const headline = storyHeadline(item);
+  const lines = [headline];
+  const body = storyBody(item, headline);
+  if (body) lines.push(body);
+  for (const post of storyPosts(item)) lines.push(`${post.label}: ${post.href}`);
+  return lines;
+}
+
+function articlePlain(article: SubstackArticle): string {
+  const lines: string[] = [];
+  for (const paragraph of article.intro) {
+    const text = inlinePlain(paragraph).trim();
+    if (text) lines.push(text, "");
+  }
+  for (const section of article.sections) {
+    lines.push(section.heading, "");
+    for (const paragraph of section.paragraphs) {
+      const text = inlinePlain(paragraph).trim();
+      if (text) lines.push(text, "");
+    }
+  }
+  const hits = article.quickHits ?? [];
+  if (hits.length > 0) {
+    lines.push("Quick hits", "");
+    for (const hit of hits) {
+      const text = inlinePlain(hit.text).trim();
+      const link = quickHitLink(hit);
+      const line = link ? `${text} (${link.label}: ${link.href})` : text;
+      if (line) lines.push(`- ${line}`);
+    }
+    lines.push("");
+  }
+  lines.push(...substackFooterPlain());
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd();
+}
+
+function briefPlain(issue: NewsIssue): string {
   const lines: string[] = ["Moon Boys News", substackIntro(issue), ""];
   const title = editionTitle(issue);
   if (title) lines.push(title, "");
   const lede = editionLede(issue);
   if (lede) lines.push(lede, "");
 
-  for (const item of issue.items) {
-    const headline = storyHeadline(item);
-    lines.push(headline);
-    const body = storyBody(item, headline);
-    if (body) lines.push(body);
-    for (const post of storyPosts(item)) lines.push(`${post.label}: ${post.href}`);
-    lines.push("");
+  for (const group of groupedStories(issue)) {
+    lines.push(group.topic, "");
+    for (const item of group.items) {
+      lines.push(...storyPlainLines(item), "");
+    }
   }
 
   lines.push(...substackFooterPlain());
   return lines.join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
+/**
+ * Plain-text fallback for the Substack clipboard item. Same edition as
+ * substackHtml, without markup. An editorial article is used when the edition
+ * has one. Otherwise stories are grouped by topic.
+ */
+export function substackPlain(issue: NewsIssue): string {
+  return issue.substackArticle ? articlePlain(issue.substackArticle) : briefPlain(issue);
+}
+
 function storyHtml(item: NewsItem): string[] {
   const headline = storyHeadline(item);
   const lines = [
-    `<h2 style="margin:1.15em 0 0.25em;color:${INK};font-weight:700;">${escapeHtml(headline)}</h2>`,
+    `<h3 style="margin:1em 0 0.25em;color:${INK};font-weight:700;">${escapeHtml(headline)}</h3>`,
   ];
   const body = storyBody(item, headline);
   if (body) {
@@ -691,12 +810,40 @@ function substackThumbnailHtml(issue: NewsIssue): string {
   return `<p style="margin:0 0 1em;"><img src="${src}" alt="${alt}" style="max-width:100%;height:auto;border-radius:8px;" /></p>`;
 }
 
-/**
- * Rich HTML for a Substack paste. Black text, Bitcoin-orange links, a Moon
- * Boys News heading, one section per story, and a free-newsletter footer.
- * Story links are original X posts only.
- */
-export function substackHtml(issue: NewsIssue): string {
+function paragraphHtml(text: string): string {
+  return `<p style="margin:0 0 1em;color:${INK};">${inlineHtml(text)}</p>`;
+}
+
+function articleHtml(issue: NewsIssue, article: SubstackArticle): string[] {
+  const blocks = [substackThumbnailHtml(issue)];
+  for (const paragraph of article.intro) {
+    if (paragraph.trim()) blocks.push(paragraphHtml(paragraph));
+  }
+  for (const section of article.sections) {
+    blocks.push(
+      `<h2 style="margin:1.4em 0 0.4em;color:${INK};font-weight:700;">${escapeHtml(section.heading)}</h2>`,
+    );
+    for (const paragraph of section.paragraphs) {
+      if (paragraph.trim()) blocks.push(paragraphHtml(paragraph));
+    }
+  }
+  const hits = article.quickHits ?? [];
+  if (hits.length > 0) {
+    blocks.push(`<h2 style="margin:1.4em 0 0.4em;color:${INK};font-weight:700;">Quick hits</h2>`);
+    const items = hits
+      .map((hit) => {
+        const link = quickHitLink(hit);
+        const body = link ? `${inlineHtml(hit.text)} ${linkHtml(link.label, link.href)}` : inlineHtml(hit.text);
+        return `<li style="margin:0.35em 0;color:${INK};">${body}</li>`;
+      })
+      .join("");
+    blocks.push(`<ul style="margin:0 0 1em;padding-left:1.2em;color:${INK};">${items}</ul>`);
+  }
+  blocks.push(substackFooterHtml());
+  return blocks;
+}
+
+function briefHtml(issue: NewsIssue): string[] {
   const blocks = [
     substackThumbnailHtml(issue),
     `<h1 style="margin:0 0 0.25em;color:${INK};font-weight:700;">Moon Boys News</h1>`,
@@ -707,12 +854,24 @@ export function substackHtml(issue: NewsIssue): string {
     blocks.push(`<p style="margin:0 0 0.8em;color:${INK};font-weight:700;">${escapeHtml(title)}</p>`);
   }
   const lede = editionLede(issue);
-  if (lede) {
-    blocks.push(`<p style="margin:0 0 1em;color:${INK};">${escapeHtml(lede)}</p>`);
+  if (lede) blocks.push(`<p style="margin:0 0 1em;color:${INK};">${escapeHtml(lede)}</p>`);
+  for (const group of groupedStories(issue)) {
+    blocks.push(
+      `<h2 style="margin:1.4em 0 0.35em;color:${INK};font-weight:700;">${escapeHtml(group.topic)}</h2>`,
+    );
+    for (const item of group.items) blocks.push(...storyHtml(item));
   }
-  for (const item of issue.items) blocks.push(...storyHtml(item));
   blocks.push(substackFooterHtml());
+  return blocks;
+}
 
+/**
+ * Rich HTML for a Substack paste. The thumbnail leads the fragment. Substack
+ * already supplies the post title, so an editorial article does not repeat it.
+ * Older editions are grouped by topic. Links are original X posts only.
+ */
+export function substackHtml(issue: NewsIssue): string {
+  const blocks = issue.substackArticle ? articleHtml(issue, issue.substackArticle) : briefHtml(issue);
   return `<!DOCTYPE html>
 <html lang="en-CA">
 <head><meta charset="utf-8"></head>
