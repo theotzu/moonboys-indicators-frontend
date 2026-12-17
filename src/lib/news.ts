@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { NewsIssue, NewsItem } from "./newsPresent";
+import { editionThumbnailPath, type NewsIssue, type NewsItem } from "./newsPresent";
 
 export type {
   NewsIssue,
@@ -17,7 +17,12 @@ export {
   substackHtml,
   substackPlain,
   editionLabelFor,
+  editionPosterBadge,
+  editionThumbnailAlt,
+  editionThumbnailPath,
+  editionThumbnailUrl,
   editionPreview,
+  editionShareUrl,
   formatNewsDate,
   formatNewsDateShort,
   isSaturdayEdition,
@@ -127,8 +132,17 @@ function parseIssue(data: unknown, file: string): NewsIssue {
     title,
     summary: optionalString(record.summary),
     editionLabel: optionalString(record.editionLabel),
+    thumbnail: optionalString(record.thumbnail),
     items,
   };
+}
+
+/** Remember a static cover so client code does not have to read the disk. */
+function withResolvedThumbnail(issue: NewsIssue): NewsIssue {
+  const resolved = editionThumbnailPath(issue);
+  if (!resolved.startsWith("/news-thumbnails/")) return issue;
+  if (issue.thumbnail === resolved) return issue;
+  return { ...issue, thumbnail: resolved };
 }
 
 function jsonFiles(): string[] {
@@ -144,7 +158,7 @@ function readIssueFile(file: string): NewsIssue {
   } catch {
     throw new Error(`data/news/${file} is not valid JSON`);
   }
-  return parseIssue(data, file);
+  return withResolvedThumbnail(parseIssue(data, file));
 }
 
 /**

@@ -1,12 +1,8 @@
 import { SOCIAL_LINKS } from "@/lib/socials";
-import {
-  absoluteUrl,
-  DEFAULT_OG_IMAGE,
-  SITE_NAME,
-  SITE_URL,
-} from "@/lib/seo";
+import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
 import {
   editionLabelFor,
+  editionThumbnailUrl,
   newsEditionTitle,
   newsPublishedDate,
   type NewsIssue,
@@ -80,7 +76,7 @@ export function newsArticleLd(issue: NewsIssue) {
     articleSection: editionLabelFor(issue) ?? "Moon Boys News",
     author: publisherLd(),
     publisher: publisherLd(),
-    image: [absoluteUrl(DEFAULT_OG_IMAGE)],
+    image: [editionThumbnailUrl(issue)],
     mainEntityOfPage: absoluteUrl(`/news/${issue.date}`),
   };
 }

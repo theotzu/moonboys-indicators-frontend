@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DiscordCopyControls } from "@/components/CopyForDiscordButton";
+import { EditionThumbnail } from "@/components/EditionThumbnail";
 import { EditionLabel, NewsItemCard } from "@/components/NewsIssue";
 import { listNewsEditions } from "@/lib/news";
 import {
@@ -92,9 +93,9 @@ export function DailyNews() {
         </div>
 
         <article className="overflow-hidden rounded-xl border border-btc/40 bg-elevated shadow-[0_0_48px_-16px_rgba(247,147,26,0.35)]">
-          <div className="h-1 bg-gradient-to-r from-btc-hover to-btc" />
+          <EditionThumbnail issue={latestIssue} priority href={`/news/${latestIssue.date}`} />
           <div className="p-5 sm:p-7">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
               <span className="rounded-full bg-btc px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-background">
                 Daily brief
               </span>

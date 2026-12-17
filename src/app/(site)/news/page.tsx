@@ -3,7 +3,12 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsArchiveFilter } from "@/components/NewsArchiveFilter";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getLatestNewsEdition, listNewsEditions } from "@/lib/news";
+import {
+  editionThumbnailAlt,
+  editionThumbnailUrl,
+  getLatestNewsEdition,
+  listNewsEditions,
+} from "@/lib/news";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbLd, graphLd, newsArticleLd } from "@/lib/schema";
 
@@ -11,11 +16,22 @@ const title = "Moon Boys News — Crypto & Macro Roundups";
 const description =
   "Moon Boys News: crypto and macro roundups, published Monday to Saturday at 8:45 AM CT.";
 
-export const metadata: Metadata = pageMetadata({
-  title,
-  description,
-  path: "/news",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const latest = getLatestNewsEdition();
+  return pageMetadata({
+    title,
+    description,
+    path: "/news",
+    ...(latest
+      ? {
+          image: editionThumbnailUrl(latest),
+          imageAlt: editionThumbnailAlt(latest),
+          imageWidth: 1200,
+          imageHeight: 630,
+        }
+      : {}),
+  });
+}
 
 export default function NewsPage() {
   const editions = listNewsEditions();

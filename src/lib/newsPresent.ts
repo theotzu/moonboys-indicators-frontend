@@ -32,6 +32,11 @@ export type NewsIssue = {
   summary?: string;
   /** Shown beside the date. Saturday editions fall back to "Weekend Update". */
   editionLabel?: string;
+  /**
+   * Optional cover. A `/news-thumbnails/` path, a file name in that folder,
+   * or an absolute http(s) URL. When absent, a file on disk for this date wins.
+   */
+  thumbnail?: string;
   items: NewsItem[];
 };
 
@@ -125,6 +130,111 @@ export function formatNewsDateShort(date: string): string {
     year: "numeric",
     timeZone: "UTC",
   }).format(parsed);
+}
+
+const SITE_ORIGIN = "https://www.moonboyspod.com";
+const THUMBNAIL_EXTS = ["jpg", "png", "webp"] as const;
+
+/** Poster and share alt text, for example `Moon Boys News — December 17, 2026`. */
+export function editionThumbnailAlt(issue: Pick<NewsIssue, "date">): string {
+  return `Moon Boys News — ${formatNewsDate(issue.date)}`;
+}
+
+export function editionShareUrl(issue: Pick<NewsIssue, "date">): string {
+  return `${SITE_ORIGIN}/news/${issue.date}`;
+}
+
+/** Badge drawn on the generated thumbnail. */
+export function editionPosterBadge(issue: Pick<NewsIssue, "date" | "editionLabel">): string {
+  const label = editionLabelFor(issue);
+  if (!label || /^daily(\s+edition)?$/i.test(label)) return "DAILY EDITION";
+  if (/weekend/i.test(label)) return "WEEKEND UPDATE";
+  return label.toUpperCase();
+}
+
+/** Headline for the generated thumbnail, with emoji removed so the type stays crisp. */
+export function editionPosterTitle(issue: Pick<NewsIssue, "title">): string {
+  return stripLeadingEmoji(issue.title)
+    .replace(/\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function editionPosterKicker(issue: Pick<NewsIssue, "date">): string {
+  return `MOON BOYS NEWS • ${formatNewsDate(issue.date).toUpperCase()}`;
+}
+
+function normalizeThumbnail(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.includes("..") || trimmed.includes("\\") || /[\s\0]/.test(trimmed)) return undefined;
+  if (/^https?:\/\//i.test(trimmed)) {
+    try {
+      const url = new URL(trimmed);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
+      return url.toString();
+    } catch {
+      return undefined;
+    }
+  }
+  if (/^\/news-thumbnails\/[\w.-]+$/i.test(trimmed)) return trimmed;
+  if (/^\/api\/news-thumbnail\/\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+  if (/^[\w.-]+\.(?:jpe?g|png|webp)$/i.test(trimmed)) return `/news-thumbnails/${trimmed}`;
+  return undefined;
+}
+
+type NodeFs = { existsSync: (file: string) => boolean };
+type NodePath = { join: (...parts: string[]) => string };
+
+/**
+ * `public/news-thumbnails/<date>.jpg`, then `.png`, then `.webp`.
+ * Checked on the server and in Node tests. The browser uses the path stamped
+ * onto the issue when the page was rendered.
+ */
+export function staticNewsThumbnailPath(date: string): string | undefined {
+  if (typeof window !== "undefined") return undefined;
+  if (!DATE_RE.test(date)) return undefined;
+  const getter = (globalThis.process as { getBuiltinModule?: (name: string) => unknown } | undefined)
+    ?.getBuiltinModule;
+  if (typeof getter !== "function" || typeof globalThis.process?.cwd !== "function") return undefined;
+
+  let fs: NodeFs;
+  let nodePath: NodePath;
+  try {
+    fs = getter("node:fs") as NodeFs;
+    nodePath = getter("node:path") as NodePath;
+  } catch {
+    return undefined;
+  }
+  if (typeof fs?.existsSync !== "function" || typeof nodePath?.join !== "function") return undefined;
+
+  const dir = nodePath.join(globalThis.process.cwd(), "public", "news-thumbnails");
+  for (const ext of THUMBNAIL_EXTS) {
+    const filename = `${date}.${ext}`;
+    try {
+      if (fs.existsSync(nodePath.join(dir, filename))) return `/news-thumbnails/${filename}`;
+    } catch {
+      return undefined;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Static cover when one is set or sitting in `public/news-thumbnails`.
+ * Otherwise the generated PNG at `/api/news-thumbnail/<date>`.
+ */
+export function editionThumbnailPath(issue: Pick<NewsIssue, "date" | "thumbnail">): string {
+  const specified = normalizeThumbnail(issue.thumbnail);
+  if (specified) return specified;
+  return staticNewsThumbnailPath(issue.date) ?? `/api/news-thumbnail/${issue.date}`;
+}
+
+/** Absolute thumbnail URL for Substack, Open Graph, and Twitter Card tags. */
+export function editionThumbnailUrl(issue: Pick<NewsIssue, "date" | "thumbnail">): string {
+  const thumbnailPath = editionThumbnailPath(issue);
+  if (thumbnailPath.startsWith("http://") || thumbnailPath.startsWith("https://")) return thumbnailPath;
+  return `${SITE_ORIGIN}${thumbnailPath.startsWith("/") ? thumbnailPath : `/${thumbnailPath}`}`;
 }
 
 /** Document title, for example `Moon Boys News — Dec 12, 2026 (Weekend Update): …`. */
@@ -416,7 +526,7 @@ export function discordBriefParts(issue: NewsIssue): string[] {
 }
 
 /** Public edition archive. The Substack footer links here. */
-export const MOON_BOYS_NEWS_URL = "https://www.moonboyspod.com/news";
+export const MOON_BOYS_NEWS_URL = `${SITE_ORIGIN}/news`;
 
 /** Free Moon Mag newsletter. The Substack footer links here. */
 export const MOON_MAG_SUBSTACK_URL = "https://moonmag.substack.com";
@@ -575,6 +685,12 @@ function substackFooterHtml(): string {
   return `<p style="margin:1.6em 0 0;color:${INK};">Read Moon Boys News at ${news}. Subscribe for free at ${newsletter}.</p>`;
 }
 
+function substackThumbnailHtml(issue: NewsIssue): string {
+  const src = escapeHtml(editionThumbnailUrl(issue));
+  const alt = escapeHtml(editionThumbnailAlt(issue));
+  return `<p style="margin:0 0 1em;"><img src="${src}" alt="${alt}" style="max-width:100%;height:auto;border-radius:8px;" /></p>`;
+}
+
 /**
  * Rich HTML for a Substack paste. Black text, Bitcoin-orange links, a Moon
  * Boys News heading, one section per story, and a free-newsletter footer.
@@ -582,6 +698,7 @@ function substackFooterHtml(): string {
  */
 export function substackHtml(issue: NewsIssue): string {
   const blocks = [
+    substackThumbnailHtml(issue),
     `<h1 style="margin:0 0 0.25em;color:${INK};font-weight:700;">Moon Boys News</h1>`,
     `<p style="margin:0 0 0.8em;color:${BITCOIN_ORANGE};font-weight:700;">${escapeHtml(substackIntro(issue))}</p>`,
   ];

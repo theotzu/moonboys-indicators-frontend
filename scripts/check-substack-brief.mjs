@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { substackHtml, substackPlain } from "../src/lib/newsPresent.ts";
+import {
+  discordBrief,
+  editionThumbnailPath,
+  editionThumbnailUrl,
+  substackHtml,
+  substackPlain,
+} from "../src/lib/newsPresent.ts";
 
 const NEWS_DIR = path.join(process.cwd(), "data", "news");
 const NEWS_URL = "https://www.moonboyspod.com/news";
@@ -104,6 +110,7 @@ test("a short edition pastes as formatted HTML and plain text", () => {
 <head><meta charset="utf-8"></head>
 <body style="color:#000000;">
 <!--StartFragment-->
+<p style="margin:0 0 1em;"><img src="https://www.moonboyspod.com/api/news-thumbnail/2026-12-12" alt="Moon Boys News — Saturday, December 12, 2026" style="max-width:100%;height:auto;border-radius:8px;" /></p>
 <h1 style="margin:0 0 0.25em;color:#000000;font-weight:700;">Moon Boys News</h1>
 <p style="margin:0 0 0.8em;color:#f7931a;font-weight:700;">Saturday, December 12, 2026 — Weekend Update</p>
 <p style="margin:0 0 0.8em;color:#000000;font-weight:700;">Short title</p>
@@ -180,6 +187,10 @@ test("every archived edition copies as one Substack post", () => {
     const label = `${file} (${issue.date})`;
     assertCleanCopy(html, plain, label);
     assert.equal(Array.isArray(html), false, `${label} is one document`);
+    const thumb = editionThumbnailUrl(issue);
+    assert.ok(html.includes(`src="${thumb}"`), `${label} thumbnail ${thumb}`);
+    assert.ok(html.indexOf("<img ") < html.indexOf("<h1"), `${label} thumbnail leads the fragment`);
+    assert.doesNotMatch(discordBrief(issue), /moonboyspod\.com|news-thumbnail/i, `${label} discord copy`);
 
     for (const item of issue.items) {
       assert.ok(plain.includes(item.headline.trim()), `${label} dropped ${item.headline}`);
@@ -188,5 +199,62 @@ test("every archived edition copies as one Substack post", () => {
         assert.ok(plain.includes(href), `${label} plain text missing ${href}`);
       }
     }
+  }
+});
+
+test("thumbnails prefer a static file, then an explicit field, then the generator", () => {
+  const dir = path.join(process.cwd(), "public", "news-thumbnails");
+  fs.mkdirSync(dir, { recursive: true });
+  const jpg = path.join(dir, "2099-03-04.jpg");
+  const png = path.join(dir, "2099-03-04.png");
+  const onlyPng = path.join(dir, "2099-03-05.png");
+  const webp = path.join(dir, "2099-03-07.webp");
+  fs.writeFileSync(jpg, "jpg");
+  fs.writeFileSync(png, "png");
+  fs.writeFileSync(onlyPng, "png");
+  fs.writeFileSync(webp, "webp");
+  try {
+    const both = { date: "2099-03-04", title: "Both", items: [] };
+    assert.equal(editionThumbnailPath(both), "/news-thumbnails/2099-03-04.jpg");
+    assert.equal(
+      editionThumbnailUrl(both),
+      "https://www.moonboyspod.com/news-thumbnails/2099-03-04.jpg",
+    );
+    assert.equal(
+      editionThumbnailPath({ date: "2099-03-05", title: "Png", items: [] }),
+      "/news-thumbnails/2099-03-05.png",
+    );
+    assert.equal(
+      editionThumbnailPath({ date: "2099-03-07", title: "Webp", items: [] }),
+      "/news-thumbnails/2099-03-07.webp",
+    );
+    assert.equal(
+      editionThumbnailPath({
+        date: "2099-03-04",
+        title: "Override",
+        items: [],
+        thumbnail: "custom.webp",
+      }),
+      "/news-thumbnails/custom.webp",
+    );
+    assert.equal(
+      editionThumbnailPath({
+        date: "2099-03-06",
+        title: "None",
+        items: [],
+        thumbnail: "../secret.jpg",
+      }),
+      "/api/news-thumbnail/2099-03-06",
+    );
+    const html = substackHtml({
+      date: "2099-03-05",
+      title: "Png",
+      items: [],
+    });
+    assert.match(html, /src="https:\/\/www\.moonboyspod\.com\/news-thumbnails\/2099-03-05\.png"/);
+    assert.match(html, /alt="Moon Boys News — Thursday, March 5, 2099"/);
+  } finally {
+    for (const file of [jpg, png, onlyPng, webp]) fs.rmSync(file, { force: true });
+    if (fs.existsSync(dir) && fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
   }
 });
