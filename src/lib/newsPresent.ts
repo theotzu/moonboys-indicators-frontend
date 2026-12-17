@@ -414,3 +414,195 @@ export function discordBriefParts(issue: NewsIssue): string[] {
   if (linesInPart.length > 0 || (headerPending && parts.length === 0)) closePart();
   return parts.length > 0 ? parts : [full];
 }
+
+/** Public edition archive. The Substack footer links here. */
+export const MOON_BOYS_NEWS_URL = "https://www.moonboyspod.com/news";
+
+/** Free Moon Mag newsletter. The Substack footer links here. */
+export const MOON_MAG_SUBSTACK_URL = "https://moonmag.substack.com";
+
+const INK = "#000000";
+const BITCOIN_ORANGE = "#f7931a";
+
+const BLOCKED_SOURCE_HOSTS = ["dailybones.com", "chooserich.live"];
+const X_STATUS_RE = /^\/([^/]+)\/status\/(\d+)/i;
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function blockedSourceHost(host: string): boolean {
+  return BLOCKED_SOURCE_HOSTS.some((domain) => host === domain || host.endsWith(`.${domain}`));
+}
+
+/**
+ * Canonical X status URL. Newsletter and aggregator hosts are dropped, and
+ * tracking parameters are removed so the link is the original post.
+ */
+function originalPostUrl(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  let url: URL;
+  try {
+    url = new URL(raw.trim());
+  } catch {
+    return undefined;
+  }
+  if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+  if (blockedSourceHost(host)) return undefined;
+  if (host !== "x.com" && host !== "twitter.com") return undefined;
+  const match = url.pathname.match(X_STATUS_RE);
+  if (!match) return undefined;
+  return `https://x.com/${match[1]}/status/${match[2]}`;
+}
+
+type StoryPost = { href: string; label: string };
+
+function postLabel(preferred: string | undefined, href: string): string {
+  const label = oneLine(preferred ?? "");
+  if (label) return label;
+  const handle = href.match(/^https:\/\/x\.com\/([^/]+)\/status\//)?.[1];
+  return handle ? `@${handle}` : "Original post";
+}
+
+/** Original X posts for one story, in edition order, with duplicates removed. */
+function storyPosts(item: NewsItem): StoryPost[] {
+  const posts: StoryPost[] = [];
+  const seen = new Set<string>();
+  const push = (raw: string | undefined, label: string | undefined) => {
+    const href = originalPostUrl(raw);
+    if (!href) return;
+    const key = href.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    posts.push({ href, label: postLabel(label, href) });
+  };
+
+  push(item.url, item.authorHandle || item.source);
+  for (const link of item.links ?? []) push(link.url, link.label);
+  return posts;
+}
+
+function substackIntro(issue: NewsIssue): string {
+  const label = editionLabelFor(issue);
+  const when = formatNewsDate(issue.date);
+  return label ? `${when} — ${label}` : when;
+}
+
+function editionTitle(issue: NewsIssue): string {
+  return oneLine(stripLeadingEmoji(issue.title));
+}
+
+/** Summary with a redundant "Moon Boys News:" prefix removed. */
+function editionLede(issue: NewsIssue): string {
+  const summary = oneLine(issue.summary ?? "").replace(/^Moon Boys News:\s*/i, "");
+  const title = editionTitle(issue);
+  if (!summary || summary === title) return "";
+  return summary;
+}
+
+function storyHeadline(item: NewsItem): string {
+  return oneLine(stripLeadingEmoji(item.headline));
+}
+
+function storyBody(item: NewsItem, headline: string): string {
+  if (!item.body) return "";
+  const body = oneLine(stripLeadingEmoji(item.body));
+  return body && body !== headline ? body : "";
+}
+
+function substackFooterPlain(): string[] {
+  return [
+    `Read Moon Boys News at ${MOON_BOYS_NEWS_URL}`,
+    `Subscribe for free at ${MOON_MAG_SUBSTACK_URL}`,
+  ];
+}
+
+/**
+ * Plain-text fallback for the Substack clipboard item. Same edition as
+ * substackHtml, without markup.
+ */
+export function substackPlain(issue: NewsIssue): string {
+  const lines: string[] = ["Moon Boys News", substackIntro(issue), ""];
+  const title = editionTitle(issue);
+  if (title) lines.push(title, "");
+  const lede = editionLede(issue);
+  if (lede) lines.push(lede, "");
+
+  for (const item of issue.items) {
+    const headline = storyHeadline(item);
+    lines.push(headline);
+    const body = storyBody(item, headline);
+    if (body) lines.push(body);
+    for (const post of storyPosts(item)) lines.push(`${post.label}: ${post.href}`);
+    lines.push("");
+  }
+
+  lines.push(...substackFooterPlain());
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n");
+}
+
+function storyHtml(item: NewsItem): string[] {
+  const headline = storyHeadline(item);
+  const lines = [
+    `<h2 style="margin:1.15em 0 0.25em;color:${INK};font-weight:700;">${escapeHtml(headline)}</h2>`,
+  ];
+  const body = storyBody(item, headline);
+  if (body) {
+    lines.push(`<p style="margin:0.2em 0;color:${INK};">${escapeHtml(body)}</p>`);
+  }
+  const posts = storyPosts(item);
+  if (posts.length > 0) {
+    const anchors = posts
+      .map(
+        (post) =>
+          `<a href="${escapeHtml(post.href)}" style="color:${BITCOIN_ORANGE};text-decoration:underline;">${escapeHtml(post.label)}</a>`,
+      )
+      .join(" · ");
+    lines.push(`<p style="margin:0.2em 0 0.4em;">${anchors}</p>`);
+  }
+  return lines;
+}
+
+function substackFooterHtml(): string {
+  const news = `<a href="${MOON_BOYS_NEWS_URL}" style="color:${BITCOIN_ORANGE};text-decoration:underline;">${MOON_BOYS_NEWS_URL}</a>`;
+  const newsletter = `<a href="${MOON_MAG_SUBSTACK_URL}" style="color:${BITCOIN_ORANGE};text-decoration:underline;">${MOON_MAG_SUBSTACK_URL}</a>`;
+  return `<p style="margin:1.6em 0 0;color:${INK};">Read Moon Boys News at ${news}. Subscribe for free at ${newsletter}.</p>`;
+}
+
+/**
+ * Rich HTML for a Substack paste. Black text, Bitcoin-orange links, a Moon
+ * Boys News heading, one section per story, and a free-newsletter footer.
+ * Story links are original X posts only.
+ */
+export function substackHtml(issue: NewsIssue): string {
+  const blocks = [
+    `<h1 style="margin:0 0 0.25em;color:${INK};font-weight:700;">Moon Boys News</h1>`,
+    `<p style="margin:0 0 0.8em;color:${BITCOIN_ORANGE};font-weight:700;">${escapeHtml(substackIntro(issue))}</p>`,
+  ];
+  const title = editionTitle(issue);
+  if (title) {
+    blocks.push(`<p style="margin:0 0 0.8em;color:${INK};font-weight:700;">${escapeHtml(title)}</p>`);
+  }
+  const lede = editionLede(issue);
+  if (lede) {
+    blocks.push(`<p style="margin:0 0 1em;color:${INK};">${escapeHtml(lede)}</p>`);
+  }
+  for (const item of issue.items) blocks.push(...storyHtml(item));
+  blocks.push(substackFooterHtml());
+
+  return `<!DOCTYPE html>
+<html lang="en-CA">
+<head><meta charset="utf-8"></head>
+<body style="color:${INK};">
+<!--StartFragment-->
+${blocks.join("\n")}
+<!--EndFragment-->
+</body>
+</html>`;
+}

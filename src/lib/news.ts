@@ -14,6 +14,8 @@ export {
   TOPIC_EMOJI,
   discordBrief,
   discordBriefParts,
+  substackHtml,
+  substackPlain,
   editionLabelFor,
   editionPreview,
   formatNewsDate,
