@@ -1,254 +1,159 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "editionLabel": "Daily Edition",
-  "title": "X Money Goes Live Across the US",
-  "summary": "SEC staff clear permissionless DeFi lending pools, Coinbase tokenizes 11 BlackRock ETFs on Base, and Strategy moves $1.18B in BTC.",
+  "title": "Japan set for highest rates since 1995",
+  "summary": "Bank of Japan is set to hike rates, Micron posts record quarterly revenue, and Bitcoin developers release a quantum upgrade proposal.",
   "items": [
     {
-      "emoji": "🏛️",
-      "headline": "SEC staff say permissionless crypto lending pools do not involve securities offerings",
-      "url": "https://x.com/DegenerateNews/status/2133313253250113639",
-      "source": "@DegenerateNews",
-      "authorHandle": "@DegenerateNews",
-      "avatar": "https://pbs.twimg.com/profile_images/2125911838491541504/159EGiej_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZsNGAdXcAAY3ma.jpg"
+      "emoji": "🇯🇵",
+      "headline": "Bank of Japan set to hike rates to 1.5%, highest since 1995",
+      "url": "https://x.com/wallstengine/status/2133757642254262695",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg"
     },
     {
-      "emoji": "💹",
-      "headline": "Coinbase launches tokens backed by 11 BlackRock iShares ETFs, including IBIT, on Base",
-      "url": "https://x.com/coinbase/status/2133199581353828447",
-      "source": "@coinbase",
-      "authorHandle": "@coinbase",
-      "avatar": "https://pbs.twimg.com/profile_images/2069440039612719104/m-UOfXvz_400x400.png",
-      "image": "https://pbs.twimg.com/media/HZqlQSAWIAEoOCM.png"
-    },
-    {
-      "emoji": "🐋",
-      "headline": "Strategy-labeled wallets move 26,967 BTC worth about $1.18B to new addresses",
-      "url": "https://x.com/lookonchain/status/2133181230552387630",
-      "source": "@lookonchain",
-      "authorHandle": "@lookonchain",
-      "avatar": "https://pbs.twimg.com/profile_images/1551771778472497152/ocyqhsbm_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZqU_1SbAAAVa5L.jpg"
-    },
-    {
-      "emoji": "🏦",
-      "headline": "Robinhood applies to the OCC for a national trust bank charter for crypto custody",
-      "url": "https://x.com/EleanorTerrett/status/2133229756179009579",
-      "source": "@EleanorTerrett",
-      "authorHandle": "@EleanorTerrett",
-      "avatar": "https://pbs.twimg.com/profile_images/1760329013107544064/pV8mk1ev_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZrAl4cWEAMtWyh.jpg"
-    },
-    {
-      "emoji": "💸",
-      "headline": "X Money officially launches to all US users",
-      "url": "https://x.com/XMoney/status/2133286787787399534",
-      "source": "@XMoney",
-      "authorHandle": "@XMoney",
-      "avatar": "https://pbs.twimg.com/profile_images/2041559289458782208/1mGk24um_400x400.jpg",
-      "image": "https://pbs.twimg.com/amplify_video_thumb/2133286423922892801/img/0VLc47_GfxsVWm5V.jpg"
-    },
-    {
-      "emoji": "🛍️",
-      "headline": "US retail sales hold flat in November as the control group rises 0.7%, beating expectations",
-      "url": "https://x.com/DeItaone/status/2133193107583709451",
-      "source": "@DeItaone",
-      "authorHandle": "@DeItaone",
-      "avatar": "https://pbs.twimg.com/profile_images/2088360110095478784/El9anzXH_400x400.jpg"
+      "emoji": "💾",
+      "headline": "Micron posts record $63.61B quarterly revenue and authorizes a $36B buyback increase",
+      "url": "https://x.com/KobeissiLetter/status/2133670095876714535",
+      "source": "@KobeissiLetter",
+      "authorHandle": "@KobeissiLetter",
+      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZxReEdXEAAvx5C.jpg"
     },
     {
       "emoji": "🔐",
-      "headline": "Justin Drake says the Ethereum Foundation found an unpublished elliptic curve attack \"much more devastating\" than disclosed ones",
-      "url": "https://x.com/CoinDesk/status/2133508801290506701",
-      "source": "@CoinDesk",
-      "authorHandle": "@CoinDesk",
-      "avatar": "https://pbs.twimg.com/profile_images/1840920544608165896/niPELF6e_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZu-zE8WkAAUuoX.jpg"
+      "headline": "Bitcoin developers release \"Waystone\" proposal to upgrade Bitcoin's cryptography against quantum threats",
+      "url": "https://x.com/AshCrypto/status/2133692887246258279",
+      "source": "@AshCrypto",
+      "authorHandle": "@AshCrypto",
+      "avatar": "https://pbs.twimg.com/profile_images/1935933861034090496/h_vgXOAw_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZxlsklXMAEckvO.png"
     },
     {
-      "emoji": "🏭",
-      "headline": "TSMC picks Texas' Brazos County for a $22.6B semiconductor campus backed by $260M+ in state grants",
-      "url": "https://x.com/business/status/2133036929843114136",
-      "source": "@business",
-      "authorHandle": "@business",
-      "avatar": "https://pbs.twimg.com/profile_images/1631723279676317709/-fjgaR2p_400x400.jpg"
-    },
-    {
-      "emoji": "🇳🇱",
-      "headline": "Dutch Senate approves up to 38.5% tax on unrealized bitcoin and crypto gains",
-      "url": "https://x.com/LarkDavis/status/2133208064689901874",
-      "source": "@LarkDavis",
-      "authorHandle": "@LarkDavis",
-      "avatar": "https://pbs.twimg.com/profile_images/2059180178723725314/vfC_H4Cn_400x400.jpg"
-    },
-    {
-      "emoji": "🚨",
-      "headline": "Hackers using AI tool Artex breach the Justice Department's emergency alert system via a Microsoft IIS flaw",
-      "url": "https://x.com/KobeissiLetter/status/2133246790933606487",
+      "emoji": "📈",
+      "headline": "S&P 500 closes up 3.2%, adding over $2T in market cap",
+      "url": "https://x.com/KobeissiLetter/status/2133668712972763486",
       "source": "@KobeissiLetter",
       "authorHandle": "@KobeissiLetter",
-      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg"
+      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZxOqGiWIAA6eXZ.jpg"
     },
     {
-      "emoji": "🚀",
-      "headline": "SpaceX is developing its own AI chip with Broadcom, Reuters reports",
-      "url": "https://x.com/Reuters/status/2133308690346479943",
-      "source": "@Reuters",
-      "authorHandle": "@Reuters",
-      "avatar": "https://pbs.twimg.com/profile_images/1874154135869616128/nJDmubGJ_400x400.jpg",
-      "image": "https://pbs.twimg.com/tweet_video_thumb/HZsI8TzW8AAcJFA.jpg"
-    },
-    {
-      "emoji": "🛡️",
-      "headline": "Zcash's first post-quantum upgrade NU8 is set to activate on mainnet December 17",
-      "url": "https://x.com/ZcashFoundation/status/2133504797332382124",
-      "source": "@ZcashFoundation",
-      "authorHandle": "@ZcashFoundation",
-      "avatar": "https://pbs.twimg.com/profile_images/1907788005512708096/_PIO6HkG_400x400.jpg"
-    },
-    {
-      "emoji": "🤖",
-      "headline": "Goldman Sachs and Apollo weigh a $17B chip debt deal for Anthropic",
-      "url": "https://x.com/KobeissiLetter/status/2133240689022386187",
-      "source": "@KobeissiLetter",
-      "authorHandle": "@KobeissiLetter",
-      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg"
-    },
-    {
-      "emoji": "💳",
-      "headline": "OpenAI seeks to expand its $5.2B credit line as some banks push back",
-      "url": "https://x.com/DeItaone/status/2133220636075884973",
+      "emoji": "🇪🇺",
+      "headline": "ECB raises rates by 25 basis points, lifting the deposit rate to 2.75%",
+      "url": "https://x.com/DeItaone/status/2133551599742324940",
       "source": "@DeItaone",
       "authorHandle": "@DeItaone",
       "avatar": "https://pbs.twimg.com/profile_images/2088360110095478784/El9anzXH_400x400.jpg"
     },
     {
-      "emoji": "📈",
-      "headline": "Databricks is raising $4B at a $236B valuation led by TPG, Clearlake, JPMorgan and T. Rowe Price",
-      "url": "https://x.com/databricks/status/2133193568877420882",
-      "source": "@databricks",
-      "authorHandle": "@databricks",
-      "avatar": "https://pbs.twimg.com/profile_images/2070268421615333376/SZUvhQiQ_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZqgPq4XcAAqRJf.jpg"
+      "emoji": "🐋",
+      "headline": "CZ's spokesperson says CZ sold $2B of USD1 and moved proceeds into Bitcoin",
+      "url": "https://x.com/Kalshi_Crypto/status/2133549685835280860",
+      "source": "@Kalshi_Crypto",
+      "authorHandle": "@Kalshi_Crypto",
+      "avatar": "https://pbs.twimg.com/profile_images/2050310076037009408/GkLk4L58_400x400.jpg"
     },
     {
-      "emoji": "⚠️",
-      "headline": "UK war game simulates a rogue AI model seizing data center compute and knocking hospital and banking systems offline",
-      "url": "https://x.com/business/status/2133404363888402750",
-      "source": "@business",
-      "authorHandle": "@business",
-      "avatar": "https://pbs.twimg.com/profile_images/1631723279676317709/-fjgaR2p_400x400.jpg"
+      "emoji": "⚖️",
+      "headline": "Block agrees to pay $964.4M to settle DOJ case over Cash App money laundering failures",
+      "url": "https://x.com/Cointelegraph/status/2133706398471004524",
+      "source": "@Cointelegraph",
+      "authorHandle": "@Cointelegraph",
+      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZxypP8XAAAnLzd.jpg"
     },
     {
-      "emoji": "💵",
-      "headline": "USDT briefly flipped ETH as crypto's second-largest token by market cap",
-      "url": "https://x.com/coinbureau/status/2133179679595241780",
-      "source": "@coinbureau",
-      "authorHandle": "@coinbureau",
-      "avatar": "https://pbs.twimg.com/profile_images/2079205918093508608/-xApH7AJ_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZqR_mVaYAAkyTF.jpg"
+      "emoji": "🛡️",
+      "headline": "US banks face a major wave of AI-powered cyberattacks suspected to originate from China",
+      "url": "https://x.com/BitcoinMagazine/status/2133737544173175193",
+      "source": "@BitcoinMagazine",
+      "authorHandle": "@BitcoinMagazine",
+      "avatar": "https://pbs.twimg.com/profile_images/1444022922377576453/AzvXYXGr_400x400.jpg"
     },
     {
-      "emoji": "🚔",
-      "headline": "Police recover $200M in stolen Nvidia chips from two tractor-trailers in California and arrest two men",
-      "url": "https://x.com/AP/status/2133201915475275782",
-      "source": "@AP",
-      "authorHandle": "@AP",
-      "avatar": "https://pbs.twimg.com/profile_images/1736863672029310976/gzIskvxa_400x400.jpg"
+      "emoji": "🪙",
+      "headline": "Kraken parent Payward extends xPO tokenized stock platform into private markets, targeting $1B",
+      "url": "https://x.com/Payward/status/2133560573501595929",
+      "source": "@Payward",
+      "authorHandle": "@Payward",
+      "avatar": "https://pbs.twimg.com/profile_images/2018685102281105408/2RpnAjth_400x400.jpg"
     },
     {
-      "emoji": "📰",
-      "headline": "Jensen Huang reportedly admits in classified testimony to relationships with more foreign nationals than previously acknowledged",
-      "url": "https://x.com/unusual_whales/status/2132994100190458140",
+      "emoji": "🇬🇧",
+      "headline": "Bank of England unexpectedly holds rates at 4% in a 5-4 vote",
+      "url": "https://x.com/wallstengine/status/2133533089506922949",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg"
+    },
+    {
+      "emoji": "📉",
+      "headline": "US initial jobless claims fall to 181K, beating estimates as housing data and Philly Fed miss",
+      "url": "https://x.com/wallstengine/status/2133555826522833381",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg"
+    },
+    {
+      "emoji": "🏛️",
+      "headline": "Trump says he is \"disappointed so far\" with Fed Chair Kevin Warsh",
+      "url": "https://x.com/wallstengine/status/2133655427242201224",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg"
+    },
+    {
+      "emoji": "🚨",
+      "headline": "US State Department takes some systems offline after a potential cybersecurity incident",
+      "url": "https://x.com/unusual_whales/status/2133620804252524958",
       "source": "@unusual_whales",
       "authorHandle": "@unusual_whales",
       "avatar": "https://pbs.twimg.com/profile_images/1714107328134516736/dLZGJPm7_400x400.png"
     },
     {
-      "emoji": "🛡️",
-      "headline": "Google announces Gemini Titanium, its most advanced dedicated frontier cybersecurity AI model",
-      "url": "https://x.com/Google/status/2133231118652473750",
-      "source": "@Google",
-      "authorHandle": "@Google",
-      "avatar": "https://pbs.twimg.com/profile_images/2042749771337564160/AgOFPEL3_400x400.jpg",
-      "image": "https://pbs.twimg.com/amplify_video_thumb/2133229169509081088/img/crUG7E1rnkxoMcRa.jpg"
+      "emoji": "⚡",
+      "headline": "Solana accelerates post-quantum roadmap, moving mainnet signing and consensus safety to February 2027",
+      "url": "https://x.com/solana/status/2133605046889636017",
+      "source": "@solana",
+      "authorHandle": "@solana",
+      "avatar": "https://pbs.twimg.com/profile_images/2122975201021267968/NEf1JcXR_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZwTx5cXkAE7CkY.jpg"
+    },
+    {
+      "emoji": "🔒",
+      "headline": "Binance unveils post-quantum security roadmap with a $10M commitment",
+      "url": "https://x.com/binance/status/2133602765708697839",
+      "source": "@binance",
+      "authorHandle": "@binance",
+      "avatar": "https://pbs.twimg.com/profile_images/1940131561103347712/f5y2qENu_400x400.jpg"
+    },
+    {
+      "emoji": "🚫",
+      "headline": "KuCoin says it will challenge EU transaction ban under latest Russia sanctions package",
+      "url": "https://x.com/kucoincom/status/2133539541273509958",
+      "source": "@kucoincom",
+      "authorHandle": "@kucoincom",
+      "avatar": "https://pbs.twimg.com/profile_images/1972890046127841281/bpmkOcE-_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZvarITaYAAOcsR.jpg"
+    },
+    {
+      "emoji": "🧊",
+      "headline": "Ledger says customer data was exposed in a third-party breach",
+      "url": "https://x.com/TheBlockCo/status/2133665020320022583",
+      "source": "@TheBlockCo",
+      "authorHandle": "@TheBlockCo",
+      "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZxNBuUaMAAoL5d.jpg"
+    },
+    {
+      "emoji": "🤖",
+      "headline": "OpenAI job posting references retail investors ahead of expected IPO",
+      "url": "https://x.com/unusual_whales/status/2133624013650043184",
+      "source": "@unusual_whales",
+      "authorHandle": "@unusual_whales",
+      "avatar": "https://pbs.twimg.com/profile_images/1714107328134516736/dLZGJPm7_400x400.png"
     }
-  ],
-  "substackArticle": {
-    "intro": [
-      "The financial system and the crypto stack met in the open on Thursday. [X Money](https://x.com/XMoney/status/2133286787787399534) is now officially available to all users in the United States, and [SEC staff](https://x.com/DegenerateNews/status/2133313253250113639) said permissionless crypto lending pools do not involve securities offerings.",
-      "The same day, [Coinbase](https://x.com/coinbase/status/2133199581353828447) launched tokens on Base backed by 11 BlackRock iShares ETFs, including IBIT. A payments product, a staff view on lending, and tokenized fund exposure all landed together."
-    ],
-    "sections": [
-      {
-        "heading": "New rails for money and funds",
-        "paragraphs": [
-          "[X Money](https://x.com/XMoney/status/2133286787787399534) is officially live for all users in the United States. That is the day's consumer headline.",
-          "[SEC staff said](https://x.com/DegenerateNews/status/2133313253250113639) permissionless crypto lending pools do not involve securities offerings. On the product side, [Coinbase launched tokens on Base](https://x.com/coinbase/status/2133199581353828447) backed by 11 BlackRock iShares ETFs, including IBIT, and [Robinhood applied to the OCC](https://x.com/EleanorTerrett/status/2133229756179009579) for a national trust bank charter for crypto custody."
-        ]
-      },
-      {
-        "heading": "Bitcoin on the move",
-        "paragraphs": [
-          "Wallets labelled Strategy [moved 26,967 BTC](https://x.com/lookonchain/status/2133181230552387630), worth about $1.18 billion, to new addresses. On the same tape, [USDT briefly flipped ETH](https://x.com/coinbureau/status/2133179679595241780) as crypto's second-largest token by market cap.",
-          "In the Netherlands, the Dutch Senate [approved a tax of up to 38.5%](https://x.com/LarkDavis/status/2133208064689901874) on unrealized bitcoin and crypto gains."
-        ]
-      },
-      {
-        "heading": "The security file",
-        "paragraphs": [
-          "Justin Drake said the Ethereum Foundation found an unpublished elliptic curve attack [\"much more devastating\"](https://x.com/CoinDesk/status/2133508801290506701) than disclosed ones.",
-          "Zcash's first post-quantum upgrade, NU8, [is set to activate on mainnet on December 17](https://x.com/ZcashFoundation/status/2133504797332382124). Hackers using the AI tool Artex [breached the Justice Department's emergency alert system](https://x.com/KobeissiLetter/status/2133246790933606487) through a Microsoft IIS flaw, and [Google announced Gemini Titanium](https://x.com/Google/status/2133231118652473750), its most advanced dedicated frontier cybersecurity AI model."
-        ]
-      }
-    ],
-    "quickHits": [
-      {
-        "text": "US retail sales held flat in November, while the control group rose 0.7% and beat expectations.",
-        "url": "https://x.com/DeItaone/status/2133193107583709451",
-        "label": "@DeItaone"
-      },
-      {
-        "text": "TSMC picked Brazos County, Texas, for a $22.6 billion semiconductor campus backed by more than $260 million in state grants.",
-        "url": "https://x.com/business/status/2133036929843114136",
-        "label": "@business"
-      },
-      {
-        "text": "SpaceX is developing its own AI chip with Broadcom, Reuters reported.",
-        "url": "https://x.com/Reuters/status/2133308690346479943",
-        "label": "@Reuters"
-      },
-      {
-        "text": "Goldman Sachs and Apollo are weighing a $17 billion chip debt deal for Anthropic.",
-        "url": "https://x.com/KobeissiLetter/status/2133240689022386187",
-        "label": "@KobeissiLetter"
-      },
-      {
-        "text": "OpenAI is seeking to expand its $5.2 billion credit line as some banks push back.",
-        "url": "https://x.com/DeItaone/status/2133220636075884973",
-        "label": "@DeItaone"
-      },
-      {
-        "text": "Databricks is raising $4 billion at a $236 billion valuation, led by TPG, Clearlake, JPMorgan and T. Rowe Price.",
-        "url": "https://x.com/databricks/status/2133193568877420882",
-        "label": "@databricks"
-      },
-      {
-        "text": "A UK war game simulated a rogue AI model seizing data-centre compute and knocking hospital and banking systems offline.",
-        "url": "https://x.com/business/status/2133404363888402750",
-        "label": "@business"
-      },
-      {
-        "text": "Police recovered $200 million in stolen Nvidia chips from two tractor-trailers in California and arrested two men.",
-        "url": "https://x.com/AP/status/2133201915475275782",
-        "label": "@AP"
-      },
-      {
-        "text": "Jensen Huang reportedly admitted, in classified testimony, to relationships with more foreign nationals than previously acknowledged.",
-        "url": "https://x.com/unusual_whales/status/2132994100190458140",
-        "label": "@unusual_whales"
-      }
-    ]
-  }
+  ]
 }
