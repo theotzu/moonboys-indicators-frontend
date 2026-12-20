@@ -157,7 +157,13 @@ export default function SoftwarePage() {
                 {group.products.map((product) => {
                   const card = (
                     <>
-                      <div className="relative aspect-video overflow-hidden border-b border-line bg-background">
+                      <div
+                        className={`relative overflow-hidden border-b border-line bg-background ${
+                          product.image === SLIDES_PRESENTER_TOOL.image
+                            ? "aspect-[16/10]"
+                            : "aspect-video"
+                        }`}
+                      >
                         <Image
                           src={product.image}
                           alt={product.imageAlt}

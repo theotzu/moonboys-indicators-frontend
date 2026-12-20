@@ -186,7 +186,11 @@ function StoreCard({ product }: { product: StoreProduct }) {
       external={product.external}
       className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/25 hover:bg-control"
     >
-      <div className="relative aspect-video overflow-hidden border-b border-line bg-background">
+      <div
+        className={`relative overflow-hidden border-b border-line bg-background ${
+          product.image === SLIDES_PRESENTER_TOOL.image ? "aspect-[16/10]" : "aspect-video"
+        }`}
+      >
         {product.image ? (
           <Image
             src={product.image}
