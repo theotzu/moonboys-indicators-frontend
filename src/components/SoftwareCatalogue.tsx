@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SLIDES_PRESENTER_TOOL } from "@/lib/slidesPresenterTool";
 import { INDICATORS } from "@/lib/indicators";
 import { TOOLS } from "@/components/ToolCards";
 import { ProductPreview, type ProductPreviewView } from "@/components/ProductPreview";
@@ -98,6 +99,7 @@ const MARKET: StoreProduct[] = [
 ];
 
 const CREATOR: StoreProduct[] = [
+  SLIDES_PRESENTER_TOOL,
   {
     id: countdown.id,
     title: countdown.label,

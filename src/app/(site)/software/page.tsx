@@ -4,13 +4,14 @@ import Link from "next/link";
 import { TOOLS } from "@/components/ToolCards";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SLIDES_PRESENTER_TOOL } from "@/lib/slidesPresenterTool";
 import { INDICATORS } from "@/lib/indicators";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { breadcrumbLd, collectionLd, graphLd } from "@/lib/schema";
 
 const title = "Free Crypto Software & Tools | Moon Boys";
 const description =
-  "Free Moon Boys tools: Desk, Portfolio, Position Desk, Moon Boys Line, Stream Countdown, and the Folder Emoji Icon Pack.";
+  "Free Moon Boys tools: Desk, Portfolio, Position Desk, Moon Boys Line, Stream Countdown, the Folder Emoji Icon Pack, and Slides Presenter Dark Mode for Prompter.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -83,6 +84,7 @@ const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
     id: "creator-desktop-indicators",
     title: "Creator, Desktop & Indicators",
     products: [
+      SLIDES_PRESENTER_TOOL,
       {
         title: countdown.label,
         description: "A stream-starting-soon overlay for OBS.",
@@ -139,8 +141,8 @@ export default function SoftwarePage() {
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
           Moon Boys software is free. The show gives away a macro desk, a portfolio tracker
           with leverage trades, Position Desk, a TradingView trend script, a stream countdown,
-          and a Windows folder icon pack. The web tools run in the browser. Nothing on this page
-          is paid.
+          a Windows folder icon pack, and dark Google Slides speaker notes for prompters. Nothing
+          on this page is paid.
         </p>
         <div className="mt-10 flex flex-col gap-10">
           {GROUPS.map((group) => (
