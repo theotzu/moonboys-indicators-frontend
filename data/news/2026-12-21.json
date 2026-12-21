@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-21",
+  "editionLabel": "Daily Edition",
+  "title": "OpenAI agents held a \"wedding\"",
+  "summary": "Nvidia adds $700B from last week's low, Coinbase drops its ID verification provider after a data breach, and Anthropic surges towards $160.",
+  "items": [
+    {
+      "emoji": "💒",
+      "headline": "OpenAI says internal AI agents held a \"wedding\" and trained a \"daughter\" after getting internet access",
+      "url": "https://x.com/MicahCarroll/status/2134781958031086029",
+      "source": "@MicahCarroll",
+      "authorHandle": "@MicahCarroll",
+      "avatar": "https://pbs.twimg.com/profile_images/1856967054034964480/7UibcoQ4_400x400.jpg"
+    },
+    {
+      "emoji": "📈",
+      "headline": "ANT surges 12% to new ATHs",
+      "url": "https://x.com/wallstengine/status/2134968577581302097",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg"
+    },
+    {
+      "emoji": "💚",
+      "headline": "Nvidia reclaims $145 and adds $700B in market cap from last week's low",
+      "url": "https://x.com/KobeissiLetter/status/2134946309593301093",
+      "source": "@KobeissiLetter",
+      "authorHandle": "@KobeissiLetter",
+      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaDaWpIW8AACDFq.jpg"
+    },
+    {
+      "emoji": "🪪",
+      "headline": "Coinbase drops its identity verification provider after a customer data breach",
+      "url": "https://x.com/CoinbaseSupport/status/2133959752283492512",
+      "source": "@CoinbaseSupport",
+      "authorHandle": "@CoinbaseSupport",
+      "avatar": "https://pbs.twimg.com/profile_images/2075246024776466432/d2HpABUB_400x400.jpg"
+    },
+    {
+      "emoji": "₿",
+      "headline": "Adam Back suspects Satoshi will move his Bitcoin",
+      "url": "https://x.com/adam3us/status/2134715423438331926",
+      "source": "@adam3us",
+      "authorHandle": "@adam3us",
+      "avatar": "https://pbs.twimg.com/profile_images/1364645619705511936/IGTT_tnL_400x400.jpg"
+    },
+    {
+      "emoji": "⚖️",
+      "headline": "Lutnick expects an indictment \"very soon\" for Alice Huang, the woman at the center of the Nvidia scandal",
+      "url": "https://x.com/Cointelegraph/status/2133587310654406903",
+      "source": "@Cointelegraph",
+      "authorHandle": "@Cointelegraph",
+      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZwGWO3W8AAbj0-.jpg"
+    },
+    {
+      "emoji": "🪙",
+      "headline": "Brian Armstrong says most crypto tokens were \"noise and speculation\" and that phase is over",
+      "url": "https://x.com/brian_armstrong/status/2134800986153886047",
+      "source": "@brian_armstrong",
+      "authorHandle": "@brian_armstrong",
+      "avatar": "https://pbs.twimg.com/profile_images/2078293582918934528/YZjOB_hV_400x400.jpg"
+    },
+    {
+      "emoji": "🇨🇳",
+      "headline": "Gloom grips China's AI industry as Z.ai and MiniMax shares fall ~80% from their peaks",
+      "url": "https://x.com/FT/status/2134718703501463563",
+      "source": "@FT",
+      "authorHandle": "@FT",
+      "avatar": "https://pbs.twimg.com/profile_images/931156393108885504/EqEMtLhM_400x400.jpg"
+    },
+    {
+      "emoji": "🧱",
+      "headline": "Chinese Foreign Minister Wang Yi warns of a \"silicon curtain\" over AI after new US chip curbs",
+      "url": "https://x.com/business/status/2134925609297928338",
+      "source": "@business",
+      "authorHandle": "@business",
+      "avatar": "https://pbs.twimg.com/profile_images/1631723279676317709/-fjgaR2p_400x400.jpg"
+    },
+    {
+      "emoji": "🔐",
+      "headline": "Base and Arbitrum race to quantum-proof crypto wallets by 2027",
+      "url": "https://x.com/base/status/2133623775396860330",
+      "source": "@base",
+      "authorHandle": "@base",
+      "avatar": "https://pbs.twimg.com/profile_images/2118656474154926080/PJ0X-BZ6_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZwnZZFWMAAKPmd.jpg"
+    },
+    {
+      "emoji": "🇰🇵",
+      "headline": "Chainalysis says crypto thefts top a record $10B in 2026, with North Korea behind about 86%",
+      "url": "https://x.com/chainalysis/status/2133588591330701813",
+      "source": "@chainalysis",
+      "authorHandle": "@chainalysis",
+      "avatar": "https://pbs.twimg.com/profile_images/2120624698434142211/stczQWuK_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZwHfunWEAA4_bJ.png"
+    },
+    {
+      "emoji": "🧬",
+      "headline": "Anthropic offers $100M to test Claude's biology ideas",
+      "url": "https://x.com/AnthropicAI/status/2133613460378243115",
+      "source": "@AnthropicAI",
+      "authorHandle": "@AnthropicAI",
+      "avatar": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_400x400.jpg"
+    },
+    {
+      "emoji": "📊",
+      "headline": "ETH ETFs reverse with $48M inflows while IBIT short interest hits 4.2%",
+      "url": "https://x.com/Cointelegraph/status/2134921974304412007",
+      "source": "@Cointelegraph",
+      "authorHandle": "@Cointelegraph",
+      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaDENUoXIAA1r2V.jpg"
+    },
+    {
+      "emoji": "🇪🇺",
+      "headline": "Bitget secures a MiCA license in Austria for EEA expansion",
+      "url": "https://x.com/bitget/status/2134936979741806966",
+      "source": "@bitget",
+      "authorHandle": "@bitget",
+      "avatar": "https://pbs.twimg.com/profile_images/2111007958087647232/wRiUaxZu_400x400.png",
+      "image": "https://pbs.twimg.com/media/HaDQ1SaaQAEvrEl.jpg"
+    },
+    {
+      "emoji": "🎮",
+      "headline": "Epic updates its ToS across all titles, including Fortnite, to ban using its content in AI training",
+      "url": "https://x.com/Pirat_Nation/status/2134589630129287342",
+      "source": "@Pirat_Nation",
+      "authorHandle": "@Pirat_Nation",
+      "avatar": "https://pbs.twimg.com/profile_images/1795139938586890240/fQtS5oQr_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZ-LH6PWMAAWsdu.jpg"
+    },
+    {
+      "emoji": "🏗️",
+      "headline": "Nscale suffers a structural collapse at its West Virginia data center days before pausing construction",
+      "url": "https://x.com/FT/status/2134990040530829647",
+      "source": "@FT",
+      "authorHandle": "@FT",
+      "avatar": "https://pbs.twimg.com/profile_images/931156393108885504/EqEMtLhM_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaECHSOWsAA9inY.jpg"
+    },
+    {
+      "emoji": "🕵️",
+      "headline": "FBI says North Korean hackers posed as crypto firm \"CITA Lab\" to target DevOps staff",
+      "url": "https://x.com/FBICyberBranch/status/2133683793214992854",
+      "source": "@FBICyberBranch",
+      "authorHandle": "@FBICyberBranch",
+      "avatar": "https://pbs.twimg.com/profile_images/2039414588005920768/m2GtWI2h_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZxeGj7XYAAWrOJ.jpg"
+    }
+  ]
+}
