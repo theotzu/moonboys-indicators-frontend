@@ -118,6 +118,9 @@ const CREATOR: StoreProduct[] = [
     image: iconPack.image,
     imageAlt: iconPack.imageAlt,
   },
+];
+
+const INDICATOR_PRODUCTS: StoreProduct[] = [
   {
     id: line.id,
     title: line.label,
@@ -128,6 +131,11 @@ const CREATOR: StoreProduct[] = [
     imageAlt: `${line.label} preview`,
   },
 ];
+
+const GRID_CLASS = "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3";
+const CENTERED_ROW_CLASS = "flex flex-wrap justify-center gap-4";
+const CENTERED_CARD_CLASS =
+  "flex w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]";
 
 function ProductLink({
   href,
@@ -171,7 +179,7 @@ function CardCopy({ product }: { product: StoreProduct }) {
 function StoreCard({ product }: { product: StoreProduct }) {
   if (product.views) {
     return (
-      <article className="group/card flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-[0_0_0_rgba(247,147,26,0)] transition-[background-color,border-color,box-shadow] duration-300 hover:border-btc/25 hover:bg-control hover:shadow-[0_0_32px_rgba(247,147,26,0.14)]">
+      <article className="group/card flex h-full w-full flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-[0_0_0_rgba(247,147,26,0)] transition-[background-color,border-color,box-shadow] duration-300 hover:border-btc/25 hover:bg-control hover:shadow-[0_0_32px_rgba(247,147,26,0.14)]">
         <ProductPreview href={product.href} title={product.title} views={product.views} />
         <ProductLink href={product.href} external={product.external} className="flex flex-1 flex-col">
           <CardCopy product={product} />
@@ -184,7 +192,7 @@ function StoreCard({ product }: { product: StoreProduct }) {
     <ProductLink
       href={product.href}
       external={product.external}
-      className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/25 hover:bg-control"
+      className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/25 hover:bg-control"
     >
       <div
         className={`relative overflow-hidden border-b border-line bg-background ${
@@ -210,20 +218,32 @@ function Lane({
   title,
   products,
   heading,
+  centered = false,
 }: {
   title: string;
   products: StoreProduct[];
   heading: "h2" | "h3";
+  centered?: boolean;
 }) {
   const Heading = heading;
   return (
     <section className="flex flex-col gap-4">
       <Heading className="text-center text-xs font-bold uppercase tracking-[0.18em] text-btc">{title}</Heading>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => (
-          <StoreCard key={product.id} product={product} />
-        ))}
-      </div>
+      {centered ? (
+        <div className={CENTERED_ROW_CLASS}>
+          {products.map((product) => (
+            <div key={product.id} className={CENTERED_CARD_CLASS}>
+              <StoreCard product={product} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className={GRID_CLASS}>
+          {products.map((product) => (
+            <StoreCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -232,7 +252,8 @@ export function SoftwareCatalogue({ heading = "h2" }: { heading?: "h2" | "h3" })
   return (
     <div className="flex flex-col gap-10">
       <Lane title="Market & Trading" products={MARKET} heading={heading} />
-      <Lane title="Creator, Desktop & Indicators" products={CREATOR} heading={heading} />
+      <Lane title="Creator & Desktop" products={CREATOR} heading={heading} />
+      <Lane title="Indicators" products={INDICATOR_PRODUCTS} heading={heading} centered />
     </div>
   );
 }

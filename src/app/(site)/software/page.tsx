@@ -49,7 +49,17 @@ type SoftwareProduct = {
   imageAlt: string;
 };
 
-const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
+const GRID_CLASS = "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3";
+const CENTERED_ROW_CLASS = "flex flex-wrap justify-center gap-4";
+const CENTERED_CARD_CLASS =
+  "w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]";
+
+const GROUPS: {
+  id: string;
+  title: string;
+  products: SoftwareProduct[];
+  centered?: boolean;
+}[] = [
   {
     id: "market-trading",
     title: "Market & Trading",
@@ -81,8 +91,8 @@ const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
     ],
   },
   {
-    id: "creator-desktop-indicators",
-    title: "Creator, Desktop & Indicators",
+    id: "creator-desktop",
+    title: "Creator & Desktop",
     products: [
       SLIDES_PRESENTER_TOOL,
       {
@@ -101,6 +111,13 @@ const GROUPS: { id: string; title: string; products: SoftwareProduct[] }[] = [
         image: iconPack.image,
         imageAlt: iconPack.imageAlt,
       },
+    ],
+  },
+  {
+    id: "indicators",
+    title: "Indicators",
+    centered: true,
+    products: [
       {
         title: line.label,
         description: "44, 125, and 200-day trend bands for any asset.",
@@ -149,11 +166,13 @@ export default function SoftwarePage() {
             <section key={group.id} className="flex flex-col gap-4" aria-labelledby={group.id}>
               <h2
                 id={group.id}
-                className="text-xs font-bold uppercase tracking-[0.18em] text-btc"
+                className={`text-xs font-bold uppercase tracking-[0.18em] text-btc${
+                  group.centered ? " text-center" : ""
+                }`}
               >
                 {group.title}
               </h2>
-              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className={group.centered ? CENTERED_ROW_CLASS : GRID_CLASS}>
                 {group.products.map((product) => {
                   const card = (
                     <>
@@ -186,7 +205,10 @@ export default function SoftwarePage() {
                   const className =
                     "group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-btc/25 hover:bg-control";
                   return (
-                    <li key={product.href}>
+                    <li
+                      key={product.href}
+                      className={group.centered ? CENTERED_CARD_CLASS : undefined}
+                    >
                       {product.external ? (
                         <a href={product.href} target="_blank" rel="noopener noreferrer" className={className}>
                           {card}
