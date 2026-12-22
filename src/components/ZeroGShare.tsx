@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ZERO_G_OPENSEA_COLLECTION } from "@/lib/zeroGSyndicate";
 
 export const ZERO_G_MINT_SHARE_URL = "https://moonboyspod.com/mint";
 
@@ -63,6 +64,14 @@ export function ZeroGShare() {
         className={shareButtonClass}
       >
         Share on X
+      </a>
+      <a
+        href={ZERO_G_OPENSEA_COLLECTION}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={shareButtonClass}
+      >
+        View on OpenSea
       </a>
       <span className="sr-only" aria-live="polite">
         {copied ? "Copied!" : ""}
