@@ -57,12 +57,28 @@ export function ZeroGMint() {
   }, []);
 
   useEffect(() => {
-    void refreshStats();
+    let cancelled = false;
+
+    async function load() {
+      try {
+        const next = await readZeroGStats();
+        if (cancelled) return;
+        setStats(next);
+        setStatsError(null);
+      } catch {
+        if (!cancelled) setStatsError("Could not read live mint stats from Base.");
+      }
+    }
+
+    void load();
     const timer = window.setInterval(() => {
-      void refreshStats();
+      void load();
     }, 20000);
-    return () => window.clearInterval(timer);
-  }, [refreshStats]);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, []);
 
   useEffect(() => {
     const ethereum = getEthereum();
