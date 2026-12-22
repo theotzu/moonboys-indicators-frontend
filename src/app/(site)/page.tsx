@@ -23,7 +23,9 @@ export default function HomePage() {
         <TradingViewTicker />
       </div>
 
-      <section className="relative overflow-hidden px-6 py-12 md:py-16">
+      <ZeroGSyndicate />
+
+      <section className="relative overflow-hidden border-t border-line px-6 py-12 md:py-16">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-btc/14 blur-[120px]" />
         </div>
@@ -67,7 +69,6 @@ export default function HomePage() {
       </section>
 
       <LatestEpisodes />
-      <ZeroGSyndicate framed />
       <SiteFooter />
     </>
   );
