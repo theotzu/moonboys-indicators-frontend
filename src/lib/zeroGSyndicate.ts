@@ -10,6 +10,8 @@ export const ZERO_G_CHAIN_ID_HEX = "0x2105";
 export const ZERO_G_RPC = "https://mainnet.base.org";
 export const ZERO_G_BASESCAN = `https://basescan.org/address/${ZERO_G_ADDRESS}`;
 export const ZERO_G_OPENSEA = `https://opensea.io/assets/base/${ZERO_G_ADDRESS}`;
+export const ZERO_G_OPENSEA_COLLECTION =
+  "https://opensea.io/collection/zero-g-syndicate-536673868";
 
 export const ZERO_G_MAX_SUPPLY = 444;
 export const ZERO_G_OG_SUPPLY = 84;
