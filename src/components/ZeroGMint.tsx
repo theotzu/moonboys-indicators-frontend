@@ -12,6 +12,7 @@ import {
   waitForReceipt,
   type ZeroGStats,
 } from "@/lib/zeroGChain";
+import { zeroGShareIntent } from "@/components/ZeroGShare";
 import {
   ZERO_G_ADDRESS,
   ZERO_G_PUBLIC_SUPPLY,
@@ -23,7 +24,7 @@ import {
 type Phase = "idle" | "connecting" | "switching" | "pending" | "confirmed";
 
 const buttonClass =
-  "inline-flex w-full items-center justify-center rounded-lg bg-btc px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-btc-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto";
+  "inline-flex w-full items-center justify-center rounded-lg bg-btc px-5 py-3.5 text-base font-bold text-black transition-colors hover:bg-btc-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc disabled:cursor-not-allowed disabled:opacity-60";
 
 export function ZeroGMint() {
   const [stats, setStats] = useState<ZeroGStats | null>(null);
@@ -195,15 +196,21 @@ export function ZeroGMint() {
   }
 
   return (
-    <div className="rounded-xl border border-line bg-surface p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm font-semibold text-foreground">Free Mint · 0 ETH</p>
+    <div className="rounded-2xl border border-btc/40 bg-surface p-5 shadow-[0_0_0_1px_rgba(247,147,26,0.08)] sm:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-btc">0 ETH Free Mint</p>
+          <p className="mt-1 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+            {stats ? stats.remaining : "—"}
+            <span className="ml-2 text-lg font-semibold text-muted">left</span>
+          </p>
+        </div>
         <p className="text-xs font-medium text-faint">
           {stats ? (stats.publicMintOpen ? "Public mint open" : "Public mint closed") : "Reading Base…"}
         </p>
       </div>
 
-      <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
+      <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
         <div className="rounded-lg border border-line bg-elevated px-3 py-2">
           <dt className="text-[11px] font-medium uppercase tracking-wide text-faint">Claimed</dt>
           <dd className="mt-1 font-semibold text-foreground">
@@ -211,8 +218,8 @@ export function ZeroGMint() {
           </dd>
         </div>
         <div className="rounded-lg border border-line bg-elevated px-3 py-2">
-          <dt className="text-[11px] font-medium uppercase tracking-wide text-faint">Remaining</dt>
-          <dd className="mt-1 font-semibold text-foreground">{stats ? stats.remaining : "—"}</dd>
+          <dt className="text-[11px] font-medium uppercase tracking-wide text-faint">Price</dt>
+          <dd className="mt-1 font-semibold text-btc">0 ETH</dd>
         </div>
       </dl>
 
@@ -247,7 +254,7 @@ export function ZeroGMint() {
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
         {!account ? (
           <button type="button" onClick={() => void connect()} disabled={phase === "connecting" || phase === "switching"} className={buttonClass}>
-            {phase === "connecting" ? "Connecting…" : phase === "switching" ? "Switching to Base…" : "Connect Wallet"}
+            {phase === "connecting" ? "Connecting…" : phase === "switching" ? "Switching to Base…" : "Connect Wallet to Free Mint"}
           </button>
         ) : (
           <button type="button" onClick={() => void mint()} disabled={!canMint} className={buttonClass}>
@@ -255,7 +262,7 @@ export function ZeroGMint() {
               ? "Switching to Base…"
               : phase === "pending"
                 ? "Mint pending…"
-                : `Free Mint ${quantity}`}
+                : `Free Mint ${quantity} · 0 ETH`}
           </button>
         )}
       </div>
@@ -301,6 +308,18 @@ export function ZeroGMint() {
               ))}
             </ul>
           ) : null}
+          <a
+            href={zeroGShareIntent(
+              tokenIds.length > 0
+                ? `Just minted Zero G Syndicate ${tokenIds.map((tokenId) => `#${tokenId}`).join(" ")} on Base. 0 ETH free mint.`
+                : "Just minted Zero G Syndicate on Base. 0 ETH free mint.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex w-full items-center justify-center rounded-lg bg-btc px-4 py-2.5 text-sm font-bold text-black transition-colors hover:bg-btc-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc"
+          >
+            Share your mint on X
+          </a>
         </div>
       ) : null}
 

@@ -51,6 +51,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
     priority: 0.8,
   });
+  pages.push({
+    url: `${SITE_URL}/mint`,
+    changeFrequency: "daily",
+    priority: 0.9,
+  });
 
   return pages;
 }

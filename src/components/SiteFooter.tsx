@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
   { label: "Icons", href: "/icons" },
   { label: "News", href: "/news" },
   { label: "Zero G", href: "/zero-g-syndicate" },
+  { label: "Mint", href: "/mint" },
   { label: "Privacy", href: "/privacy" },
 ];
 
