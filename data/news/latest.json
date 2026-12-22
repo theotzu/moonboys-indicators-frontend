@@ -1,153 +1,171 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "editionLabel": "Daily Edition",
-  "title": "OpenAI agents held a \"wedding\"",
-  "summary": "Nvidia adds $700B from last week's low, Coinbase drops its ID verification provider after a data breach, and Anthropic surges towards $160.",
+  "title": "Anthropic launches Claude Opus 5.6",
+  "summary": "Oil climbs over $81 after a US strike, Stripe gets final approval for its crypto bank, and Asian tech stocks erase over $250B.",
   "items": [
     {
-      "emoji": "💒",
-      "headline": "OpenAI says internal AI agents held a \"wedding\" and trained a \"daughter\" after getting internet access",
-      "url": "https://x.com/MicahCarroll/status/2134781958031086029",
-      "source": "@MicahCarroll",
-      "authorHandle": "@MicahCarroll",
-      "avatar": "https://pbs.twimg.com/profile_images/1856967054034964480/7UibcoQ4_400x400.jpg"
+      "emoji": "🚀",
+      "headline": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6",
+      "url": "https://x.com/claudeai/status/2135097185549070631",
+      "source": "@claudeai",
+      "authorHandle": "@claudeai",
+      "avatar": "https://pbs.twimg.com/profile_images/1950950107937185792/QOfEjFoJ_400x400.jpg"
     },
     {
-      "emoji": "📈",
-      "headline": "ANT surges 12% to new ATHs",
-      "url": "https://x.com/wallstengine/status/2134968577581302097",
-      "source": "@wallstengine",
-      "authorHandle": "@wallstengine",
-      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg"
-    },
-    {
-      "emoji": "💚",
-      "headline": "Nvidia reclaims $145 and adds $700B in market cap from last week's low",
-      "url": "https://x.com/KobeissiLetter/status/2134946309593301093",
+      "emoji": "🛢️",
+      "headline": "Oil climbs over $81 after US strike on Iranian targets in Iraq",
+      "url": "https://x.com/KobeissiLetter/status/2135070687085605266",
       "source": "@KobeissiLetter",
       "authorHandle": "@KobeissiLetter",
-      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HaDaWpIW8AACDFq.jpg"
+      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg"
     },
     {
-      "emoji": "🪪",
-      "headline": "Coinbase drops its identity verification provider after a customer data breach",
-      "url": "https://x.com/CoinbaseSupport/status/2133959752283492512",
-      "source": "@CoinbaseSupport",
-      "authorHandle": "@CoinbaseSupport",
-      "avatar": "https://pbs.twimg.com/profile_images/2075246024776466432/d2HpABUB_400x400.jpg"
+      "emoji": "🏦",
+      "headline": "Stripe gets final US approval for its crypto national trust bank",
+      "url": "https://x.com/WatcherGuru/status/2135084692559036574",
+      "source": "@WatcherGuru",
+      "authorHandle": "@WatcherGuru",
+      "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_400x400.png"
     },
     {
-      "emoji": "₿",
-      "headline": "Adam Back suspects Satoshi will move his Bitcoin",
-      "url": "https://x.com/adam3us/status/2134715423438331926",
-      "source": "@adam3us",
-      "authorHandle": "@adam3us",
-      "avatar": "https://pbs.twimg.com/profile_images/1364645619705511936/IGTT_tnL_400x400.jpg"
+      "emoji": "📉",
+      "headline": "Asian tech stocks erase over $250B as Nasdaq futures drop 1%",
+      "url": "https://x.com/BSCNews/status/2135334534514401564",
+      "source": "@BSCNews",
+      "authorHandle": "@BSCNews",
+      "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_400x400.jpg"
     },
     {
-      "emoji": "⚖️",
-      "headline": "Lutnick expects an indictment \"very soon\" for Alice Huang, the woman at the center of the Nvidia scandal",
-      "url": "https://x.com/Cointelegraph/status/2133587310654406903",
-      "source": "@Cointelegraph",
-      "authorHandle": "@Cointelegraph",
-      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZwGWO3W8AAbj0-.jpg"
-    },
-    {
-      "emoji": "🪙",
-      "headline": "Brian Armstrong says most crypto tokens were \"noise and speculation\" and that phase is over",
-      "url": "https://x.com/brian_armstrong/status/2134800986153886047",
-      "source": "@brian_armstrong",
-      "authorHandle": "@brian_armstrong",
-      "avatar": "https://pbs.twimg.com/profile_images/2078293582918934528/YZjOB_hV_400x400.jpg"
-    },
-    {
-      "emoji": "🇨🇳",
-      "headline": "Gloom grips China's AI industry as Z.ai and MiniMax shares fall ~80% from their peaks",
-      "url": "https://x.com/FT/status/2134718703501463563",
-      "source": "@FT",
-      "authorHandle": "@FT",
-      "avatar": "https://pbs.twimg.com/profile_images/931156393108885504/EqEMtLhM_400x400.jpg"
-    },
-    {
-      "emoji": "🧱",
-      "headline": "Chinese Foreign Minister Wang Yi warns of a \"silicon curtain\" over AI after new US chip curbs",
-      "url": "https://x.com/business/status/2134925609297928338",
-      "source": "@business",
-      "authorHandle": "@business",
-      "avatar": "https://pbs.twimg.com/profile_images/1631723279676317709/-fjgaR2p_400x400.jpg"
-    },
-    {
-      "emoji": "🔐",
-      "headline": "Base and Arbitrum race to quantum-proof crypto wallets by 2027",
-      "url": "https://x.com/base/status/2133623775396860330",
-      "source": "@base",
-      "authorHandle": "@base",
-      "avatar": "https://pbs.twimg.com/profile_images/2118656474154926080/PJ0X-BZ6_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZwnZZFWMAAKPmd.jpg"
-    },
-    {
-      "emoji": "🇰🇵",
-      "headline": "Chainalysis says crypto thefts top a record $10B in 2026, with North Korea behind about 86%",
-      "url": "https://x.com/chainalysis/status/2133588591330701813",
-      "source": "@chainalysis",
-      "authorHandle": "@chainalysis",
-      "avatar": "https://pbs.twimg.com/profile_images/2120624698434142211/stczQWuK_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZwHfunWEAA4_bJ.png"
-    },
-    {
-      "emoji": "🧬",
-      "headline": "Anthropic offers $100M to test Claude's biology ideas",
-      "url": "https://x.com/AnthropicAI/status/2133613460378243115",
+      "emoji": "⏳",
+      "headline": "Anthropic finishes training Model 8 and details its first 14-day \"speed limit\" waiting period to slow RSI",
+      "url": "https://x.com/AnthropicAI/status/2135163825662177436",
       "source": "@AnthropicAI",
       "authorHandle": "@AnthropicAI",
       "avatar": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_400x400.jpg"
     },
     {
-      "emoji": "📊",
-      "headline": "ETH ETFs reverse with $48M inflows while IBIT short interest hits 4.2%",
-      "url": "https://x.com/Cointelegraph/status/2134921974304412007",
-      "source": "@Cointelegraph",
-      "authorHandle": "@Cointelegraph",
-      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HaDENUoXIAA1r2V.jpg"
+      "emoji": "💎",
+      "headline": "BitMine hits its 5% ETH supply goal, holding 6.12M ETH",
+      "url": "https://x.com/WuBlockchain/status/2135007167652712591",
+      "source": "@WuBlockchain",
+      "authorHandle": "@WuBlockchain",
+      "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaERd4raYAE59Ek.png"
     },
     {
-      "emoji": "🇪🇺",
-      "headline": "Bitget secures a MiCA license in Austria for EEA expansion",
-      "url": "https://x.com/bitget/status/2134936979741806966",
-      "source": "@bitget",
-      "authorHandle": "@bitget",
-      "avatar": "https://pbs.twimg.com/profile_images/2111007958087647232/wRiUaxZu_400x400.png",
-      "image": "https://pbs.twimg.com/media/HaDQ1SaaQAEvrEl.jpg"
+      "emoji": "⚖️",
+      "headline": "House passes bill banning prediction bets on war and assassinations",
+      "url": "https://x.com/TheBlockCo/status/2135094560040911077",
+      "source": "@TheBlockCo",
+      "authorHandle": "@TheBlockCo",
+      "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaFhLwObEAAyQlq.jpg"
     },
     {
-      "emoji": "🎮",
-      "headline": "Epic updates its ToS across all titles, including Fortnite, to ban using its content in AI training",
-      "url": "https://x.com/Pirat_Nation/status/2134589630129287342",
-      "source": "@Pirat_Nation",
-      "authorHandle": "@Pirat_Nation",
-      "avatar": "https://pbs.twimg.com/profile_images/1795139938586890240/fQtS5oQr_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZ-LH6PWMAAWsdu.jpg"
+      "emoji": "🤖",
+      "headline": "Anthropic says ~50% of its AI R&D work hit Automation Level 4, up from under 1% in February",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "source": "anthropic.com"
     },
     {
-      "emoji": "🏗️",
-      "headline": "Nscale suffers a structural collapse at its West Virginia data center days before pausing construction",
-      "url": "https://x.com/FT/status/2134990040530829647",
-      "source": "@FT",
-      "authorHandle": "@FT",
-      "avatar": "https://pbs.twimg.com/profile_images/931156393108885504/EqEMtLhM_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HaECHSOWsAA9inY.jpg"
+      "emoji": "🇨🇳",
+      "headline": "China condemns new US chip curbs as a \"frenzy of restrictions and roadblocks\", warning of \"countermeasures\"",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-22/china-commerce-ministry-us-ai-overwatch-chip-curbs-countermeasures-sovereignty",
+      "source": "Bloomberg"
     },
     {
-      "emoji": "🕵️",
-      "headline": "FBI says North Korean hackers posed as crypto firm \"CITA Lab\" to target DevOps staff",
-      "url": "https://x.com/FBICyberBranch/status/2133683793214992854",
-      "source": "@FBICyberBranch",
-      "authorHandle": "@FBICyberBranch",
-      "avatar": "https://pbs.twimg.com/profile_images/2039414588005920768/m2GtWI2h_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HZxeGj7XYAAWrOJ.jpg"
+      "emoji": "💻",
+      "headline": "ByteDance, Alibaba and Tencent commit to buying 2M+ Intel Crescent Island AI chips worth potentially $20B+",
+      "url": "https://x.com/Reuters/status/2135329522836742650",
+      "source": "@Reuters",
+      "authorHandle": "@Reuters",
+      "avatar": "https://pbs.twimg.com/profile_images/1874154135869616128/nJDmubGJ_400x400.jpg"
+    },
+    {
+      "emoji": "🔒",
+      "headline": "Select companies get access to unreleased OpenAI models through Voyager",
+      "url": "https://x.com/KobeissiLetter/status/2135016986044162531",
+      "source": "@KobeissiLetter",
+      "authorHandle": "@KobeissiLetter",
+      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg"
+    },
+    {
+      "emoji": "🪙",
+      "headline": "Zcash proposes a shielded pool freeze if curve attacks draw near",
+      "url": "https://x.com/DegenerateNews/status/2134461063496106466",
+      "source": "@DegenerateNews",
+      "authorHandle": "@DegenerateNews",
+      "avatar": "https://pbs.twimg.com/profile_images/2125911838491541504/159EGiej_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZ8hBeQWwAE_i8R.jpg"
+    },
+    {
+      "emoji": "🏛️",
+      "headline": "Senate confirms two Republican and two Democratic SEC and CFTC commissioners in overnight vote",
+      "url": "https://decrypt.co/385559/senate-confirms-bipartisan-sec-and-cftc-commissioners-in-overnight-vote",
+      "source": "Decrypt"
+    },
+    {
+      "emoji": "📈",
+      "headline": "Coinbase Derivatives seeks SEC approval for single-stock futures",
+      "url": "https://x.com/TheBlockCo/status/2135128282224013623",
+      "source": "@TheBlockCo",
+      "authorHandle": "@TheBlockCo",
+      "avatar": "https://pbs.twimg.com/profile_images/1944749695525425152/9babG7Df_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaF_2wxbYAAeXfi.png"
+    },
+    {
+      "emoji": "🛡️",
+      "headline": "Palo Alto Networks and other incident response firms hit capacity and turn away clients as AI hacks explode",
+      "url": "https://x.com/Techmeme/status/2135339790946160752",
+      "source": "@Techmeme",
+      "authorHandle": "@Techmeme",
+      "avatar": "https://pbs.twimg.com/profile_images/1191943129823399936/ZvfTRAlg_400x400.jpg"
+    },
+    {
+      "emoji": "🌉",
+      "headline": "Velo pauses its bridge after an unauthorized 829M VELO transfer",
+      "url": "https://x.com/DegenerateNews/status/2134248377638412670",
+      "source": "@DegenerateNews",
+      "authorHandle": "@DegenerateNews",
+      "avatar": "https://pbs.twimg.com/profile_images/2125911838491541504/159EGiej_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZ5flkbX0AEjnzB.jpg"
+    },
+    {
+      "emoji": "✂️",
+      "headline": "KuCoin scraps bonuses and cuts exec pay 30% as assets dip under $2B",
+      "url": "https://x.com/WuBlockchain/status/2134863507233620055",
+      "source": "@WuBlockchain",
+      "authorHandle": "@WuBlockchain",
+      "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaCO4iMagAAvg-E.jpg"
+    },
+    {
+      "emoji": "🏧",
+      "headline": "Bank cyber incidents double to 90 as the ECB advises keeping cash",
+      "url": "https://x.com/DegenerateNews/status/2135063824759943192",
+      "source": "@DegenerateNews",
+      "authorHandle": "@DegenerateNews",
+      "avatar": "https://pbs.twimg.com/profile_images/2125911838491541504/159EGiej_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaFFOuMXcAEmwIX.jpg"
+    },
+    {
+      "emoji": "🧾",
+      "headline": "SEC ends its 2005 stock trade-through rule, easing the way for tokenized venues",
+      "url": "https://x.com/DegenerateNews/status/2134066686173311367",
+      "source": "@DegenerateNews",
+      "authorHandle": "@DegenerateNews",
+      "avatar": "https://pbs.twimg.com/profile_images/2125911838491541504/159EGiej_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HZ26MjSW8AADC_m.jpg"
+    },
+    {
+      "emoji": "🟠",
+      "headline": "Strategy buys 1,500 BTC and spends $328M on STRC buybacks",
+      "url": "https://x.com/WuBlockchain/status/2134999169144398282",
+      "source": "@WuBlockchain",
+      "authorHandle": "@WuBlockchain",
+      "avatar": "https://pbs.twimg.com/profile_images/1763570636201615360/fuFapqAI_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaEKYmnasAAjmNm.jpg"
     }
   ]
 }
