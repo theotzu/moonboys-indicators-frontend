@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-23",
+  "editionLabel": "Daily Edition",
+  "title": "Claude-written article pumps crypto",
+  "summary": "SpaceX is on track to buy $250B of Nvidia chips, S&P downgrades Nvidia, and Bitcoin surges above $47,000.",
+  "items": [
+    {
+      "emoji": "🔐",
+      "headline": "Anthropic publishes \"crypto-notes\" GitHub repo including Claude-authored notes on Bitcoin and Zcash cryptography upgrades",
+      "url": "https://x.com/BitcoinMagazine/status/2135480147679772990",
+      "source": "@BitcoinMagazine",
+      "authorHandle": "@BitcoinMagazine",
+      "avatar": "https://pbs.twimg.com/profile_images/1444022922377576453/AzvXYXGr_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaK_4G2WAAAXZ1t.jpg"
+    },
+    {
+      "emoji": "🇺🇸",
+      "headline": "Trump says the unanimously passed chip export bill could drive chip stocks \"down very substantially\"",
+      "url": "https://x.com/wallstengine/status/2135539976330977712",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg"
+    },
+    {
+      "emoji": "🚀",
+      "headline": "SpaceX is on track to buy $250B of Nvidia chips in 2027, roughly 36% of Nvidia's projected sales",
+      "url": "https://x.com/DeItaone/status/2135686379287830668",
+      "source": "@DeItaone",
+      "authorHandle": "@DeItaone",
+      "avatar": "https://pbs.twimg.com/profile_images/2088360110095478784/El9anzXH_400x400.jpg"
+    },
+    {
+      "emoji": "🛰️",
+      "headline": "SpaceX catches Starship at the launch tower during Flight 16",
+      "url": "https://x.com/SpaceX/status/2135491927021932996",
+      "source": "@SpaceX",
+      "authorHandle": "@SpaceX",
+      "avatar": "https://pbs.twimg.com/profile_images/1697749409851985920/HbrI04tM_400x400.jpg"
+    },
+    {
+      "emoji": "📉",
+      "headline": "S&P downgrades Nvidia to \"AA-\" with negative outlook, citing governance risk and possible export violations",
+      "url": "https://x.com/KobeissiLetter/status/2135424453416726780",
+      "source": "@KobeissiLetter",
+      "authorHandle": "@KobeissiLetter",
+      "avatar": "https://pbs.twimg.com/profile_images/1975243710846640128/fwYCe67Y_400x400.jpg"
+    },
+    {
+      "emoji": "₿",
+      "headline": "Bitcoin surges above $47,000 as over $110M in crypto shorts get liquidated within an hour",
+      "url": "https://x.com/WatcherGuru/status/2135502918480490983",
+      "source": "@WatcherGuru",
+      "authorHandle": "@WatcherGuru",
+      "avatar": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_400x400.png",
+      "image": "https://pbs.twimg.com/media/HaLUljHXMAAlHk4.jpg"
+    },
+    {
+      "emoji": "🇦🇪",
+      "headline": "Emirati royal backs out of investment in Trump co-owned crypto company ahead of Democratic questioning",
+      "url": "https://x.com/WSJ/status/2135684341728489947",
+      "source": "@WSJ",
+      "authorHandle": "@WSJ",
+      "avatar": "https://pbs.twimg.com/profile_images/971415515754266624/zCX0q9d5_400x400.jpg"
+    },
+    {
+      "emoji": "🤝",
+      "headline": "Circle commits $300M to Variational partnership, bringing the Omni derivatives platform to Arc",
+      "url": "https://x.com/circle/status/2135362216925044955",
+      "source": "@circle",
+      "authorHandle": "@circle",
+      "avatar": "https://pbs.twimg.com/profile_images/1719446730091962368/Bl01sQsB_400x400.png"
+    },
+    {
+      "emoji": "😟",
+      "headline": "US consumer confidence falls to 92.2, the biggest one-month drop in over five years",
+      "url": "https://x.com/wallstengine/status/2135390856316334462",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaJucNqboAEqcK5.jpg"
+    },
+    {
+      "emoji": "🛡️",
+      "headline": "BitMine reportedly forms a post-quantum Ethereum alliance with Coinbase, Kraken and BNY",
+      "url": "https://x.com/BitMNR/status/2135369192752750789",
+      "source": "@BitMNR",
+      "authorHandle": "@BitMNR",
+      "avatar": "https://pbs.twimg.com/profile_images/1947111177974054912/otcTsina_400x400.jpg"
+    },
+    {
+      "emoji": "🤖",
+      "headline": "Axios reports a Tsinghua researcher used GPT-6.3 Astra to find a new attack on cryptography",
+      "url": "https://x.com/axios/status/2135683380792463721",
+      "source": "@axios",
+      "authorHandle": "@axios",
+      "avatar": "https://pbs.twimg.com/profile_images/1641458976049995776/GtO-0zYe_400x400.jpg"
+    },
+    {
+      "emoji": "🕵️",
+      "headline": "ProPublica finds World Liberty Financial funneled $366M to wallets tied to Trump and his sons",
+      "url": "https://x.com/propublica/status/2135497594281328711",
+      "source": "@propublica",
+      "authorHandle": "@propublica",
+      "avatar": "https://pbs.twimg.com/profile_images/2051693641350160384/bkuAhKGQ_400x400.jpg"
+    },
+    {
+      "emoji": "🤗",
+      "headline": "Nvidia reportedly puts $26B into open AI models and agrees to buy Hugging Face for $12.9B",
+      "url": "https://x.com/BullTheoryio/status/2135448124516925951",
+      "source": "@BullTheoryio",
+      "authorHandle": "@BullTheoryio",
+      "avatar": "https://pbs.twimg.com/profile_images/1954300142812581888/HkIuVtQ6_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaKisVOaYAA_VxW.jpg"
+    },
+    {
+      "emoji": "🌐",
+      "headline": "Meta launches Muse Network, letting Muse AI companions collaborate on tasks",
+      "url": "https://x.com/Muse/status/2135114649427116080",
+      "source": "@Muse",
+      "authorHandle": "@Muse",
+      "avatar": "https://pbs.twimg.com/profile_images/2118391505811329024/lN2GzKvh_400x400.jpg"
+    },
+    {
+      "emoji": "🇳🇱",
+      "headline": "ASML warns US export curbs could worsen chip shortages and boost China's chipmaking push",
+      "url": "https://x.com/CNBC/status/2135283056244076872",
+      "source": "@CNBC",
+      "authorHandle": "@CNBC",
+      "avatar": "https://pbs.twimg.com/profile_images/1999829242431811587/iTRuu0Me_400x400.jpg"
+    },
+    {
+      "emoji": "💼",
+      "headline": "SAP enters exclusive talks to acquire AI planning startup Pigment for about $3B",
+      "url": "https://x.com/business/status/2135306897699844308",
+      "source": "@business",
+      "authorHandle": "@business",
+      "avatar": "https://pbs.twimg.com/profile_images/1631723279676317709/-fjgaR2p_400x400.jpg"
+    },
+    {
+      "emoji": "👻",
+      "headline": "Vitalik Buterin publishes draft EIP-8288 for private account abstraction on Ethereum",
+      "url": "https://x.com/VitalikButerin/status/2135383223748407527",
+      "source": "@VitalikButerin",
+      "authorHandle": "@VitalikButerin",
+      "avatar": "https://pbs.twimg.com/profile_images/2042521108067352576/3rv2_9m1_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaJnQ6facAACnfI.jpg"
+    },
+    {
+      "emoji": "👔",
+      "headline": "Jensen Huang says Nvidia built an \"interim chief operating team\" in case he cannot lead",
+      "url": "https://x.com/StockMKTNewz/status/2135405600875958622",
+      "source": "@StockMKTNewz",
+      "authorHandle": "@StockMKTNewz",
+      "avatar": "https://pbs.twimg.com/profile_images/1366208150211350534/GfAPwpyD_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaJ8EyIWUAACkv7.jpg"
+    },
+    {
+      "emoji": "🏛️",
+      "headline": "Bipartisan House leaders urge financial firms to adopt post-quantum cryptography immediately",
+      "url": "https://x.com/BitcoinMagazine/status/2135531704152666364",
+      "source": "@BitcoinMagazine",
+      "authorHandle": "@BitcoinMagazine",
+      "avatar": "https://pbs.twimg.com/profile_images/1444022922377576453/AzvXYXGr_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaLtxv5X0AAb1a2.jpg"
+    },
+    {
+      "emoji": "⚛️",
+      "headline": "Ethereum developers agree to adopt pq-orbit, concentrating finalization among up to 6,144 large validators",
+      "url": "https://x.com/MartiniGuyYT/status/2135643669940314192",
+      "source": "@MartiniGuyYT",
+      "authorHandle": "@MartiniGuyYT",
+      "avatar": "https://pbs.twimg.com/profile_images/2044686598285979648/44RaDI4-_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaNUlzKbMAANnxA.jpg"
+    }
+  ]
+}
