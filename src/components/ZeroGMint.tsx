@@ -12,6 +12,8 @@ import {
   waitForReceipt,
   type ZeroGStats,
 } from "@/lib/zeroGChain";
+import { OpenInWallet } from "@/components/OpenInWallet";
+import { isMobileDevice } from "@/lib/mobileWallet";
 import { zeroGShareIntent } from "@/components/ZeroGShare";
 import {
   ZERO_G_ADDRESS,
@@ -36,6 +38,7 @@ export function ZeroGMint() {
   const [txHash, setTxHash] = useState<Hex | null>(null);
   const [tokenIds, setTokenIds] = useState<number[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [openInWallet, setOpenInWallet] = useState(false);
 
   const refreshStats = useCallback(async () => {
     try {
@@ -112,10 +115,16 @@ export function ZeroGMint() {
   async function connect() {
     const ethereum = getEthereum();
     if (!ethereum) {
+      if (isMobileDevice()) {
+        setError(null);
+        setOpenInWallet(true);
+        return;
+      }
       setError("No browser wallet found. Install MetaMask, Rabby, or Coinbase Wallet.");
       return;
     }
     setError(null);
+    setOpenInWallet(false);
     setPhase("connecting");
     try {
       const accounts = await ethereum.request({ method: "eth_requestAccounts" });
@@ -252,7 +261,7 @@ export function ZeroGMint() {
       </div>
 
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-        {!account ? (
+        {openInWallet && !account ? null : !account ? (
           <button type="button" onClick={() => void connect()} disabled={phase === "connecting" || phase === "switching"} className={buttonClass}>
             {phase === "connecting" ? "Connecting…" : phase === "switching" ? "Switching to Base…" : "Connect Wallet to Free Mint"}
           </button>
@@ -266,6 +275,8 @@ export function ZeroGMint() {
           </button>
         )}
       </div>
+
+      {openInWallet && !account ? <OpenInWallet primaryClass={buttonClass} /> : null}
 
       {account ? (
         <p className="mt-2 break-all text-xs text-faint">
