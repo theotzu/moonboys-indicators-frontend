@@ -10,15 +10,11 @@
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/check-discord-brief.mjs scripts/check-substack-brief.mjs scripts/check-desk-scroll.mjs scripts/check-embed-auth.mjs scripts/check-middle-click-autoscroll.mjs scripts/check-news-sources.mjs"
   },
   "dependencies": {
-    "@rainbow-me/rainbowkit": "^2.2.10",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
-    "@tanstack/react-query": "^5.96.2",
     "next": "16.5.2",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "viem": "^2.47.6",
-    "wagmi": "^2.19.5"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -29,13 +25,5 @@
     "eslint-config-next": "16.5.2",
     "tailwindcss": "^4",
     "typescript": "^5"
-  },
-  "overrides": {
-    "axios": "1.22.0",
-    "@coinbase/cdp-sdk": "1.65.0",
-    "@walletconnect/jsonrpc-ws-connection": {
-      "ws": "7.5.15"
-    },
-    "ws@^8": "8.23.3"
   }
 }
