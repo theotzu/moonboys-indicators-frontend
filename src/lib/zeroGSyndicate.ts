@@ -2,7 +2,7 @@ export const ZERO_G_PATH = "/zero-g-syndicate";
 
 export const ZERO_G_TITLE = "Zero G Syndicate — Sold Out on Base | Moon Boys";
 export const ZERO_G_DESCRIPTION =
-  "Zero G Syndicate is sold out on Base: 444 pieces, traits matched to the artwork, and 0% royalty. View the collection on OpenSea.";
+  "Zero G Syndicate is sold out on Base: 444 pieces and 0% royalty. The collection is sold out.";
 
 export const ZERO_G_ADDRESS = "0xbecba4e6afa39c41fc06f2ec2479c82e31e80429" as const;
 export const ZERO_G_BASESCAN = `https://basescan.org/address/${ZERO_G_ADDRESS}`;

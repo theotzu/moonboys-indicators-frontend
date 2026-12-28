@@ -56,7 +56,7 @@ export function ZeroGSyndicate({
         )}
 
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
-          444 pieces on Base. Traits matched to the artwork. 0% royalty. The collection is sold out.
+          444 pieces on Base. 0% royalty. The collection is sold out.
         </p>
 
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">

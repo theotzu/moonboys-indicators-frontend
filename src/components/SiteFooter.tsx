@@ -4,7 +4,7 @@ import { SOCIAL_LINKS } from "@/lib/socials";
 const FOOTER_LINKS = [
   { label: "Desk", href: "/desk" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Icons", href: "/icons" },
+  { label: "Software", href: "/software" },
   { label: "News", href: "/news" },
   { label: "Zero G", href: "/zero-g-syndicate" },
   { label: "Privacy", href: "/privacy" },
