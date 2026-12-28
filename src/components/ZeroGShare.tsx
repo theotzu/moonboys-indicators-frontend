@@ -3,10 +3,9 @@
 import { useEffect, useState } from "react";
 import { ZERO_G_OPENSEA_COLLECTION, ZERO_G_X_URL } from "@/lib/zeroGSyndicate";
 
-export const ZERO_G_MINT_SHARE_URL = "https://moonboyspod.com/mint";
+export const ZERO_G_SHARE_URL = "https://www.moonboyspod.com/zero-g-syndicate";
 
-const SHARE_TEXT =
-  "Zero G Syndicate is sold out on Base. 444 / 444. The free mint is closed.";
+const SHARE_TEXT = "Zero G Syndicate is sold out on Base. 444 pieces. 0% royalty.";
 
 const shareButtonClass =
   "inline-flex items-center justify-center rounded-lg border border-line bg-control px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-control-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-btc";
@@ -14,7 +13,7 @@ const shareButtonClass =
 export function zeroGShareIntent(text: string): string {
   const params = new URLSearchParams({
     text,
-    url: ZERO_G_MINT_SHARE_URL,
+    url: ZERO_G_SHARE_URL,
   });
   return `https://twitter.com/intent/tweet?${params.toString()}`;
 }
@@ -30,7 +29,7 @@ export function ZeroGShare() {
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(ZERO_G_MINT_SHARE_URL);
+      await navigator.clipboard.writeText(ZERO_G_SHARE_URL);
       setCopied(true);
       return;
     } catch {
@@ -39,7 +38,7 @@ export function ZeroGShare() {
 
     try {
       const area = document.createElement("textarea");
-      area.value = ZERO_G_MINT_SHARE_URL;
+      area.value = ZERO_G_SHARE_URL;
       area.setAttribute("readonly", "");
       area.style.position = "fixed";
       area.style.left = "-9999px";
