@@ -4,8 +4,8 @@ import { ZeroGShare } from "@/components/ZeroGShare";
 import { ZeroGSoldOut } from "@/components/ZeroGSoldOut";
 import {
   ZERO_G_BASESCAN,
-  ZERO_G_MINT_PATH,
   ZERO_G_OPENSEA_COLLECTION,
+  ZERO_G_PATH,
 } from "@/lib/zeroGSyndicate";
 
 const headingClass = {
@@ -33,10 +33,10 @@ export function ZeroGSyndicate({
         <div className="flex flex-wrap gap-2">
           <span className="inline-flex items-center gap-2 rounded-full border border-btc/40 bg-btc/10 px-3 py-1 text-xs font-semibold tracking-wide text-btc">
             <span className="h-1.5 w-1.5 rounded-full bg-btc" aria-hidden="true" />
-            Sold Out · Mint Closed
+            Sold Out
           </span>
           <span className="inline-flex items-center rounded-full border border-line bg-control px-3 py-1 text-xs font-semibold tracking-wide text-muted">
-            444 / 444 on Base · 0% Royalty
+            444 on Base · 0% Royalty
           </span>
         </div>
 
@@ -47,7 +47,7 @@ export function ZeroGSyndicate({
         ) : (
           <h2 id="zero-g-syndicate-heading" className={`mt-3 ${titleClass}`}>
             <Link
-              href={ZERO_G_MINT_PATH}
+              href={ZERO_G_PATH}
               className="rounded-sm transition-colors hover:text-btc-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-btc"
             >
               {title}
@@ -56,8 +56,7 @@ export function ZeroGSyndicate({
         )}
 
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
-          444 / 444 on Base. Traits matched to the artwork. 0% royalty. The collection is sold out
-          and the free mint is closed.
+          444 pieces on Base. Traits matched to the artwork. 0% royalty. The collection is sold out.
         </p>
 
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
@@ -82,7 +81,7 @@ export function ZeroGSyndicate({
                 OpenSea
               </a>
               {heading === "h2" ? (
-                <Link href={ZERO_G_MINT_PATH} className="font-medium text-btc hover:text-btc-hover">
+                <Link href={ZERO_G_PATH} className="font-medium text-btc hover:text-btc-hover">
                   Collection page
                 </Link>
               ) : null}
