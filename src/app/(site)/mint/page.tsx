@@ -4,19 +4,19 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ZeroGSyndicate } from "@/components/ZeroGSyndicate";
 import { breadcrumbLd, graphLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-
-const title = "Zero G Syndicate Free Mint | Moon Boys";
-const description =
-  "Mint Zero G Syndicate on Base for 0 ETH. 444 pieces, traits matched to the artwork, 0% royalty, up to 2 per wallet.";
-const image =
-  "https://ipfs.filebase.io/ipfs/bafybeihvk6nzs7awkjavvti7bxflyhec3f4v7oay7vynsu3kdviuil2puu/30.png";
+import {
+  ZERO_G_DESCRIPTION,
+  ZERO_G_FOUNDER,
+  ZERO_G_MINT_PATH,
+  ZERO_G_TITLE,
+} from "@/lib/zeroGSyndicate";
 
 export const metadata: Metadata = pageMetadata({
-  title,
-  description,
-  path: "/mint",
-  image,
-  imageAlt: "Zero G Syndicate #30, THE FOUNDER",
+  title: ZERO_G_TITLE,
+  description: ZERO_G_DESCRIPTION,
+  path: ZERO_G_MINT_PATH,
+  image: ZERO_G_FOUNDER.src,
+  imageAlt: ZERO_G_FOUNDER.alt,
   imageWidth: 512,
   imageHeight: 512,
 });
@@ -28,7 +28,7 @@ export default function MintPage() {
         data={graphLd([
           breadcrumbLd([
             { name: "Home", path: "/" },
-            { name: "Mint", path: "/mint" },
+            { name: "Zero G Syndicate", path: ZERO_G_MINT_PATH },
           ]),
         ])}
       />
