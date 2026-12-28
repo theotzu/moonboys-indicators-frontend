@@ -9,7 +9,7 @@
 **Moon Boys Indicators** is the web frontend for the Moon Boys Podcast — a crypto trading & analysis show. The site serves two purposes:
 
 1. **Free landing page** — live TradingView chart embed + a card for the published Pine Script indicator, with a direct link to add it in TradingView.
-2. **Web3 subscription (Phase 2)** — users connect their wallet and pay on-chain (ETH on Base L2) to unlock premium indicator access. The `/subscribe` page is scaffolded but **not linked in the nav** until paid indicators exist.
+2. **Free tools and news** — Desk, Portfolio, Position Desk, Moon Boys News, and the podcast. The site does not ask visitors to connect a wallet.
 
 The site is deployed to **Vercel** under a collaborator's account. Merging to `main` triggers an automatic deploy.
 
@@ -47,8 +47,6 @@ Then open a PR: `vick2592/moonboys-indicators-frontend:indicator-landing-beta` �
 |---|---|---|
 | Framework | **Next.js 15** (App Router, TypeScript) | Best Vercel integration |
 | Styling | **Tailwind CSS v4** | Utility-first, fast iteration |
-| Wallet | **RainbowKit v2 + wagmi v2 + viem** | Scaffolded for Phase 2 (not active in UI) |
-| Query | **@tanstack/react-query v5** | Required peer dep for wagmi v2 |
 | Charts | **TradingView Widget embeds** | Free, real-time, no API key needed |
 | Deployment | **Vercel** | Zero-config Next.js hosting |
 
@@ -60,17 +58,12 @@ Then open a PR: `vick2592/moonboys-indicators-frontend:indicator-landing-beta` �
 src/
   app/
     globals.css               # Global styles (pure black bg, smooth scroll)
-    layout.tsx                # Root layout — Navbar + Web3Providers wrapper
+    layout.tsx                # Root layout — Navbar + AuthProvider wrapper
     page.tsx                  # Landing page
-    subscribe/
-      page.tsx                # Web3 subscription page (Phase 2 — NOT linked in nav)
   components/
     Navbar.tsx                # Top nav — Moon Boys logo, Indicators link, social icons, Discord CTA
     TradingViewWidget.tsx     # TradingView advanced chart embed + ticker tape
     IndicatorChart.tsx        # Main interactive section: asset switcher, chart, indicator cards
-    Web3Providers.tsx         # WagmiProvider + QueryClientProvider + RainbowKitProvider
-  lib/
-    wagmi.ts                  # wagmi config — chains: [base, mainnet]
 
 public/
   indicators/                 # ← Drop indicator screenshot PNGs here (see Section 8)
@@ -83,10 +76,11 @@ public/
 Copy `.env.local.example` → `.env.local` and fill in:
 
 ```env
-NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=your_id_here
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
 ```
 
-Get a free WalletConnect Project ID at: https://cloud.walletconnect.com
+These are optional. Fallbacks in `src/lib/supabaseConfig.ts` keep preview deploys working.
 
 The `.env.local` file is gitignored. For Vercel, add env vars in the dashboard under Project → Settings → Environment Variables.
 
@@ -156,7 +150,7 @@ All social links are real and live. The Linktree is: https://linktr.ee/moonboysp
 # 1. Install dependencies
 npm install
 
-# 2. Copy env file and fill in WalletConnect Project ID (needed for wallet button)
+# 2. Copy env file (optional Supabase overrides)
 cp .env.local.example .env.local
 
 # 3. Start dev server
@@ -174,7 +168,7 @@ The site deploys under theotzu's Vercel account connected to the `main` branch.
 
 **For the Vercel owner (theotzu)**:
 1. Connect the GitHub repo to Vercel
-2. Set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` in Vercel → Environment Variables
+2. Optionally set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel → Environment Variables
 3. Vercel auto-deploys on every push/merge to `main`
 
 **For the developer (vick2592)**:
@@ -184,21 +178,7 @@ The site deploys under theotzu's Vercel account connected to the `main` branch.
 
 ---
 
-## 12. Subscribe Page (Phase 2)
-
-The `/subscribe` route exists at `src/app/subscribe/page.tsx` and is fully built with:
-- RainbowKit wallet connect
-- Monthly / Yearly tier cards
-- Placeholder subscription buttons
-
-It is **intentionally not linked in the Navbar** until paid indicators are ready. To re-enable:
-1. Add a `Subscribe` link to `src/components/Navbar.tsx`
-2. Deploy a subscription smart contract on Base
-3. Wire up the `onClick` handlers in `subscribe/page.tsx` to call the contract
-
----
-
-## 13. Current TODO / Roadmap
+## 12. Current TODO / Roadmap
 
 ### Phase 1 — Demo branch (in progress)
 - [x] Next.js 15 + Tailwind + TypeScript scaffold
@@ -206,17 +186,9 @@ It is **intentionally not linked in the Navbar** until paid indicators are ready
 - [x] TradingView embed with BTC/ETH/SOL/BNB asset switcher
 - [x] Indicator card with description and tags
 - [x] All social links in Navbar, Community section, and Footer
-- [x] Subscribe page scaffolded (hidden from nav)
 - [ ] **Add indicator screenshots** to `public/indicators/` (see Section 8)
 - [ ] Add Moon Boys logo image to `public/` and update Navbar
 - [ ] Podcast episode embeds or links section
-
-### Phase 2 — Web3 Subscription
-- [ ] Deploy subscription smart contract on Base
-- [ ] Wire contract call in `/subscribe` page
-- [ ] Gate premium indicator content behind subscription check
-- [ ] Re-enable Subscribe link in Navbar
-- [ ] Discord role gating (collab.land or custom)
 
 ### Future
 - [ ] SEO: OG images, sitemap, structured data
@@ -225,7 +197,7 @@ It is **intentionally not linked in the Navbar** until paid indicators are ready
 
 ---
 
-## 14. Key Contacts
+## 13. Key Contacts
 
 | Role | GitHub / TradingView |
 |---|---|
@@ -242,7 +214,7 @@ It is **intentionally not linked in the Navbar** until paid indicators are ready
 **Moon Boys Indicators** is the web frontend for the Moon Boys Podcast — a crypto trading & analysis show. The site serves two purposes:
 
 1. **Free landing page** — displays live TradingView chart embeds for featured indicators/pairs.
-2. **Web3 subscription** — users connect their wallet and pay on-chain (ETH on Base L2) to unlock premium indicator access.
+2. **Free tools and news** — Desk, Portfolio, Position Desk, Moon Boys News, and the podcast. The site does not ask visitors to connect a wallet.
 
 The site is deployed to **Vercel** under a collaborator's account. Merging to `main` triggers an automatic deploy.
 
@@ -272,8 +244,6 @@ main  ←  production (Vercel auto-deploys from here — owned by friend's accou
 |---|---|---|
 | Framework | **Next.js 15** (App Router, TypeScript) | Best Vercel integration, SSR/SSG |
 | Styling | **Tailwind CSS v4** | Utility-first, fast iteration |
-| Wallet | **RainbowKit v2 + wagmi v2 + viem** | Industry standard EVM wallet UX |
-| Query | **@tanstack/react-query v5** | Required peer dep for wagmi v2 |
 | Charts | **TradingView Widget embeds** | Free, real-time, no API key for basic usage |
 | Deployment | **Vercel** | Zero-config Next.js hosting |
 
@@ -285,16 +255,11 @@ main  ←  production (Vercel auto-deploys from here — owned by friend's accou
 src/
   app/
     globals.css          # Global styles (dark theme forced)
-    layout.tsx           # Root layout — wraps everything in Web3Providers + Navbar
+    layout.tsx           # Root layout — wraps everything in AuthProvider + Navbar
     page.tsx             # Landing page (ticker tape, hero, indicators grid, CTA)
-    subscribe/
-      page.tsx           # Subscription page (wallet connect, tier cards)
   components/
-    Navbar.tsx           # Top nav with RainbowKit ConnectButton
+    Navbar.tsx           # Top nav
     TradingViewWidget.tsx # TradingView chart embed + ticker tape wrappers
-    Web3Providers.tsx    # WagmiProvider + QueryClientProvider + RainbowKitProvider
-  lib/
-    wagmi.ts             # wagmi config — chains: [base, mainnet]
 ```
 
 ---
@@ -304,10 +269,11 @@ src/
 Copy `.env.local.example` → `.env.local` and fill in:
 
 ```env
-NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=your_id_here
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
 ```
 
-Get a free WalletConnect Project ID at: https://cloud.walletconnect.com
+These are optional. Fallbacks in `src/lib/supabaseConfig.ts` keep preview deploys working.
 
 The `.env.local` file is gitignored and must **never** be committed.
 
@@ -357,27 +323,13 @@ TradingView symbol format: `EXCHANGE:PAIR` (e.g. `BINANCE:BTCUSDT`, `COINBASE:ET
 
 ---
 
-## 8. Web3 / Subscription (Current State)
-
-**Phase 1 (current)**: UI scaffolded, wallet connection works, subscription buttons are placeholders.
-
-**Phase 2 (TODO)**: 
-- Deploy subscription smart contract on Base
-- Integrate contract call in `src/app/subscribe/page.tsx`
-- Add gate logic — check on-chain subscription status to show/hide premium content
-- Consider using [OpenZeppelin subscription patterns](https://docs.openzeppelin.com/) or a service like [Unlock Protocol](https://unlock-protocol.com/)
-
-Chains configured: **Base** (primary, cheap fees) + **Ethereum mainnet** (fallback).
-
----
-
-## 9. Running Locally
+## 8. Running Locally
 
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Copy env file and fill in WalletConnect Project ID
+# 2. Copy env file (optional Supabase overrides)
 cp .env.local.example .env.local
 
 # 3. Start dev server
@@ -387,13 +339,13 @@ npm run dev
 
 ---
 
-## 10. Deploying to Vercel
+## 9. Deploying to Vercel
 
 The site is deployed under a collaborator's Vercel account connected to the `main` branch of `theotzu/moonboys-indicators-frontend`.
 
 **Steps for the Vercel owner (friend)**:
 1. Connect the GitHub repo to Vercel
-2. Set `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` in Vercel → Environment Variables
+2. Optionally set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel → Environment Variables
 3. Vercel auto-deploys on every push/merge to `main`
 
 **For the developer (vick2592)**:
@@ -404,21 +356,17 @@ The site is deployed under a collaborator's Vercel account connected to the `mai
 
 ---
 
-## 11. Current TODO / Roadmap
+## 10. Current TODO / Roadmap
 
-- [ ] **Phase 1 (in progress)**: Landing page, indicators display, wallet connection UI
-- [ ] Get WalletConnect Project ID and add to Vercel env vars
+- [ ] **Phase 1 (in progress)**: Landing page, indicators display
 - [ ] Add custom Moon Boys logo/branding assets to `public/`
 - [ ] Add podcast episode embeds or links section
-- [ ] **Phase 2**: Smart contract for subscriptions on Base
-- [ ] **Phase 2**: Gate premium indicator content behind subscription check
-- [ ] **Phase 2**: Discord role gating via collab.land or custom middleware
 - [ ] SEO: add proper OG images, sitemap
 - [ ] Analytics: add Vercel Analytics or Plausible
 
 ---
 
-## 12. Key Contacts
+## 11. Key Contacts
 
 | Role | GitHub |
 |---|---|
