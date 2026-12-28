@@ -1,23 +1,17 @@
 export const ZERO_G_PATH = "/zero-g-syndicate";
+export const ZERO_G_MINT_PATH = "/mint";
 
-export const ZERO_G_TITLE = "Zero G Syndicate — Free Mint on Base | Moon Boys";
+export const ZERO_G_TITLE = "Zero G Syndicate — Sold Out on Base | Moon Boys";
 export const ZERO_G_DESCRIPTION =
-  "Zero G Syndicate is live on Base: 444 pieces, traits matched to the artwork, a 100% free mint, and 0% royalty. Public claims #85–#444 are 0 ETH, up to 2 per wallet.";
+  "Zero G Syndicate is sold out on Base: 444 / 444, traits matched to the artwork, and 0% royalty. The free mint is closed. View the collection on OpenSea.";
 
 export const ZERO_G_ADDRESS = "0xbecba4e6afa39c41fc06f2ec2479c82e31e80429" as const;
-export const ZERO_G_CHAIN_ID = 8453;
-export const ZERO_G_CHAIN_ID_HEX = "0x2105";
-export const ZERO_G_RPC = "https://mainnet.base.org";
 export const ZERO_G_BASESCAN = `https://basescan.org/address/${ZERO_G_ADDRESS}`;
-export const ZERO_G_OPENSEA = `https://opensea.io/assets/base/${ZERO_G_ADDRESS}`;
 export const ZERO_G_OPENSEA_COLLECTION =
   "https://opensea.io/collection/zero-g-syndicate-536673868";
 export const ZERO_G_X_URL = "https://x.com/zerogsyndicate";
 
 export const ZERO_G_MAX_SUPPLY = 444;
-export const ZERO_G_OG_SUPPLY = 84;
-export const ZERO_G_PUBLIC_SUPPLY = 360;
-export const ZERO_G_MAX_PER_WALLET = 2;
 
 export type ZeroGTier = "OG Genesis" | "Base Expansion";
 
@@ -63,15 +57,3 @@ export const ZERO_G_PREVIEWS: readonly ZeroGPiece[] = [
 ];
 
 export const ZERO_G_FOUNDER = ZERO_G_PREVIEWS[0];
-
-export function zeroGTokenBaseScan(tokenId: number): string {
-  return `https://basescan.org/token/${ZERO_G_ADDRESS}?a=${tokenId}`;
-}
-
-export function zeroGTokenOpenSea(tokenId: number): string {
-  return `${ZERO_G_OPENSEA}/${tokenId}`;
-}
-
-export function zeroGTxUrl(hash: string): string {
-  return `https://basescan.org/tx/${hash}`;
-}
