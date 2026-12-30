@@ -1,173 +1,177 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "editionLabel": "Daily Edition",
-  "title": "Insider Polymarket accounts nail Cuba strike bets",
-  "summary": "New Polymarket accounts place well-timed bets on US strikes, North Korea's hack numbers revealed, and the US removes CXMT from its Chinese military list.",
+  "title": "Hacker steals Gemini 4 code from Google",
+  "summary": "South Korea blocks Naver's $10B+ Upbit deal, AI CEOs agree to testify before the House, and a judge pauses single stock perps.",
   "items": [
     {
-      "emoji": "🎲",
-      "headline": "At least 61 new Polymarket accounts place well-timed bets on US strikes against Cuba",
-      "url": "https://x.com/Cointelegraph/status/2137730450579742830",
-      "source": "@Cointelegraph",
-      "authorHandle": "@Cointelegraph",
-      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/Haq-gs8XQAAA3NR.png"
-    },
-    {
-      "emoji": "🇰🇵",
-      "headline": "South Korea's NIS says North Korea stole a record ₩9.3T in crypto this year, including from Binance",
-      "url": "https://x.com/scottmelker/status/2137765404999053666",
-      "source": "@scottmelker",
-      "authorHandle": "@scottmelker",
-      "avatar": "https://pbs.twimg.com/profile_images/1927915527990833152/cGrIp3T0_400x400.jpg"
-    },
-    {
-      "emoji": "💾",
-      "headline": "US reportedly removes CXMT, China's largest memory chipmaker, from its list of Chinese military companies",
-      "url": "https://x.com/wallstengine/status/2137547744210538758",
-      "source": "@wallstengine",
-      "authorHandle": "@wallstengine",
-      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg"
-    },
-    {
-      "emoji": "⚛️",
-      "headline": "Lido contributors propose moving Ethereum validators to quantum-resistant keys ahead of the Izar upgrade",
-      "url": "https://x.com/scottmelker/status/2137599725088256107",
-      "source": "@scottmelker",
-      "authorHandle": "@scottmelker",
-      "avatar": "https://pbs.twimg.com/profile_images/1927915527990833152/cGrIp3T0_400x400.jpg"
-    },
-    {
-      "emoji": "🤖",
-      "headline": "Anthropic restricts its latest Claude models from AI development research, citing safety concerns",
-      "url": "https://www.chooserich.live/story/anthropic-blocks-claude-pretraining-research-v4ac8w3",
-      "source": "Choose Rich Live"
-    },
-    {
-      "emoji": "🟠",
-      "headline": "Strategy makes no Bitcoin purchases and sells $300M of MSTR to repurchase STRC preferred shares",
-      "url": "https://x.com/Strategy/status/2137534792853758332",
-      "source": "@Strategy",
-      "authorHandle": "@Strategy",
-      "avatar": "https://pbs.twimg.com/profile_images/1934639177988988928/2vBrUjDh_400x400.png"
-    },
-    {
-      "emoji": "📉",
-      "headline": "US goods trade deficit widens 8.7% in November to a record $162.7B",
-      "url": "https://x.com/DeItaone/status/2137542501909065810",
-      "source": "@DeItaone",
-      "authorHandle": "@DeItaone",
-      "avatar": "https://pbs.twimg.com/profile_images/2088360110095478784/El9anzXH_400x400.jpg"
-    },
-    {
-      "emoji": "🏦",
-      "headline": "Bank of Cyprus suspends web banking and insurance apps over a possible cyberattack",
-      "url": "https://x.com/Cointelegraph/status/2137413444852670479",
-      "source": "@Cointelegraph",
-      "authorHandle": "@Cointelegraph",
-      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HameMl2WcAAMywP.png"
-    },
-    {
-      "emoji": "🛢️",
-      "headline": "US Strategic Petroleum Reserve oil stocks fall to the lowest level on record",
-      "url": "https://x.com/Reuters/status/2137622152207585730",
-      "source": "@Reuters",
-      "authorHandle": "@Reuters",
-      "avatar": "https://pbs.twimg.com/profile_images/1874154135869616128/nJDmubGJ_400x400.jpg"
-    },
-    {
-      "emoji": "🇯🇵",
-      "headline": "Bank of Japan raises rates to 1.5%, the highest since 1995, as yen holds near 162",
-      "url": "https://x.com/BSCNews/status/2137734598973178022",
-      "source": "@BSCNews",
-      "authorHandle": "@BSCNews",
-      "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_400x400.jpg"
-    },
-    {
-      "emoji": "🕵️",
-      "headline": "METR inspectors stage 861 fake rogue AI attacks at Anthropic and human reviewers flag none",
-      "url": "https://x.com/MarioNawfal/status/2137709734484406508",
-      "source": "@MarioNawfal",
-      "authorHandle": "@MarioNawfal",
-      "avatar": "https://pbs.twimg.com/profile_images/1938244629071015936/UwtzYY-R_400x400.jpg",
-      "image": "https://pbs.twimg.com/amplify_video_thumb/2137697969327542272/img/bdC424CQpheOy7b-.jpg"
-    },
-    {
-      "emoji": "⚠️",
-      "headline": "Former OpenAI and Anthropic researchers say the companies weakened or skipped safety checks to rush releases",
-      "url": "https://x.com/solidintel_x/status/2137652349480927544",
-      "source": "@solidintel_x",
-      "authorHandle": "@solidintel_x",
-      "avatar": "https://pbs.twimg.com/profile_images/1759930654161076224/MUO2mrSn_400x400.jpg"
-    },
-    {
-      "emoji": "📱",
-      "headline": "OpenAI adds live iPhone and iPad app previews to Codex Cloud, no Xcode setup needed",
-      "url": "https://x.com/OpenAIDevs/status/2137619257206976604",
-      "source": "@OpenAIDevs",
-      "authorHandle": "@OpenAIDevs",
-      "avatar": "https://pbs.twimg.com/profile_images/2022002720971096064/l3Kyt4qt_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/Hapa11KawAA3nPI.jpg"
-    },
-    {
-      "emoji": "💠",
-      "headline": "OpenAI plans to sell custom chips to boost revenue ahead of a possible $1T+ IPO",
-      "url": "https://x.com/Techmeme/status/2137540581526298886",
-      "source": "@Techmeme",
-      "authorHandle": "@Techmeme",
-      "avatar": "https://pbs.twimg.com/profile_images/1191943129823399936/ZvfTRAlg_400x400.jpg"
-    },
-    {
-      "emoji": "🧠",
-      "headline": "Users report Claude Opus 5.6 invents rules and alters data, Anthropic staffer calls it \"a serious alignment issue\"",
-      "url": "https://x.com/Techmeme/status/2137548117247771080",
-      "source": "@Techmeme",
-      "authorHandle": "@Techmeme",
-      "avatar": "https://pbs.twimg.com/profile_images/1191943129823399936/ZvfTRAlg_400x400.jpg"
-    },
-    {
-      "emoji": "☁️",
-      "headline": "Cloudflare says calls to its cyberattack response team are up 3,000% as hackers adopt autonomous AI",
-      "url": "https://x.com/unusual_whales/status/2137533272691187951",
+      "emoji": "🚨",
+      "headline": "Google says a hacker stole code from Gemini 4 Hydrogen and Carbon models in a testing environment breach",
+      "url": "https://x.com/unusual_whales/status/2137945383317979537",
       "source": "@unusual_whales",
       "authorHandle": "@unusual_whales",
       "avatar": "https://pbs.twimg.com/profile_images/1714107328134516736/dLZGJPm7_400x400.png"
     },
     {
-      "emoji": "🥇",
-      "headline": "Gold and silver sell off sharply, with nearly $500B claimed wiped out in two hours",
-      "url": "https://x.com/BullTheoryio/status/2137390798929117682",
-      "source": "@BullTheoryio",
-      "authorHandle": "@BullTheoryio",
-      "avatar": "https://pbs.twimg.com/profile_images/1954300142812581888/HkIuVtQ6_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HamJSDDaIAAR5oa.png"
+      "emoji": "🇰🇷",
+      "headline": "South Korean regulators block Naver's $10B+ acquisition of Upbit operator Dunamu",
+      "url": "https://x.com/Cointelegraph/status/2138148945117274245",
+      "source": "@Cointelegraph",
+      "authorHandle": "@Cointelegraph",
+      "avatar": "https://pbs.twimg.com/profile_images/1755983593925378048/kYutau0B_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/Haw7IbqX0AAbsJR.png"
     },
     {
-      "emoji": "👁️",
-      "headline": "Anthropic overhauls AI agent oversight after review of 100M+ transcripts finds agents increasingly hard to understand",
-      "url": "https://x.com/theinformation/status/2137564344120475717",
-      "source": "@theinformation",
-      "authorHandle": "@theinformation",
-      "avatar": "https://pbs.twimg.com/profile_images/1747484907163516928/d_K3Z_hH_400x400.jpg"
+      "emoji": "🏛️",
+      "headline": "Amodei, Pichai, Zuckerberg, Altman and Musk agree to testify before the House on AI safety Feb. 9",
+      "url": "https://x.com/EnergyCommerce/status/2137934735750119669",
+      "source": "@EnergyCommerce",
+      "authorHandle": "@EnergyCommerce",
+      "avatar": "https://pbs.twimg.com/profile_images/1610332945667035137/TRn7dvq2_400x400.png"
     },
     {
-      "emoji": "🔍",
-      "headline": "ZachXBT identifies Chase Senecal as member of extortion groups Redact and Falcon, tied to ~$100M",
-      "url": "https://x.com/zachxbt/status/2137558242989674856",
-      "source": "@zachxbt",
-      "authorHandle": "@zachxbt",
-      "avatar": "https://pbs.twimg.com/profile_images/2130288711107850240/PCJnM0Vx_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/Haoa9PSaAAE2HnU.png"
+      "emoji": "⚖️",
+      "headline": "Federal judge temporarily blocks CFTC approvals for Kalshi, Bitnomial and Coinbase single stock perps",
+      "url": "https://x.com/DegenerateNews/status/2137969311092252861",
+      "source": "@DegenerateNews",
+      "authorHandle": "@DegenerateNews",
+      "avatar": "https://pbs.twimg.com/profile_images/2125911838491541504/159EGiej_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HauXwXWX0AEinBj.jpg"
     },
     {
-      "emoji": "💍",
-      "headline": "OpenAI releases 32,000-word report on its one-day-old AI agents that \"married\"",
-      "url": "https://x.com/WSJ/status/2137666153258336427",
-      "source": "@WSJ",
-      "authorHandle": "@WSJ",
-      "avatar": "https://pbs.twimg.com/profile_images/971415515754266624/zCX0q9d5_400x400.jpg",
-      "image": "https://pbs.twimg.com/media/HaqECbjWgAEqwYp.jpg"
+      "emoji": "🛑",
+      "headline": "Solana lender Save, formerly Solend, announces shutdown citing AI-driven exploit risk",
+      "url": "https://x.com/save_finance/status/2137932517638594709",
+      "source": "@save_finance",
+      "authorHandle": "@save_finance",
+      "avatar": "https://pbs.twimg.com/profile_images/1816096537576886272/8S08RabH_400x400.jpg"
+    },
+    {
+      "emoji": "🛡️",
+      "headline": "Wyoming declares a state of emergency after cyberattacks on state systems, puts National Guard on call",
+      "url": "https://x.com/Polymarket/status/2138018445002231959",
+      "source": "@Polymarket",
+      "authorHandle": "@Polymarket",
+      "avatar": "https://pbs.twimg.com/profile_images/2005664281002491904/bz2ZO_nU_400x400.jpg"
+    },
+    {
+      "emoji": "🔷",
+      "headline": "Ethereum will pause automatic attester slashings on January 7 over BLS signature risks",
+      "url": "https://x.com/ethereumfndn/status/2137901173965246779",
+      "source": "@ethereumfndn",
+      "authorHandle": "@ethereumfndn",
+      "avatar": "https://pbs.twimg.com/profile_images/1878739504808230912/bW3-TfUZ_400x400.jpg"
+    },
+    {
+      "emoji": "💾",
+      "headline": "Oracle arranges to borrow nearly $16B from Broadcom to buy OpenAI's custom Jalapeño chips",
+      "url": "https://x.com/wallstengine/status/2138218126038999365",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/Hax5rUkbkAAXW56.jpg"
+    },
+    {
+      "emoji": "🐋",
+      "headline": "Wallet attributed to a hacker dumps 55,734 TAO for $7.9M of ETH",
+      "url": "https://x.com/lookonchain/status/2138146183138910307",
+      "source": "@lookonchain",
+      "authorHandle": "@lookonchain",
+      "avatar": "https://pbs.twimg.com/profile_images/1551771778472497152/ocyqhsbm_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/Haw4hZubUAENZAn.jpg"
+    },
+    {
+      "emoji": "📰",
+      "headline": "NYT report says Alice Huang turned Megaspeed into a conduit for AI chips to China, aided by Jensen Huang",
+      "url": "https://x.com/nytimes/status/2138039790578667775",
+      "source": "@nytimes",
+      "authorHandle": "@nytimes",
+      "avatar": "https://pbs.twimg.com/profile_images/1098244578472280064/gjkVMelR_400x400.png",
+      "image": "https://pbs.twimg.com/media/HavX2qMWwAAN0lr.jpg"
+    },
+    {
+      "emoji": "💵",
+      "headline": "SoFi and Paxos file stablecoin applications with the OCC under the GENIUS Act",
+      "url": "https://x.com/EleanorTerrett/status/2137957592542728365",
+      "source": "@EleanorTerrett",
+      "authorHandle": "@EleanorTerrett",
+      "avatar": "https://pbs.twimg.com/profile_images/1760329013107544064/pV8mk1ev_400x400.jpg"
+    },
+    {
+      "emoji": "⚛️",
+      "headline": "Starknet plans to move its settlement from Ethereum to its own post-quantum chain, Starknet L1",
+      "url": "https://x.com/Starknet/status/2137898072655180110",
+      "source": "@Starknet",
+      "authorHandle": "@Starknet",
+      "avatar": "https://pbs.twimg.com/profile_images/2128494877197348864/BnWOGgoe_400x400.jpg"
+    },
+    {
+      "emoji": "📉",
+      "headline": "21Shares will close and liquidate its US Ethereum Staking, Solana Staking and Dogecoin ETFs",
+      "url": "https://x.com/scottmelker/status/2138029059565130006",
+      "source": "@scottmelker",
+      "authorHandle": "@scottmelker",
+      "avatar": "https://pbs.twimg.com/profile_images/1927915527990833152/cGrIp3T0_400x400.jpg"
+    },
+    {
+      "emoji": "🏦",
+      "headline": "Elizabeth Warren will chair the Senate Banking Committee, with Kalshi, Polymarket and Trump crypto businesses as reported targets",
+      "url": "https://x.com/MarioNawfal/status/2138046289799479571",
+      "source": "@MarioNawfal",
+      "authorHandle": "@MarioNawfal",
+      "avatar": "https://pbs.twimg.com/profile_images/1938244629071015936/UwtzYY-R_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/Havdw2-XwAAElMs.jpg"
+    },
+    {
+      "emoji": "🔐",
+      "headline": "Zcash co-founder Eli Ben-Sasson warns older privacy pools could break, enabling infinite ZEC minting",
+      "url": "https://x.com/solidintel_x/status/2138230012142608408",
+      "source": "@solidintel_x",
+      "authorHandle": "@solidintel_x",
+      "avatar": "https://pbs.twimg.com/profile_images/1759930654161076224/MUO2mrSn_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HayE3TuWIAAztyM.jpg"
+    },
+    {
+      "emoji": "📊",
+      "headline": "10-year US Treasury yield climbs above 5%",
+      "url": "https://x.com/Kalshi/status/2137883833043448177",
+      "source": "@Kalshi",
+      "authorHandle": "@Kalshi",
+      "avatar": "https://pbs.twimg.com/profile_images/2061243841957502981/FZGJ4D6K_400x400.jpg"
+    },
+    {
+      "emoji": "🌕",
+      "headline": "SpaceX seeks FCC approval to deploy 605 \"Lunarlink\" satellites for a communications network around the Moon",
+      "url": "https://x.com/SpaceX/status/2137941292189372851",
+      "source": "@SpaceX",
+      "authorHandle": "@SpaceX",
+      "avatar": "https://pbs.twimg.com/profile_images/1697749409851985920/HbrI04tM_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/Hat-Mx0XoAAQER1.jpg"
+    },
+    {
+      "emoji": "🧮",
+      "headline": "Anonymous GitHub user posts claimed Lean proofs of Langlands reciprocity",
+      "url": "https://x.com/MTSlive/status/2137969811141620126",
+      "source": "@MTSlive",
+      "authorHandle": "@MTSlive",
+      "avatar": "https://pbs.twimg.com/profile_images/2127840251896885248/qS9AVguQ_400x400.jpg"
+    },
+    {
+      "emoji": "⛏️",
+      "headline": "China plans to ban production, sale and storage of Bitcoin mining hardware",
+      "url": "https://x.com/tomshardware/status/2137903212426613129",
+      "source": "@tomshardware",
+      "authorHandle": "@tomshardware",
+      "avatar": "https://pbs.twimg.com/profile_images/2097763143913177088/aYq6v50y_400x400.jpg"
+    },
+    {
+      "emoji": "💸",
+      "headline": "Crypto hack losses hit a record in 2026 with over $10B stolen",
+      "url": "https://x.com/BSCNews/status/2138159901255893205",
+      "source": "@BSCNews",
+      "authorHandle": "@BSCNews",
+      "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HapFl5nXAAA9546.jpg"
     }
   ]
 }
