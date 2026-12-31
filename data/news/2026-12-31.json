@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-31",
+  "editionLabel": "Daily Edition",
+  "title": "Bitcoin crosses back over $50k",
+  "summary": "Fed minutes point to more rate hikes, US agencies urge a faster move to post-quantum cryptography, and Bitcoin hits $50,000.",
+  "items": [
+    {
+      "emoji": "🤖",
+      "headline": "Anthropic cuts off SpaceX and Tesla's AI access after detecting illicit distillation",
+      "url": "https://x.com/kimmonismus/status/2138305950477881835",
+      "source": "@kimmonismus",
+      "authorHandle": "@kimmonismus",
+      "avatar": "https://pbs.twimg.com/profile_images/1728327996375719936/RW7VBJfD_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HazJ14bXEAAcnIt.jpg"
+    },
+    {
+      "emoji": "🏦",
+      "headline": "Fed minutes show almost all officials say more rate hikes are likely needed",
+      "url": "https://x.com/wallstengine/status/2138349734566010898",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg"
+    },
+    {
+      "emoji": "🔐",
+      "headline": "NSA, CISA and NIST urge accelerated migration to post-quantum cryptography",
+      "url": "https://x.com/coinbureau/status/2138405648551551468",
+      "source": "@coinbureau",
+      "authorHandle": "@coinbureau",
+      "avatar": "https://pbs.twimg.com/profile_images/2079205918093508608/-xApH7AJ_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/Ha0iAMna8AACRL9.png"
+    },
+    {
+      "emoji": "₿",
+      "headline": "Bitcoin hits $50,000 after developers say BTC can be made quantum-resistant without freezing coins",
+      "url": "https://x.com/BullTheoryio/status/2138400054285086890",
+      "source": "@BullTheoryio",
+      "authorHandle": "@BullTheoryio",
+      "avatar": "https://pbs.twimg.com/profile_images/1954300142812581888/HkIuVtQ6_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/Ha0feXPWYAAOVRs.jpg"
+    },
+    {
+      "emoji": "🤝",
+      "headline": "Elon Musk says Tesla signed a long-term agreement to use Anthropic's AI",
+      "url": "https://x.com/elonmusk/status/2138338069463912780",
+      "source": "@elonmusk",
+      "authorHandle": "@elonmusk",
+      "avatar": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_400x400.jpg"
+    },
+    {
+      "emoji": "🧮",
+      "headline": "Ethereum Foundation researcher says his team's attack \"comfortably\" beats Pollard's rho on the P-521 curve",
+      "url": "https://x.com/asanso/status/2138232605560439034",
+      "source": "@asanso",
+      "authorHandle": "@asanso",
+      "avatar": "https://pbs.twimg.com/profile_images/1416008094337978368/rGtv8Gqc_400x400.jpg"
+    },
+    {
+      "emoji": "🟠",
+      "headline": "US copper prices surge 12% after Trump announces 15% tariff on refined copper imports",
+      "url": "https://x.com/Polymarket/status/2138475732514804023",
+      "source": "@Polymarket",
+      "authorHandle": "@Polymarket",
+      "avatar": "https://pbs.twimg.com/profile_images/2005664281002491904/bz2ZO_nU_400x400.jpg"
+    },
+    {
+      "emoji": "🌏",
+      "headline": "Asian stocks fall and oil gains as Trump weighs strikes on Iran",
+      "url": "https://x.com/WSJmarkets/status/2138487879441469718",
+      "source": "@WSJmarkets",
+      "authorHandle": "@WSJmarkets",
+      "avatar": "https://pbs.twimg.com/profile_images/954404826212904960/TnG97-_8_400x400.jpg"
+    },
+    {
+      "emoji": "🛡️",
+      "headline": "Justin Drake urges Tornado Cash, Railgun and Privacy Pools users to withdraw, warning pools could be drained",
+      "url": "https://x.com/drakefjustin/status/2138571461627420929",
+      "source": "@drakefjustin",
+      "authorHandle": "@drakefjustin",
+      "avatar": "https://pbs.twimg.com/profile_images/1812007963059441664/al_wakzq_400x400.jpg"
+    },
+    {
+      "emoji": "🛢️",
+      "headline": "Oil falls more than 4% below $77 after unexpected 8.5M-barrel rise in US crude inventories",
+      "url": "https://x.com/BullTheoryio/status/2138232480192922053",
+      "source": "@BullTheoryio",
+      "authorHandle": "@BullTheoryio",
+      "avatar": "https://pbs.twimg.com/profile_images/1954300142812581888/HkIuVtQ6_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HayGah9bEAA3WkY.png"
+    },
+    {
+      "emoji": "⚡",
+      "headline": "Elon Musk opens Grok 5 beta to select users, claiming benchmark leads over frontier models",
+      "url": "https://x.com/elonmusk/status/2138440381725319215",
+      "source": "@elonmusk",
+      "authorHandle": "@elonmusk",
+      "avatar": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_400x400.jpg"
+    },
+    {
+      "emoji": "🔷",
+      "headline": "Vitalik Buterin unveils updated EIP-8141 proposal for quantum-safe Ethereum accounts",
+      "url": "https://x.com/VitalikButerin/status/2138304053960679587",
+      "source": "@VitalikButerin",
+      "authorHandle": "@VitalikButerin",
+      "avatar": "https://pbs.twimg.com/profile_images/2042521108067352576/3rv2_9m1_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/Hay0onraAAACmsO.jpg"
+    },
+    {
+      "emoji": "📈",
+      "headline": "ZEC tops $1k, hitting its highest level since Dec. 4",
+      "url": "https://x.com/DegenerateNews/status/2138440302570688907",
+      "source": "@DegenerateNews",
+      "authorHandle": "@DegenerateNews",
+      "avatar": "https://pbs.twimg.com/profile_images/2125911838491541504/159EGiej_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/Ha1EGvMWsAAld7l.png"
+    },
+    {
+      "emoji": "🎙️",
+      "headline": "Meta AI chief Alexandr Wang apologizes for tech retreat remarks calling humans \"stupid\"",
+      "url": "https://x.com/FoxNews/status/2138280620568592815",
+      "source": "@FoxNews",
+      "authorHandle": "@FoxNews",
+      "avatar": "https://pbs.twimg.com/profile_images/2137580483277942784/4ARGl_n2_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/Hayy4LbXIAE03rk.jpg"
+    },
+    {
+      "emoji": "🛑",
+      "headline": "Anthropic detects and foils hacking attempts similar to those disclosed by Google",
+      "url": "https://x.com/MTSlive/status/2138351949976375375",
+      "source": "@MTSlive",
+      "authorHandle": "@MTSlive",
+      "avatar": "https://pbs.twimg.com/profile_images/2127840251896885248/qS9AVguQ_400x400.jpg"
+    },
+    {
+      "emoji": "⚛️",
+      "headline": "Vitalik Buterin proposes PQ-Orbit consensus algorithm to address quantum and AI security threats",
+      "url": "https://x.com/Crypto_Briefing/status/2138470279529574731",
+      "source": "@Crypto_Briefing",
+      "authorHandle": "@Crypto_Briefing",
+      "avatar": "https://pbs.twimg.com/profile_images/2117807864051904513/2DVySvBQ_400x400.jpg"
+    },
+    {
+      "emoji": "🏭",
+      "headline": "NRG plans $3.2B Texas gas plant to power AI data centers under 15-year deal",
+      "url": "https://x.com/wallstengine/status/2138256022284480906",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaycbwwasAEpRnk.png"
+    },
+    {
+      "emoji": "🖥️",
+      "headline": "Elon Musk says SpaceX now runs more than 1.2M Nvidia Blackwell AI chips",
+      "url": "https://x.com/wallstengine/status/2138309073108083077",
+      "source": "@wallstengine",
+      "authorHandle": "@wallstengine",
+      "avatar": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HazMwv1aIAIlG_1.png"
+    },
+    {
+      "emoji": "⚖️",
+      "headline": "Trump signs law banning war and death bets on US prediction markets",
+      "url": "https://x.com/SenAdamSchiff/status/2138289013203022019",
+      "source": "@SenAdamSchiff",
+      "authorHandle": "@SenAdamSchiff",
+      "avatar": "https://pbs.twimg.com/profile_images/1268175179626303497/-DNpPNUm_400x400.jpg"
+    },
+    {
+      "emoji": "💸",
+      "headline": "Spot Bitcoin ETFs log $7B net outflows in 2026, on track for first negative year since launch",
+      "url": "https://x.com/BSCNews/status/2138339333669273922",
+      "source": "@BSCNews",
+      "authorHandle": "@BSCNews",
+      "avatar": "https://pbs.twimg.com/profile_images/1740337106512187392/o0KBpMEp_400x400.jpg",
+      "image": "https://pbs.twimg.com/media/HaylOJTXUAAkRTk.jpg"
+    }
+  ]
+}
